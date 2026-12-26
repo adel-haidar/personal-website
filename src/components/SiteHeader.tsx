@@ -17,7 +17,11 @@ const SiteHeader = () => {
   }, [dark]);
 
   const toggleTheme = () => {
-    localStorage.setItem("theme", dark ? "light" : "dark");
+    try {
+      localStorage.setItem("theme", dark ? "light" : "dark");
+    } catch {
+      // Storage can be blocked; the choice then lasts for this visit only.
+    }
     setDark(!dark);
   };
 
