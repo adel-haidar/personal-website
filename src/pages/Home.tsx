@@ -75,6 +75,7 @@ const Home = () => {
       </div>
     </section>
 
+    <div id="about" data-section>
     <Card>
       <CardHeader><CardTitle className="text-xl">{t.aboutTitle}</CardTitle></CardHeader>
       <CardContent className="flex max-w-4xl flex-col gap-4 leading-relaxed">
@@ -82,13 +83,21 @@ const Home = () => {
         <p>{t.about.replace("{years} سنوات", years > 10 ? `${years} سنة` : `${years} سنوات`).replace("{years}", String(years))}</p>
       </CardContent>
     </Card>
+    </div>
 
+    <div id="ideas" data-section>
     <SideProjectsTeaser/>
+    </div>
 
+    <div id="writing" data-section>
     <ArticleRow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
+    </div>
 
+    <div id="talks" data-section>
     <ArticleRow title={t.presentations} articles={talks}/>
+    </div>
 
+    <div id="skills" data-section>
     <Card>
       <CardHeader><CardTitle className="text-xl">{t.skillsTitle}</CardTitle></CardHeader>
       <CardContent>
@@ -116,8 +125,9 @@ const Home = () => {
         </dl>
       </CardContent>
     </Card>
+    </div>
 
-    <div className="grid gap-10 md:grid-cols-[1.5fr_1fr]">
+    <div id="certifications" data-section className="grid gap-10 md:grid-cols-[1.5fr_1fr]">
       <Card>
         <CardHeader><CardTitle className="text-xl">{t.certificationsTitle}</CardTitle></CardHeader>
         <CardContent>
