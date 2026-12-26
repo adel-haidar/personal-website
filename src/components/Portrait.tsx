@@ -47,12 +47,12 @@ const Portrait = () => {
           <div className="neu-pressed rounded-full p-3 [--neu-depth:0.5]">
             <div className="portrait-photo relative overflow-hidden rounded-full">
               <img src="/assets/portrait.jpg" alt={t.portraitAlt} draggable={false}
-                   className="size-52 object-cover sm:size-64"/>
+                   className="size-44 object-cover sm:size-64"/>
             </div>
           </div>
         </div>
         {/* The invitation: visible at rest, gone once the links are out. */}
-        <span aria-hidden="true" className="portrait-tag neu neu-convex [--neu-depth:0.6]">
+        <span aria-hidden="true" className="portrait-tag accent neu neu-convex [--neu-depth:0.6]">
           <Plus className="size-3.5"/>{t.getInTouch}
         </span>
       </button>

@@ -19,7 +19,7 @@ const SideProjectsTeaser = () => {
             </li>
           ))}
         </ul>
-        <Button asChild><Link to="/side-projects">{t.side.more}</Link></Button>
+        <Button asChild className="accent"><Link to="/side-projects">{t.side.more}</Link></Button>
       </CardContent>
     </Card>
   );

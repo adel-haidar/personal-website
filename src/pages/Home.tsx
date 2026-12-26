@@ -59,7 +59,7 @@ const Home = () => {
   return (
   <div className="mx-auto flex w-full max-w-6xl flex-col gap-10">
     <section className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
-      <div className="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left">
+      <div className="flex flex-col items-center text-center md:items-start md:text-left">
         <h1 dir="ltr" className="w-full max-w-lg">
           {/* The artwork's own subtitle is clipped off so the title can follow the CV. */}
           {/* The brush artwork is Latin, so Arabic has its own calligraphy. */}
@@ -70,7 +70,7 @@ const Home = () => {
         </h1>
         <p className="mt-6 text-sm text-(--neu-text-muted)">{t.hint}</p>
       </div>
-      <div className="order-1 flex justify-center md:order-2">
+      <div className="flex justify-center">
         <Portrait/>
       </div>
     </section>
@@ -82,6 +82,12 @@ const Home = () => {
         <p>{t.about.replace("{years} سنوات", years > 10 ? `${years} سنة` : `${years} سنوات`).replace("{years}", String(years))}</p>
       </CardContent>
     </Card>
+
+    <SideProjectsTeaser/>
+
+    <ArticleRow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
+
+    <ArticleRow title={t.presentations} articles={talks}/>
 
     <Card>
       <CardHeader><CardTitle className="text-xl">{t.skillsTitle}</CardTitle></CardHeader>
@@ -142,12 +148,6 @@ const Home = () => {
         </CardContent>
       </Card>
     </div>
-
-    <SideProjectsTeaser/>
-
-    <ArticleRow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
-
-    <ArticleRow title={t.presentations} articles={talks}/>
   </div>
   );
 };

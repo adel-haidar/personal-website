@@ -57,6 +57,9 @@ body {
   background: var(--neu-surface);
 }
 
+/* One accent colour, only for the main actions, so they stand out from the grey surface. */
+.accent.accent { background: oklch(0.48 0.15 262); color: white; }
+
 /* Tailwind 4 leaves buttons with the arrow cursor. */
 button:not(:disabled) { cursor: pointer; }
 

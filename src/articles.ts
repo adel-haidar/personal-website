@@ -21,8 +21,8 @@ export const techArticles: Article[] = [{
 export const languageArticles: Article[] = [{
   to: "/le-verbe-prendre",
   image: "/assets/le-verbe-prendre.jpg",
-  title: "Le Verb Prendre",
-  description: "Une Calamité Conjugeé",
+  title: "Le verbe prendre",
+  description: "Une calamité conjuguée",
   tag: "Français",
 }, {
   to: "/allez-sie",
