@@ -17,7 +17,7 @@ const SideProjects = () => {
         <p className="mt-3 max-w-3xl leading-relaxed">{t.side.intro}</p>
       </header>
       <div className="grid gap-10 lg:grid-cols-2">
-        {sideProjects.map(({key, slug, name, url}) => (
+        {sideProjects.map(({key, slug, name, url, ...links}) => (
           <Card key={key}>
             <CardHeader>
               <CardTitle className="text-xl"><h2><bdi>{name}</bdi></h2></CardTitle>
@@ -34,6 +34,11 @@ const SideProjects = () => {
               </dl>
               <div className="mt-auto flex flex-wrap gap-3">
                 <Button asChild><Link to={`/side-projects/${slug}`}>{t.detail.more}</Link></Button>
+                {"website" in links && (
+                  <Button asChild>
+                    <a href={links.website} target="_blank" rel="noreferrer">{t.side.privateInternet.link}<ExternalLink/></a>
+                  </Button>
+                )}
                 <Button asChild>
                   <a href={url} target="_blank" rel="noreferrer">{t.side[key].link}<ExternalLink/></a>
                 </Button>
