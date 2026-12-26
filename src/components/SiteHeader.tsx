@@ -1,4 +1,5 @@
-import {useEffect, useState} from "react";
+import {useEffect, useState, type MouseEvent} from "react";
+import {flushSync} from "react-dom";
 import {Link, NavLink} from "react-router-dom";
 import {Moon, Sun} from "lucide-react";
 import {Button} from "@/components/ui/neu/button";
@@ -16,13 +17,34 @@ const SiteHeader = () => {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
 
-  const toggleTheme = () => {
+  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+    const next = !dark;
     try {
-      localStorage.setItem("theme", dark ? "light" : "dark");
+      localStorage.setItem("theme", next ? "dark" : "light");
     } catch {
       // Storage can be blocked; the choice then lasts for this visit only.
     }
-    setDark(!dark);
+    const apply = () => {
+      flushSync(() => setDark(next));
+      document.documentElement.classList.toggle("dark", next);
+    };
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      apply();
+      return;
+    }
+    // Wipe the new theme over the old one in a circle growing from the button.
+    const {left, top, width, height} = event.currentTarget.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(apply).ready.then(() => {
+      document.documentElement.animate(
+        {clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]},
+        {duration: 600, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)"},
+      );
+    }).catch(() => {
+      // The browser skipped the animation (e.g. a hidden tab); the theme is applied regardless.
+    });
   };
 
   return (
