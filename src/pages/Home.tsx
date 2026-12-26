@@ -11,6 +11,7 @@ import {yearsOfExperience} from "@/experience";
 import PlaywrightIcon from "@/components/PlaywrightIcon";
 import {languageArticles, talks, techArticles} from "@/articles";
 import ArticleRow from "@/components/ArticleRow";
+import SideProjectsTeaser from "@/components/SideProjectsTeaser";
 import Portrait from "@/components/Portrait";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
 
@@ -141,6 +142,8 @@ const Home = () => {
         </CardContent>
       </Card>
     </div>
+
+    <SideProjectsTeaser/>
 
     <ArticleRow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
 

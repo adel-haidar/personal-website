@@ -11,6 +11,9 @@ import LocalizationModuleFederation
 import TheVerbPrendre from "@/TheVerbPrendre/TheVerbPrendre";
 import AllezSie from "@/AllezSie/AllezSie";
 import EudiBanking from "@/EudiBanking/EudiBanking";
+import SideProjects from "@/pages/SideProjects";
+import LetItGo from "@/pages/LetItGo";
+import PrivateInternet from "@/pages/PrivateInternet";
 
 // The talks are only downloaded when one is opened.
 const Presentation = lazy(() => import("@/pages/Presentation"));
@@ -38,6 +41,9 @@ const Shell = () => {
           <Route path="/localization-module-federation" element={<LocalizationModuleFederation/>}/>
           <Route path="/le-verbe-prendre" element={<TheVerbPrendre/>}/>
           <Route path="/allez-sie" element={<AllezSie/>}/>
+          <Route path="/side-projects" element={<SideProjects/>}/>
+          <Route path="/side-projects/let-it-go" element={<LetItGo/>}/>
+          <Route path="/side-projects/private-internet" element={<PrivateInternet/>}/>
           <Route path="/eudi-banking" element={<EudiBanking/>}/>
         </Routes>
       </main>

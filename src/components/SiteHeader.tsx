@@ -13,6 +13,7 @@ const SiteHeader = () => {
     {to: "/tech-articles", label: t.nav.tech, more: t.nav.techMore},
     {to: "/language-learning", label: t.nav.language, more: t.nav.languageMore},
     {to: "/presentations", label: t.nav.talks},
+    {to: "/side-projects", label: t.nav.ideas},
   ];
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
 
@@ -51,11 +52,11 @@ const SiteHeader = () => {
   };
 
   return (
-    <header className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-3 pt-5 sm:gap-3 sm:px-6">
+    <header className="relative z-20 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-2 px-3 pt-5 sm:flex-nowrap sm:justify-between sm:gap-3 sm:px-6">
       <Link to="/" aria-label={t.nav.home} className="neu neu-convex hidden size-11 items-center justify-center rounded-full font-serif text-xl sm:flex">
         {t.monogram}
       </Link>
-      <nav aria-label="Main" className="relative z-[1] neu-pressed flex gap-1 rounded-full p-1.5 [--neu-depth:0.35]">
+      <nav aria-label="Main" className="relative z-[1] neu-pressed order-last flex gap-1 sm:order-none rounded-full p-1.5 [--neu-depth:0.35]">
         {links.map(({to, label, more}) => (
           <NavLink key={to} to={to} end={to === "/"}
                    className="nav-link rounded-full px-2 py-1.5 text-xs sm:text-sm font-medium text-(--neu-text-muted) sm:px-4 aria-[current=page]:text-(--neu-text)">
@@ -63,7 +64,7 @@ const SiteHeader = () => {
           </NavLink>
         ))}
       </nav>
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex w-full items-center justify-end gap-2 sm:w-auto sm:gap-3">
       <LanguageSwitcher/>
       <Button size="icon-lg" className="relative z-[1] rounded-full [--neu-depth:0.5]" onClick={toggleTheme}
               aria-label={dark ? t.switchToLight : t.switchToDark}>

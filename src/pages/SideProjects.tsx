@@ -1,0 +1,55 @@
+import {ExternalLink} from "lucide-react";
+import {Link} from "react-router-dom";
+import {useI18n} from "@/i18n";
+import {sideProjects} from "@/sideProjects";
+import IdeaForm from "@/components/IdeaForm";
+import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
+import {Button} from "@/components/ui/neu/button";
+
+const parts = ["problem", "built", "missed", "input"] as const;
+
+const SideProjects = () => {
+  const {t} = useI18n();
+  return (
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-10">
+      <header>
+        <h1 className="text-3xl font-bold">{t.side.title}</h1>
+        <p className="mt-3 max-w-3xl leading-relaxed">{t.side.intro}</p>
+      </header>
+      <div className="grid gap-10 lg:grid-cols-2">
+        {sideProjects.map(({key, slug, name, url, ...links}) => (
+          <Card key={key}>
+            <CardHeader>
+              <CardTitle className="text-xl"><h2><bdi>{name}</bdi></h2></CardTitle>
+              <p className="text-sm text-(--neu-text-muted)">{t.side[key].pitch}</p>
+            </CardHeader>
+            <CardContent className="flex flex-1 flex-col items-start gap-4">
+              <dl className="flex flex-col gap-4 text-sm leading-relaxed">
+                {parts.map((part) => (
+                  <div key={part}>
+                    <dt className="font-semibold">{t.side.labels[part]}</dt>
+                    <dd>{t.side[key][part]}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-auto flex flex-wrap gap-3">
+                <Button asChild><Link to={`/side-projects/${slug}`}>{t.detail.more}</Link></Button>
+                {"website" in links && (
+                  <Button asChild>
+                    <a href={links.website} target="_blank" rel="noreferrer">{t.side.privateInternet.link}<ExternalLink/></a>
+                  </Button>
+                )}
+                <Button asChild>
+                  <a href={url} target="_blank" rel="noreferrer">{t.side[key].link}<ExternalLink/></a>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+      <IdeaForm/>
+    </div>
+  );
+};
+
+export default SideProjects;
