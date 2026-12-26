@@ -6,7 +6,7 @@ import {useI18n} from "@/i18n";
 import {Button} from "@/components/ui/neu/button";
 import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/neu/tooltip";
 
-const links = [
+export const links = [
   {label: "viewCv", href: "/assets/cv.pdf", Icon: FileText, newTab: true},
   {label: "emailMe", href: "mailto:info@adel-haidar.com", Icon: Mail, newTab: false},
   {label: "LinkedIn", href: "https://www.linkedin.com/in/adel-haidar-7937689a/", Icon: CiLinkedin, newTab: true},
