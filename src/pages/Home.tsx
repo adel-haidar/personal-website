@@ -1,5 +1,5 @@
 import {languageArticles, techArticles} from "@/articles";
-import ArticleGrid from "@/components/ArticleGrid";
+import ArticleRow from "@/components/ArticleRow";
 import Portrait from "@/components/Portrait";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
 
@@ -103,10 +103,7 @@ const Home = () => (
       </Card>
     </div>
 
-    <section>
-      <h2 className="mb-6 text-2xl font-bold">Writing</h2>
-      <ArticleGrid articles={[...techArticles, ...languageArticles]}/>
-    </section>
+    <ArticleRow title="Writing" articles={[...techArticles, ...languageArticles]}/>
   </div>
 );
 
