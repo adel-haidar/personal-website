@@ -1,0 +1,24 @@
+import type {ReactNode} from "react";
+import {Link} from "react-router-dom";
+import {ArrowLeft} from "lucide-react";
+import {Button} from "@/components/ui/neu/button";
+import {Card, CardContent} from "@/components/ui/neu/card";
+
+type Props = {image: string; alt: string; title: string; lang: string; back: string; children: ReactNode};
+
+const ArticleLayout = ({image, alt, title, lang, back, children}: Props) => (
+  <article className="mx-auto w-full max-w-3xl">
+    <Button asChild size="sm" className="mb-8 rounded-full [--neu-depth:0.5]">
+      <Link to={back}><ArrowLeft/> All articles</Link>
+    </Button>
+    <Card className="overflow-hidden pt-0">
+      <img src={image} alt={alt} className="aspect-video w-full object-cover"/>
+      <CardContent className="prose sm:px-10" lang={lang}>
+        <h1 className="mt-2 mb-6 !text-2xl sm:!text-4xl">{title}</h1>
+        {children}
+      </CardContent>
+    </Card>
+  </article>
+);
+
+export default ArticleLayout;

@@ -1,16 +1,8 @@
+import ArticleLayout from "@/components/ArticleLayout";
+
 const TheVerbPrendre = () => (
-    <div className="max-w-4xl">
-      <div className="h-40"/>
-      <img src="/assets/le-verb-prendre.jpg" alt="localization and module federation"/>
-      <div
-          className="bg-black text-white justify-center items-center flex flex-col p-4 rounded-lg shadow-lg">
-        <div className="text-sm md:text-lg lg:text-5xl">
-          <br/>
-          <h1 className="text-center">Le Verbe Prendre, Une Calamité Conjuguée</h1>
-          <br/>
-        </div>
-        <div className="text-justify text-sm md:text-lg lg:text-xl text-white leading-relaxed">
-          <span className="float-left mr-4 mb-2 text-9xl font-serif leading-none">L'</span>
+  <ArticleLayout image="/assets/le-verbe-prendre.jpg" alt="Le verbe prendre" title="Le Verbe Prendre, Une Calamité Conjuguée" lang="fr" back="/language-learning">
+<span className="dropcap">L'</span>
           <p>
             humanité a souffert beaucoup, on a enduré Genghis Khan et ses guerres dévastatrices,
             les famines et morts
@@ -153,11 +145,8 @@ const TheVerbPrendre = () => (
             de pierres. Ma langue maternelle est pleine des irrégularités et l’absence de logique.
             Et c'est pour ça que je me tais ;)
           </p>
-        </div>
-      </div>
-      <div className="h-40"/>
-    </div>
+        
+  </ArticleLayout>
 );
-
 
 export default TheVerbPrendre;

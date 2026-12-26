@@ -1,3 +1,4 @@
+import ArticleLayout from "@/components/ArticleLayout";
 import { Light as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { atomOneDark } from "react-syntax-highlighter/dist/cjs/styles/hljs";
 
@@ -104,17 +105,8 @@ const LocalizationModuleFederation = () => {
     }
   `
   return (
-    <div className="max-w-4xl">
-      <div className="h-40"/>
-      <img src="/assets/localization_Module_Federation.jpg" alt="localization and module federation"/>
-      <div className="bg-black text-white justify-center items-center flex flex-col">
-        <div className="h-20"/>
-        <div className="text-sm md:text-lg lg:text-5xl">
-          <h1>Internationlization, Localization & Module Federation</h1>
-        </div>
-        <div className="h-20"/>
-        <div className="text-justify text-sm md:text-lg lg:text-xl text-white leading-relax">
-          <span className="float-left mr-4 mb-2 text-9xl font-serif leading-none">L</span>
+  <ArticleLayout image="/assets/localization_Module_Federation.jpg" alt="Localization and Module Federation" title="Internationalization, Localization &amp; Module Federation" lang="en" back="/tech-articles">
+<span className="dropcap">L</span>
           <p>
             ocalization and internationalization are indispensable for any web application that is to be used in multiple countries.
             I have always heard these words together, but I only knew that they are used in the context of translating a frontend application.
@@ -263,8 +255,8 @@ const LocalizationModuleFederation = () => {
           <br/>
           <h3><strong>Runtime Translation</strong></h3>
           <br/>
-          <div className="my-8 bg-gray-800 p-4 rounded-lg"> {/* Add some styling to the container */}
-            <h2 className="text-2xl text-white mb-4">Language Switching in Host</h2>
+          <div className="code-well neu-pressed">
+            <h4>Language Switching in Host</h4>
             <SyntaxHighlighter language="jsx" style={atomOneDark} showLineNumbers={true}>
               {languageSwitcherExample}
             </SyntaxHighlighter>
@@ -274,8 +266,8 @@ const LocalizationModuleFederation = () => {
             In a remote, the language change event can be subscribed to in AppComponent as follows:
           </p>
           <br/>
-          <div className="my-8 bg-gray-800 p-4 rounded-lg"> {/* Add some styling to the container */}
-            <h2 className="text-2xl text-white mb-4">Event Listener in Remote</h2>
+          <div className="code-well neu-pressed">
+            <h4>Event Listener in Remote</h4>
             <SyntaxHighlighter language="jsx" style={atomOneDark} showLineNumbers={true}>
               {eventListenerExample}
             </SyntaxHighlighter>
@@ -285,15 +277,15 @@ const LocalizationModuleFederation = () => {
             Translation Files:
           </p>
           <br/>
-          <div className="my-8 bg-gray-800 p-4 rounded-lg"> {/* Add some styling to the container */}
-            <h2 className="text-2xl text-white mb-4">English Translations</h2>
+          <div className="code-well neu-pressed">
+            <h4>English Translations</h4>
             <SyntaxHighlighter language="json" style={atomOneDark} showLineNumbers={true}>
               {englishTranslations}
             </SyntaxHighlighter>
           </div>
           <br/>
-          <div className="my-8 bg-gray-800 p-4 rounded-lg"> {/* Add some styling to the container */}
-            <h2 className="text-2xl text-white mb-4">German Translations</h2>
+          <div className="code-well neu-pressed">
+            <h4>German Translations</h4>
             <SyntaxHighlighter language="json" style={atomOneDark} showLineNumbers={true}>
               {germanTranslations}
             </SyntaxHighlighter>
@@ -303,15 +295,15 @@ const LocalizationModuleFederation = () => {
           <br/>
           <p>In an Angular MFE, the bundles can be configured as follows:</p>
           <br/>
-          <div className="my-8 bg-gray-800 p-4 rounded-lg"> {/* Add some styling to the container */}
-            <h2 className="text-2xl text-white mb-4">In angular.json</h2>
+          <div className="code-well neu-pressed">
+            <h4>In angular.json</h4>
             <SyntaxHighlighter language="json" style={atomOneDark} showLineNumbers={true}>
               {angularJsonBuildTimeExample}
             </SyntaxHighlighter>
           </div>
           <br/>
-          <div className="my-8 bg-gray-800 p-4 rounded-lg"> {/* Add some styling to the container */}
-            <h2 className="text-2xl text-white mb-4">In angular.json</h2>
+          <div className="code-well neu-pressed">
+            <h4>In angular.json</h4>
             <SyntaxHighlighter language="json" style={atomOneDark} showLineNumbers={true}>
               {nginxConfExample}
             </SyntaxHighlighter>
@@ -325,10 +317,8 @@ const LocalizationModuleFederation = () => {
             <li className="!mb-5">Loose coupling and independence of the modules from the host.</li>
             <li>Build time of the modules and performance.</li>
           </ul>
-        </div>
-      </div>
-      <div className="h-40"/>
-    </div>
+        
+  </ArticleLayout>
 );
 };
 
