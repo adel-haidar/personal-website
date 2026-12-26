@@ -3,6 +3,8 @@ import {createContext, useContext, useLayoutEffect, useState, type ReactNode} fr
 // Site chrome and the home page are translated; article bodies stay in the language they were written in.
 // Add a string to `en` and TypeScript will insist on it in every other language.
 const en = {
+  name: "Adel Haidar",
+  monogram: "A",
   nav: {home: "Home", tech: "Tech", techMore: " Articles", language: "Language", languageMore: " Learning"},
   switchToLight: "Switch to light theme",
   switchToDark: "Switch to dark theme",
@@ -37,6 +39,8 @@ const en = {
 export type Messages = typeof en;
 
 const de: Messages = {
+  name: "Adel Haidar",
+  monogram: "A",
   nav: {home: "Start", tech: "Tech", techMore: "-Artikel", language: "Sprachen", languageMore: " lernen"},
   switchToLight: "Zum hellen Design wechseln",
   switchToDark: "Zum dunklen Design wechseln",
@@ -69,6 +73,8 @@ const de: Messages = {
 };
 
 const fr: Messages = {
+  name: "Adel Haidar",
+  monogram: "A",
   nav: {home: "Accueil", tech: "Tech", techMore: " : articles", language: "Langues", languageMore: ""},
   switchToLight: "Passer au thème clair",
   switchToDark: "Passer au thème sombre",
@@ -101,11 +107,13 @@ const fr: Messages = {
 };
 
 const ar: Messages = {
+  name: "عادل حيدر",
+  monogram: "ع",
   nav: {home: "الرئيسية", tech: "تقنية", techMore: "", language: "اللغات", languageMore: ""},
   switchToLight: "التبديل إلى المظهر الفاتح",
   switchToDark: "التبديل إلى المظهر الداكن",
   chooseLanguage: "اللغة",
-  jobTitle: "مهندس برمجيات أول",
+  jobTitle: "مهندس برمجيات خبير",
   hint: "مرّر المؤشر فوق صورتي أو انقر عليها للتواصل معي.",
   getInTouch: "تواصل معي",
   showLinks: "إظهار روابط التواصل",
@@ -114,7 +122,7 @@ const ar: Messages = {
   viewCv: "عرض السيرة الذاتية",
   emailMe: "راسلني",
   aboutTitle: "نبذة عني",
-  about: "مهندس برمجيات أول بخبرة تزيد على 7 سنوات في بناء أنظمة إنتاجية لكبرى البنوك وشركات التأمين الأوروبية (Atruvia وapoBank وAllianz وRabobank)، عملت فيها مهندساً وقائداً تقنياً. أركّز على الأنظمة الخلفية بلغتي Java وKotlin، والبنية القائمة على الأحداث (Kafka وCDC)، ومبادئ Clean Architecture على OpenShift وKubernetes. أنا شغوف بالحوسبة السحابية والذكاء الاصطناعي، وأطبّق اليوم هذه الخبرة على الذكاء الاصطناعي التوليدي والأنظمة الوكيلة باستخدام AWS Bedrock وClaude.",
+  about: "مهندس برمجيات خبير بخبرة تزيد على 7 سنوات في بناء أنظمة إنتاجية لكبرى البنوك وشركات التأمين الأوروبية (Atruvia وapoBank وAllianz وRabobank)، عملت فيها مهندساً وقائداً تقنياً. أركّز على الأنظمة الخلفية بلغتي Java وKotlin، والبنية القائمة على الأحداث (Kafka وCDC)، ومبادئ Clean Architecture على OpenShift وKubernetes. أنا شغوف بالحوسبة السحابية والذكاء الاصطناعي، وأطبّق اليوم هذه الخبرة على الذكاء الاصطناعي التوليدي والأنظمة الوكيلة باستخدام AWS Bedrock وClaude.",
   skillsTitle: "المهارات",
   areas: {agentic: "الذكاء الاصطناعي الوكيل", backend: "الأنظمة الخلفية", data: "البيانات وتدفقها", testing: "الاختبار", frontend: "الواجهات الأمامية", cloud: "السحابة وDevOps", architecture: "البنية البرمجية", leadership: "القيادة"},
   agentic: ["حلقات الوكلاء", "تنسيق مركزي بين الوكيل المنسّق والوكلاء الفرعيين", "تقسيم المهام", "تصميم أدوات MCP ودمجها", "Claude Agent SDK", "إعداد Claude Code ‏(CLAUDE.md والمهارات والوكلاء الفرعيين)", "المخرجات المهيكلة والتقييمات", "إدارة السياق", "أنماط التصعيد إلى الإنسان"],

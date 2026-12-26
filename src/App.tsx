@@ -1,4 +1,5 @@
 import './App.css'
+import '@fontsource/aref-ruqaa/arabic-700.css'
 import {useEffect} from "react";
 import {Route, Routes, useLocation} from "react-router-dom"
 import {languageArticles, techArticles} from "@/articles";
@@ -36,7 +37,7 @@ const Shell = () => {
         </Routes>
       </main>
       <footer className="pb-8 text-center text-sm text-(--neu-text-muted)">
-        © {new Date().getFullYear()} Adel Haidar
+        © {new Date().getFullYear()} {t.name}
       </footer>
     </div>
   );

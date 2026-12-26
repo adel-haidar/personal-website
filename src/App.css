@@ -67,6 +67,12 @@ button:not(:disabled) { cursor: pointer; }
   font-family: Georgia, "Times New Roman", serif; font-size: clamp(0.8rem, 2.4vw, 1.1rem);
   font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase;
 }
+.name-arabic {
+  display: block; text-align: center; white-space: nowrap; line-height: 1.5;
+  font-family: "Aref Ruqaa", serif; font-weight: 700; font-size: clamp(3.5rem, 15vw, 6rem);
+}
+/* The title sits centred under the Arabic name rather than offset for the Latin artwork. */
+[dir="rtl"] h1 .job-title { text-align: center; padding-right: 0; font-size: 1.35rem; }
 .signature { filter: brightness(0); opacity: 0.82; }
 .dark .signature { filter: none; opacity: 0.95; }
 

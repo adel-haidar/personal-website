@@ -51,14 +51,17 @@ const languages = [
 ] as const;
 
 const Home = () => {
-  const {t} = useI18n();
+  const {t, rtl} = useI18n();
   return (
   <div className="mx-auto flex w-full max-w-6xl flex-col gap-10">
     <section className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
       <div className="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left">
         <h1 dir="ltr" className="w-full max-w-lg">
           {/* The artwork's own subtitle is clipped off so the title can follow the CV. */}
-          <img src="/assets/name-and-title.svg" alt="Adel Haidar" className="signature name-art w-full"/>
+          {/* The brush artwork is Latin, so Arabic sets the name in a Ruqaa calligraphy face instead. */}
+          {rtl
+            ? <span className="name-arabic" dir="rtl">{t.name}</span>
+            : <img src="/assets/name-and-title.svg" alt={t.name} className="signature name-art w-full"/>}
           <span className="job-title" dir="auto">{t.jobTitle}</span>
         </h1>
         <p className="mt-6 text-sm text-(--neu-text-muted)">{t.hint}</p>

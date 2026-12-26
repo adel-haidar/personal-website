@@ -51,7 +51,7 @@ const SiteHeader = () => {
   return (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 pt-5 sm:px-6">
       <Link to="/" aria-label={t.nav.home} className="neu neu-convex hidden size-11 items-center justify-center rounded-full font-serif text-xl sm:flex">
-        A
+        {t.monogram}
       </Link>
       <nav aria-label="Main" className="neu-pressed flex gap-1 rounded-full p-1.5 [--neu-depth:0.35]">
         {links.map(({to, label, more}) => (
