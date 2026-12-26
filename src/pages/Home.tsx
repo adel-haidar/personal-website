@@ -53,10 +53,10 @@ const Home = () => (
         <p>
           Senior software engineer with 7+ years building production systems for major European banks and insurers
           (Atruvia, apoBank, Allianz, Rabobank), working as engineer and tech lead. Focused on Java/Kotlin backends,
-          event-driven architecture (Kafka, CDC) and Clean Architecture on OpenShift and Kubernetes, and now applying
-          that foundation to GenAI and agentic systems on AWS Bedrock and Claude.
+          event-driven architecture (Kafka, CDC) and Clean Architecture on OpenShift and Kubernetes. Enthusiastic
+          about the cloud and AI, I am now applying that foundation to GenAI and agentic systems on AWS Bedrock and
+          Claude.
         </p>
-        <p>I am enthusiastic about the cloud and AI.</p>
       </CardContent>
     </Card>
 

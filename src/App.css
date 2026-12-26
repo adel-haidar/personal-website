@@ -50,6 +50,9 @@ body {
   background: var(--neu-surface);
 }
 
+/* Tailwind 4 leaves buttons with the arrow cursor. */
+button:not(:disabled) { cursor: pointer; }
+
 /* The signature logo is white artwork, so it is inked dark on the light surface. */
 .name-art { clip-path: inset(0 0 21% 0); margin-bottom: -6%; }
 .job-title {
@@ -89,7 +92,7 @@ body {
   mix-blend-mode: normal;
 }
 
-/* The links wait behind the portrait and fly out to an arc on its left. */
+/* The links wait behind the portrait and fly out to an arc on its right. */
 .orbit {
   --ring: 9.5rem;
   position: relative; display: grid; place-items: center; border-radius: 50%;
@@ -97,6 +100,9 @@ body {
 }
 @media (min-width: 40rem) { .orbit { --ring: 11rem; } }
 .orbit .portrait { position: relative; z-index: 1; }
+/* Out of the grid flow, so the portrait stays at the exact centre of the arc. */
+.orbit ul { position: absolute; inset: 0; pointer-events: none; }
+.orbit-item { pointer-events: auto; }
 .orbit-item {
   position: absolute; top: calc(50% - 1.5rem); left: calc(50% - 1.5rem);
   visibility: hidden; opacity: 0; scale: 0.4; translate: 0 0;

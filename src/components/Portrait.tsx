@@ -3,6 +3,7 @@ import {FaGithub, FaInstagram} from "react-icons/fa";
 import {CiLinkedin} from "react-icons/ci";
 import {FileText, Mail} from "lucide-react";
 import {Button} from "@/components/ui/neu/button";
+import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/neu/tooltip";
 
 const links = [
   {label: "View CV", href: "/assets/cv.pdf", Icon: FileText, newTab: true},
@@ -12,7 +13,7 @@ const links = [
   {label: "Instagram", href: "https://www.instagram.com/adel.haider.946/", Icon: FaInstagram, newTab: true},
 ];
 
-// Hovering, tapping or focusing the portrait fans the links out along its left side.
+// Hovering, tapping or focusing the portrait fans the links out along its right side.
 const Portrait = () => {
   const [open, setOpen] = useState(false);
   const orbit = useRef<HTMLDivElement>(null);
@@ -51,17 +52,21 @@ const Portrait = () => {
       </button>
       <ul aria-label="Contact and profiles">
         {links.map(({label, href, Icon, newTab}, index) => {
-          // Evenly spaced over 140 degrees of the left side, first link at the top.
-          const angle = (250 - index * (140 / (links.length - 1))) * (Math.PI / 180);
+          // Evenly spaced over 140 degrees of the right side, first link at the top.
+          const angle = (-70 + index * (140 / (links.length - 1))) * (Math.PI / 180);
           return (
             <li key={label} className="orbit-item"
                 style={{"--x": Math.cos(angle), "--y": Math.sin(angle), "--i": index} as CSSProperties}>
-              <Button asChild size="icon-lg" className="size-12 rounded-full [--neu-depth:0.6]">
-                <a href={href} aria-label={label} title={label}
-                   {...(newTab && {target: "_blank", rel: "noopener noreferrer"})}>
-                  <Icon className="!size-5"/>
-                </a>
-              </Button>
+              <Tooltip disableHoverableContent>
+                <TooltipTrigger asChild>
+                  <Button asChild size="icon-lg" className="size-12 rounded-full [--neu-depth:0.6]">
+                    <a href={href} aria-label={label} {...(newTab && {target: "_blank", rel: "noopener noreferrer"})}>
+                      <Icon className="!size-5"/>
+                    </a>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="right" className="pointer-events-none">{label}</TooltipContent>
+              </Tooltip>
             </li>
           );
         })}
