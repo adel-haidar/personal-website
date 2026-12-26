@@ -58,7 +58,7 @@ const IdeaForm = ({topic}: {topic?: string}) => {
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden"/>
           <div className="flex flex-col items-start gap-3 sm:col-span-2">
             <p className="text-xs text-(--neu-text-muted)">{t.form.privacy} <Link to="/datenschutz" className="underline">{privacy[locale].link}</Link></p>
-            <Button type="submit" disabled={state === "sending"}>{state === "sending" ? t.form.sending : t.form.send}</Button>
+            <Button type="submit" className="accent" disabled={state === "sending"}>{state === "sending" ? t.form.sending : t.form.send}</Button>
             <p role="status" className="text-sm">
               {state === "sent" && t.form.sent}
               {state === "failed" && <>{t.form.failed} <a className="underline" href={`mailto:${address}`} dir="ltr">{address}</a></>}

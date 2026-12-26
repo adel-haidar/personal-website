@@ -57,6 +57,9 @@ body {
   background: var(--neu-surface);
 }
 
+/* One accent colour, only for the main actions, so they stand out from the grey surface. */
+.accent.accent { background: oklch(0.48 0.15 262); color: white; }
+
 /* Tailwind 4 leaves buttons with the arrow cursor. */
 button:not(:disabled) { cursor: pointer; }
 
@@ -588,3 +591,5 @@ button.row[aria-pressed="true"] { background: var(--field); color: white; }
   border: 1px solid var(--rule); transition: background-color 200ms, border-color 200ms, color 200ms; }
 .chip-lit { background: var(--saffron); border-color: var(--saffron); color: oklch(0.2 0.05 270); font-weight: 600; }
 .line { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--rule); font-size: 0.9375rem; }
+/* On the cobalt field the main action is saffron, not the blue accent. */
+.hero .accent.accent { background: var(--saffron); color: oklch(0.2 0.05 270); }

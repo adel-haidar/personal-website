@@ -65,22 +65,23 @@ const Home = () => {
   return (
   <>
     <section className="hero neu-ground">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-8 md:grid-cols-[1.4fr_1fr]">
-        <div className="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-start">
-          <h1 dir="ltr" className="w-full max-w-lg">
-            {/* The artwork's own subtitle is clipped off so the title can follow the CV. */}
-            {/* The brush artwork is Latin, so Arabic has its own calligraphy. */}
-            {rtl
-              ? <img src="/assets/name-arabic.png" alt={t.name} className="signature name-arabic mx-auto w-full"/>
-              : <img src="/assets/name-and-title.svg" alt={t.name} className="signature name-art w-full"/>}
-            <span className="job-title" dir="auto"><Decode text={t.jobTitle}/></span>
-          </h1>
-          {/* From 11 on, Arabic counts years in the singular. */}
-          <p className="mt-6 max-w-xl leading-relaxed">{t.about.replace("{years} سنوات", years > 10 ? `${years} سنة` : `${years} سنوات`).replace("{years}", String(years))}</p>
-          <p className="mt-4 text-sm text-(--neu-text-muted)">{t.hint}</p>
-        </div>
-        <div className="order-1 flex justify-center md:order-2">
+      {/* On phones: name, photo, then the text, so the role is on the first screen. */}
+      <div className="mx-auto grid w-full max-w-6xl items-center justify-items-center gap-x-8 gap-y-6 md:grid-cols-[1.4fr_1fr] md:justify-items-start">
+        <h1 dir="ltr" className="w-full max-w-lg self-end text-center md:text-left">
+          {/* The artwork's own subtitle is clipped off so the title can follow the CV. */}
+          {/* The brush artwork is Latin, so Arabic has its own calligraphy. */}
+          {rtl
+            ? <img src="/assets/name-arabic.png" alt={t.name} className="signature name-arabic mx-auto w-full"/>
+            : <img src="/assets/name-and-title.svg" alt={t.name} className="signature name-art w-full"/>}
+          <span className="job-title" dir="auto"><Decode text={t.jobTitle}/></span>
+        </h1>
+        <div className="flex justify-center md:col-start-2 md:row-span-2 md:row-start-1 md:justify-self-center">
           <Portrait/>
+        </div>
+        <div className="max-w-xl self-start text-center md:text-start">
+          {/* From 11 on, Arabic counts years in the singular. */}
+          <p className="leading-relaxed">{t.about.replace("{years} سنوات", years > 10 ? `${years} سنة` : `${years} سنوات`).replace("{years}", String(years))}</p>
+          <p className="mt-4 text-sm text-(--neu-text-muted)">{t.hint}</p>
         </div>
       </div>
     </section>
@@ -115,6 +116,10 @@ const Home = () => {
         </dl>
       </section>
 
+      <SideProjectsTeaser/>
+      <ArticleRow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
+      <ArticleRow title={t.presentations} articles={talks}/>
+
       <div className="grid gap-14 md:grid-cols-[1.5fr_1fr]">
         <section aria-labelledby="cert-title">
           <h2 id="cert-title" className="display text-2xl">{t.certificationsTitle}</h2>
@@ -140,9 +145,6 @@ const Home = () => {
         </section>
       </div>
 
-      <SideProjectsTeaser/>
-      <ArticleRow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
-      <ArticleRow title={t.presentations} articles={talks}/>
     </div>
   </>
   );
