@@ -33,11 +33,11 @@ const Cycle = () => {
           <Choice key={item.name} pressed={i === step} className={spots[i]}
                   onClick={() => { setStep(i); setPlaying(false); }}>{i + 1} · {item.name}</Choice>
         ))}
-        <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? "Anhalten" : "Abspielen"}
+        <button type="button" onClick={() => setPlaying(!playing)}
                 className="col-start-2 row-span-3 row-start-1 grid size-28 place-items-center rounded-full sm:size-44"
                 style={{background: `conic-gradient(var(--d-accent) ${trust}%, color-mix(in srgb, var(--d-fg) 15%, transparent) 0)`}}>
           <span className="grid size-22 place-items-center rounded-full bg-(--d-bg) text-center sm:size-36">
-            <span><span className="big block text-2xl font-bold sm:text-4xl">{trust} %</span><span className="soft text-xs">Vertrauen {playing ? "❚❚" : "▶"}</span></span>
+            <span><span className="big block text-2xl font-bold sm:text-4xl">{trust} %</span><span className="soft text-xs">Vertrauen <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span></span><span className="sr-only">, {playing ? "Anhalten" : "Abspielen"}</span></span>
           </span>
         </button>
       </div>

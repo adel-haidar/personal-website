@@ -19,6 +19,8 @@ const Deck = ({talk}: {talk: Talk}) => {
   const [forward, setForward] = useState(true);
   const stage = useRef<HTMLDivElement>(null);
   const swipe = useRef<{x: number; y: number} | null>(null);
+  const slideRegion = useRef<HTMLElement>(null);
+  const overviewButton = useRef<HTMLButtonElement>(null);
   const slide = slides[index];
 
   const go = useCallback((next: number) => {
@@ -66,7 +68,9 @@ const Deck = ({talk}: {talk: Talk}) => {
     swipe.current = null;
   };
   const stopEscape = (event: KeyboardEvent) => {
-    if (event.key === "Escape") setOverview(false);
+    if (event.key !== "Escape" || !overview) return;
+    overviewButton.current?.focus();
+    setOverview(false);
   };
 
   const position = t.deck.position.replace("{n}", String(index + 1)).replace("{total}", String(slides.length));
@@ -79,13 +83,13 @@ const Deck = ({talk}: {talk: Talk}) => {
       <h1 className="sr-only">{talk.title}</h1>
       {/* The talk keeps its own language and direction, whatever the site is set to. */}
       <div ref={stage} className="deck neu-ground flex flex-col gap-5" dir="ltr" onKeyDown={stopEscape}>
-        <section className={`deck-stage talk-${talk.theme} flex min-h-[36rem] flex-col`} aria-roledescription="slide"
+        <section ref={slideRegion} tabIndex={-1} className={`deck-stage talk-${talk.theme} flex min-h-[36rem] flex-col`} aria-roledescription="slide"
                  aria-label={position} lang={talk.lang} onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
           {overview ? (
             <ol className="grid gap-4 p-5 sm:grid-cols-2 sm:p-10 lg:grid-cols-3">
               {slides.map((item, i) => (
                 <li key={item.title}>
-                  <button type="button" onClick={() => go(i)} aria-current={i === index}
+                  <button type="button" onClick={() => { slideRegion.current?.focus(); go(i); }} aria-current={i === index}
                           className="choice flex h-full w-full flex-col overflow-hidden text-left text-sm aria-[current=true]:font-bold">
                     {item.image && <img src={`/assets/talks/${item.image}`} alt="" className="h-20 w-full object-cover"/>}
                     <span className="flex gap-3 px-4 py-3"><span className="opacity-60">{i + 1}</span>{item.title}</span>
@@ -123,8 +127,10 @@ const Deck = ({talk}: {talk: Talk}) => {
         </div>
 
         <div className="flex items-center justify-between gap-3">
-          <Button size="icon-lg" className="rounded-full [--neu-depth:0.5]" onClick={() => setOverview(!overview)}
-                  aria-label={t.deck.overview} aria-pressed={overview}><LayoutGrid/></Button>
+          <Button asChild size="icon-lg" className="rounded-full [--neu-depth:0.5]">
+            <button type="button" ref={overviewButton} onClick={() => setOverview(!overview)}
+                  aria-label={t.deck.overview} aria-pressed={overview}><LayoutGrid/></button>
+          </Button>
           <div className="flex items-center gap-4">
             <Button size="icon-lg" className="rounded-full [--neu-depth:0.5]" onClick={() => go(index - 1)}
                     disabled={index === 0} aria-label={t.deck.previous}><ChevronLeft/></Button>
