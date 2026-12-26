@@ -6,6 +6,9 @@ import {SiAmazons3, SiAngular, SiApachekafka, SiClaude, SiCucumber, SiDocker, Si
   SiQuarkus, SiReact, SiRedhatopenshift, SiSonarqube, SiSpring, SiSpringboot, SiTrino, SiVuedotjs} from "react-icons/si";
 import {TbBrandAzure} from "react-icons/tb";
 import {useI18n, type Messages} from "@/i18n";
+import Decode from "@/components/Decode";
+import Odometer from "@/components/Odometer";
+import {yearsOfExperience} from "@/experience";
 import PlaywrightIcon from "@/components/PlaywrightIcon";
 import {languageArticles, techArticles} from "@/articles";
 import ArticleRow from "@/components/ArticleRow";
@@ -52,6 +55,14 @@ const languages = [
 
 const Home = () => {
   const {t, rtl} = useI18n();
+  const years = yearsOfExperience();
+  const stats = [
+    {label: t.stats.years, value: years, suffix: "+"},
+    // Atruvia, apoBank, Allianz and Rabobank, as named in the About text.
+    {label: t.stats.clients, value: 4},
+    {label: t.stats.certifications, value: certifications.length},
+    {label: t.stats.languages, value: languages.length},
+  ];
   return (
   <div className="mx-auto flex w-full max-w-6xl flex-col gap-10">
     <section className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
@@ -62,7 +73,7 @@ const Home = () => {
           {rtl
             ? <img src="/assets/name-arabic.png" alt={t.name} className="signature name-arabic mx-auto w-full"/>
             : <img src="/assets/name-and-title.svg" alt={t.name} className="signature name-art w-full"/>}
-          <span className="job-title" dir="auto">{t.jobTitle}</span>
+          <span className="job-title" dir="auto"><Decode text={t.jobTitle}/></span>
         </h1>
         <p className="mt-6 text-sm text-(--neu-text-muted)">{t.hint}</p>
       </div>
@@ -71,10 +82,20 @@ const Home = () => {
       </div>
     </section>
 
+    <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+      {stats.map(({label, value, suffix}) => (
+        <div key={label} className="neu neu-convex flex flex-col-reverse items-center justify-end gap-2 rounded-(--neu-radius) px-3 py-5 text-center">
+          <dt className="text-xs text-(--neu-text-muted)">{label}</dt>
+          <dd className="text-4xl font-bold"><Odometer value={value} suffix={suffix}/></dd>
+        </div>
+      ))}
+    </dl>
+
     <Card>
       <CardHeader><CardTitle className="text-xl">{t.aboutTitle}</CardTitle></CardHeader>
       <CardContent className="flex max-w-4xl flex-col gap-4 leading-relaxed">
-        <p>{t.about}</p>
+        {/* From 11 on, Arabic counts years in the singular. */}
+        <p>{t.about.replace("{years} سنوات", years > 10 ? `${years} سنة` : `${years} سنوات`).replace("{years}", String(years))}</p>
       </CardContent>
     </Card>
 

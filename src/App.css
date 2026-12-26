@@ -180,6 +180,14 @@ button:not(:disabled) { cursor: pointer; }
   .lang-item { transition: none; }
 }
 
+.odometer-strip { transition: translate 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.decode-fade { animation: decode-fade 900ms ease-out; }
+@keyframes decode-fade { from { opacity: 0; filter: blur(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .odometer-strip { transition: none; }
+  .decode-fade { animation: none; }
+}
+
 .prose { font-size: 1.0625rem; line-height: 1.8; }
 .prose p { margin-block: 0.25rem; }
 .prose h1, .prose h2, .prose h3 { font-weight: 700; line-height: 1.3; font-size: 1.35rem; }
