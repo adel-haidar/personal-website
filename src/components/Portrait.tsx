@@ -1,9 +1,8 @@
 import {useEffect, useRef, useState, type CSSProperties} from "react";
 import {FaGithub, FaInstagram} from "react-icons/fa";
 import {CiLinkedin} from "react-icons/ci";
-import {FileText, Mail} from "lucide-react";
+import {FileText, Mail, Plus} from "lucide-react";
 import {Button} from "@/components/ui/neu/button";
-import PuzzlePortrait from "@/components/PuzzlePortrait";
 import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/neu/tooltip";
 
 const links = [
@@ -14,7 +13,7 @@ const links = [
   {label: "Instagram", href: "https://www.instagram.com/adel.haider.946/", Icon: FaInstagram, newTab: true},
 ];
 
-// An unsolved jigsaw at rest. Hovering, tapping or focusing it completes the photo and fans the links out on the right.
+// At rest a pulsing ring and a tag invite a hover; hovering, tapping or focusing fans the links out on the right.
 const Portrait = () => {
   const [open, setOpen] = useState(false);
   const orbit = useRef<HTMLDivElement>(null);
@@ -45,10 +44,15 @@ const Portrait = () => {
         <div className="portrait-frame neu neu-convex rounded-full p-3">
           <div className="neu-pressed rounded-full p-3 [--neu-depth:0.5]">
             <div className="portrait-photo relative overflow-hidden rounded-full">
-              <PuzzlePortrait src="/assets/portrait.jpg" alt="Portrait of Adel Haidar" solved={open} className="size-52 sm:size-64"/>
+              <img src="/assets/portrait.jpg" alt="Portrait of Adel Haidar" draggable={false}
+                   className="size-52 object-cover sm:size-64"/>
             </div>
           </div>
         </div>
+        {/* The invitation: visible at rest, gone once the links are out. */}
+        <span aria-hidden="true" className="portrait-tag neu neu-convex [--neu-depth:0.6]">
+          <Plus className="size-3.5"/>Get in touch
+        </span>
       </button>
       <ul aria-label="Contact and profiles">
         {links.map(({label, href, Icon, newTab}, index) => {
