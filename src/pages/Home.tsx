@@ -58,9 +58,9 @@ const Home = () => {
       <div className="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left">
         <h1 dir="ltr" className="w-full max-w-lg">
           {/* The artwork's own subtitle is clipped off so the title can follow the CV. */}
-          {/* The brush artwork is Latin, so Arabic sets the name in a Ruqaa calligraphy face instead. */}
+          {/* The brush artwork is Latin, so Arabic has its own calligraphy. */}
           {rtl
-            ? <span className="name-arabic" dir="rtl">{t.name}</span>
+            ? <img src="/assets/name-arabic.png" alt={t.name} className="signature name-arabic mx-auto w-full"/>
             : <img src="/assets/name-and-title.svg" alt={t.name} className="signature name-art w-full"/>}
           <span className="job-title" dir="auto">{t.jobTitle}</span>
         </h1>

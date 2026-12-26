@@ -5,7 +5,7 @@ import {locales, useI18n, type Locale} from "@/i18n";
 
 const names: Record<Locale, string> = {en: "English", de: "Deutsch", fr: "Français", ar: "العربية"};
 
-// Hovering, tapping or focusing the globe fans the languages out below it, like the links around the portrait.
+// Hovering, tapping or focusing the globe fans the languages out beside it, like the links around the portrait.
 const LanguageSwitcher = () => {
   const {t, locale, setLocale} = useI18n();
   const [open, setOpen] = useState(false);
@@ -37,10 +37,13 @@ const LanguageSwitcher = () => {
       </Button>
       <ul>
         {locales.map((code, index) => {
-          // Equal steps at one radius, centred under the globe and clear of the theme button and the menu.
-          const angle = (35 + index * (110 / (locales.length - 1))) * (Math.PI / 180);
+          // Equal 30 degree steps at one radius, swinging left, away from the theme button. Small screens
+          // start the arc lower (60° to 150° instead of 90° to 180°) so it does not cover the menu.
+          const at = (start: number) => (start + index * 30) * (Math.PI / 180);
+          const [wide, narrow] = [at(90), at(60)];
           return (
-            <li key={code} className="lang-item" style={{"--x": Math.cos(angle), "--y": Math.sin(angle), "--i": index} as CSSProperties}>
+            <li key={code} className="lang-item" style={{"--x": Math.cos(wide), "--y": Math.sin(wide), "--mx": Math.cos(narrow), "--my": Math.sin(narrow),
+                                             "--i": index} as CSSProperties}>
               <button type="button" lang={code} title={names[code]} aria-label={names[code]} aria-pressed={code === locale}
                       className={`size-10 cursor-pointer rounded-full text-xs font-semibold [--neu-depth:0.5] ${code === locale ? "neu-pressed" : "neu neu-convex"}`}
                       onClick={() => {

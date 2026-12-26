@@ -1,5 +1,4 @@
 import './App.css'
-import '@fontsource/aref-ruqaa/arabic-700.css'
 import {useEffect} from "react";
 import {Route, Routes, useLocation} from "react-router-dom"
 import {languageArticles, techArticles} from "@/articles";
