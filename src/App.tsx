@@ -1,6 +1,6 @@
 import './App.css'
 import {lazy, Suspense, useEffect} from "react";
-import {Route, Routes, useLocation} from "react-router-dom"
+import {Link, Route, Routes, useLocation} from "react-router-dom"
 import {languageArticles, talks, talkSlugs, techArticles} from "@/articles";
 import {I18nProvider, useI18n} from "@/i18n";
 import SiteHeader from "@/components/SiteHeader";
@@ -12,6 +12,8 @@ import TheVerbPrendre from "@/TheVerbPrendre/TheVerbPrendre";
 import AllezSie from "@/AllezSie/AllezSie";
 import EudiBanking from "@/EudiBanking/EudiBanking";
 import SideProjects from "@/pages/SideProjects";
+import Privacy from "@/pages/Privacy";
+import {privacy} from "@/privacy";
 import LetItGo from "@/pages/LetItGo";
 import PrivateInternet from "@/pages/PrivateInternet";
 
@@ -19,7 +21,7 @@ import PrivateInternet from "@/pages/PrivateInternet";
 const Presentation = lazy(() => import("@/pages/Presentation"));
 
 const Shell = () => {
-  const {t} = useI18n();
+  const {t, locale} = useI18n();
   const {pathname} = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -44,11 +46,12 @@ const Shell = () => {
           <Route path="/side-projects" element={<SideProjects/>}/>
           <Route path="/side-projects/let-it-go" element={<LetItGo/>}/>
           <Route path="/side-projects/private-internet" element={<PrivateInternet/>}/>
+          <Route path="/datenschutz" element={<Privacy/>}/>
           <Route path="/eudi-banking" element={<EudiBanking/>}/>
         </Routes>
       </main>
       <footer className="pb-8 text-center text-sm text-(--neu-text-muted)">
-        © {new Date().getFullYear()} {t.name}
+        © {new Date().getFullYear()} {t.name} · <Link to="/datenschutz" className="underline">{privacy[locale].link}</Link>
       </footer>
     </div>
   );
