@@ -4,7 +4,6 @@ import {Route, Routes, useLocation} from "react-router-dom"
 import {languageArticles, techArticles} from "@/articles";
 import SiteHeader from "@/components/SiteHeader";
 import Home from "@/pages/Home";
-import {useCursorLight} from "@/useCursorLight";
 import Articles from "@/pages/Articles";
 import LocalizationModuleFederation
   from "@/LocalizationModuleFederation/LocalizationModuleFederation";
@@ -17,7 +16,6 @@ const App = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-  useCursorLight();
 
   return (
     <div className="neu-ground flex min-h-screen flex-col">
