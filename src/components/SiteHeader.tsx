@@ -12,6 +12,7 @@ const SiteHeader = () => {
     {to: "/", label: t.nav.home},
     {to: "/tech-articles", label: t.nav.tech, more: t.nav.techMore},
     {to: "/language-learning", label: t.nav.language, more: t.nav.languageMore},
+    {to: "/presentations", label: t.nav.talks},
   ];
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
 
