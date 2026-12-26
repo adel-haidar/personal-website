@@ -180,11 +180,9 @@ button:not(:disabled) { cursor: pointer; }
   .lang-item { transition: none; }
 }
 
-.odometer-strip { transition: translate 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .decode-fade { animation: decode-fade 900ms ease-out; }
 @keyframes decode-fade { from { opacity: 0; filter: blur(4px); } }
 @media (prefers-reduced-motion: reduce) {
-  .odometer-strip { transition: none; }
   .decode-fade { animation: none; }
 }
 
