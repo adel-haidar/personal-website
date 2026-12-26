@@ -126,7 +126,7 @@ const Home = () => {
           <ul className="mt-4">
             {certifications.map(({name, date, Icon}) => (
               <li key={name} className="line">
-                <span className="flex items-center gap-3"><Icon className="size-5 shrink-0"/><bdi>{name}</bdi></span>
+                <span className="flex items-center gap-3"><Icon className="size-5 shrink-0" aria-hidden="true"/><bdi>{name}</bdi></span>
                 <span className="shrink-0 text-(--neu-text-muted)">{date}</span>
               </li>
             ))}
