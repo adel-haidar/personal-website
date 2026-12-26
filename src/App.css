@@ -120,7 +120,7 @@ button:not(:disabled) { cursor: pointer; }
   .orbit-item { transition: none; }
 }
 
-/* The portrait itself stays still; it is only the trigger for the links. */
+/* The portrait triggers the links; its dots react to the pointer (see ParticlePortrait). */
 .portrait { cursor: pointer; user-select: none; }
 
 .prose { font-size: 1.0625rem; line-height: 1.8; }

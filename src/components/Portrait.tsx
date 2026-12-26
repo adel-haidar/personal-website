@@ -3,6 +3,7 @@ import {FaGithub, FaInstagram} from "react-icons/fa";
 import {CiLinkedin} from "react-icons/ci";
 import {FileText, Mail} from "lucide-react";
 import {Button} from "@/components/ui/neu/button";
+import ParticlePortrait from "@/components/ParticlePortrait";
 import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/neu/tooltip";
 
 const links = [
@@ -44,8 +45,7 @@ const Portrait = () => {
         <div className="portrait-frame neu neu-convex rounded-full p-3">
           <div className="neu-pressed rounded-full p-3 [--neu-depth:0.5]">
             <div className="portrait-photo relative overflow-hidden rounded-full">
-              <img src="/assets/portrait.jpg" alt="Portrait of Adel Haidar" draggable={false}
-                   className="size-52 object-cover sm:size-64"/>
+              <ParticlePortrait src="/assets/portrait.jpg" alt="Portrait of Adel Haidar" className="size-52 sm:size-64"/>
             </div>
           </div>
         </div>
