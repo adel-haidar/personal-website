@@ -157,6 +157,25 @@ button:not(:disabled) { cursor: pointer; }
   .portrait-frame::after { animation: none; }
 }
 
+.lang-orbit { position: relative; }
+/* While open, an invisible disc keeps the pointer "inside" on its way from the globe to a language. */
+.lang-orbit[data-open]::before { content: ""; position: absolute; inset: -5rem; border-radius: 50%; }
+.lang-orbit ul { position: absolute; inset: 0; pointer-events: none; }
+.lang-item {
+  position: absolute; top: calc(50% - 1.25rem); left: calc(50% - 1.25rem); z-index: 2; pointer-events: auto;
+  visibility: hidden; opacity: 0; scale: 0.4; translate: 0 0; border-radius: 50%; background: var(--neu-surface);
+  transition: translate 400ms cubic-bezier(0.34, 1.4, 0.64, 1), scale 400ms, opacity 200ms, visibility 0s 400ms;
+}
+.lang-item button { display: block; }
+.lang-orbit[data-open] .lang-item {
+  visibility: visible; opacity: 1; scale: 1;
+  translate: calc(var(--x) * 5rem) calc(var(--y) * 5rem);
+  transition-delay: calc(var(--i) * 40ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-item { transition: none; }
+}
+
 .prose { font-size: 1.0625rem; line-height: 1.8; }
 .prose p { margin-block: 0.25rem; }
 .prose h1, .prose h2, .prose h3 { font-weight: 700; line-height: 1.3; font-size: 1.35rem; }

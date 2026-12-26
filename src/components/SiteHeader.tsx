@@ -2,11 +2,12 @@ import {useEffect, useState, type MouseEvent} from "react";
 import {flushSync} from "react-dom";
 import {Link, NavLink} from "react-router-dom";
 import {Moon, Sun} from "lucide-react";
-import {locales, useI18n, type Locale} from "@/i18n";
+import {useI18n} from "@/i18n";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import {Button} from "@/components/ui/neu/button";
 
 const SiteHeader = () => {
-  const {t, locale, setLocale} = useI18n();
+  const {t} = useI18n();
   const links = [
     {to: "/", label: t.nav.home},
     {to: "/tech-articles", label: t.nav.tech, more: t.nav.techMore},
@@ -49,11 +50,11 @@ const SiteHeader = () => {
   };
 
   return (
-    <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 pt-5 sm:px-6">
+    <header className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 pt-5 sm:px-6">
       <Link to="/" aria-label={t.nav.home} className="neu neu-convex hidden size-11 items-center justify-center rounded-full font-serif text-xl sm:flex">
         {t.monogram}
       </Link>
-      <nav aria-label="Main" className="neu-pressed flex gap-1 rounded-full p-1.5 [--neu-depth:0.35]">
+      <nav aria-label="Main" className="relative z-[1] neu-pressed flex gap-1 rounded-full p-1.5 [--neu-depth:0.35]">
         {links.map(({to, label, more}) => (
           <NavLink key={to} to={to} end={to === "/"}
                    className="nav-link rounded-full px-3 py-1.5 text-sm font-medium text-(--neu-text-muted) sm:px-4 aria-[current=page]:text-(--neu-text)">
@@ -62,11 +63,8 @@ const SiteHeader = () => {
         ))}
       </nav>
       <div className="flex items-center gap-2 sm:gap-3">
-      <select aria-label={t.chooseLanguage} value={locale} onChange={(event) => setLocale(event.target.value as Locale)}
-              className="neu neu-convex h-11 cursor-pointer appearance-none rounded-full px-3 text-center text-sm font-semibold [--neu-depth:0.5]">
-        {locales.map((code) => <option key={code} value={code}>{code.toUpperCase()}</option>)}
-      </select>
-      <Button size="icon-lg" className="rounded-full [--neu-depth:0.5]" onClick={toggleTheme}
+      <LanguageSwitcher/>
+      <Button size="icon-lg" className="relative z-[1] rounded-full [--neu-depth:0.5]" onClick={toggleTheme}
               aria-label={dark ? t.switchToLight : t.switchToDark}>
         {dark ? <Sun/> : <Moon/>}
       </Button>
