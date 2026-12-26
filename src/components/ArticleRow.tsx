@@ -1,51 +1,50 @@
-import {useCallback, useEffect, useRef, useState} from "react";
-import {ChevronLeft, ChevronRight} from "lucide-react";
+import {useRef, type MouseEvent, type PointerEvent} from "react";
 import type {Article} from "@/articles";
 import ArticleCard from "@/components/ArticleCard";
-import {Button} from "@/components/ui/neu/button";
 
-// A sideways row that always leaves half a card peeking; the arrows move it half a card at a time.
+// A sideways row that leaves half a card peeking. Touch and touchpads scroll it natively;
+// a mouse, which has no sideways gesture, can drag it.
 const ArticleRow = ({title, articles}: {title: string; articles: Article[]}) => {
-  const row = useRef<HTMLUListElement>(null);
-  const [ends, setEnds] = useState({start: true, end: false});
+  const drag = useRef({x: 0, left: 0, moved: false});
 
-  const update = useCallback(() => {
-    const el = row.current;
-    if (!el) return;
-    setEnds({start: el.scrollLeft <= 1, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 1});
-  }, []);
+  const onPointerDown = (event: PointerEvent<HTMLUListElement>) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    drag.current = {x: event.clientX, left: event.currentTarget.scrollLeft, moved: false};
+  };
 
-  useEffect(() => {
-    update();
-    addEventListener("resize", update);
-    return () => removeEventListener("resize", update);
-  }, [update]);
+  const onPointerMove = (event: PointerEvent<HTMLUListElement>) => {
+    if (event.pointerType !== "mouse" || event.buttons !== 1) return;
+    const row = event.currentTarget;
+    const distance = event.clientX - drag.current.x;
+    if (!drag.current.moved && Math.abs(distance) < 5) return;
+    drag.current.moved = true;
+    row.setPointerCapture(event.pointerId);
+    row.dataset.dragging = "";
+    row.scrollLeft = drag.current.left - distance;
+  };
 
-  const step = (direction: 1 | -1) => {
-    const card = row.current?.firstElementChild;
-    if (card) row.current?.scrollBy({left: direction * card.clientWidth / 2, behavior: "smooth"});
+  const onPointerEnd = (event: PointerEvent<HTMLUListElement>) => {
+    delete event.currentTarget.dataset.dragging;
+  };
+
+  // Letting go after a drag must not open the card under the pointer.
+  const onClickCapture = (event: MouseEvent) => {
+    if (!drag.current.moved) return;
+    drag.current.moved = false;
+    event.preventDefault();
+    event.stopPropagation();
   };
 
   return (
     <section aria-label={title}>
-      <div className="flex items-center justify-between gap-4">
-        <h2 className="text-2xl font-bold">{title}</h2>
-        <div className="flex gap-4">
-          <Button size="icon-lg" className="rounded-full [--neu-depth:0.5]" aria-label="Scroll left"
-                  disabled={ends.start} onClick={() => step(-1)}>
-            <ChevronLeft/>
-          </Button>
-          <Button size="icon-lg" className="rounded-full [--neu-depth:0.5]" aria-label="Scroll right"
-                  disabled={ends.end} onClick={() => step(1)}>
-            <ChevronRight/>
-          </Button>
-        </div>
-      </div>
+      <h2 className="text-2xl font-bold">{title}</h2>
       {/* The padding and matching negative margin keep the cards' shadows from being clipped. */}
-      <ul ref={row} onScroll={update}
-          className="-mx-4 flex gap-8 overflow-x-auto overscroll-x-contain px-4 py-6 [scrollbar-width:none] sm:-mx-6 sm:px-6">
+      <ul onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd} onClickCapture={onClickCapture}
+          onDragStart={(event) => event.preventDefault()}
+          className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-8 overflow-x-auto overscroll-x-contain px-4 py-6 select-none [scrollbar-width:none] data-dragging:snap-none data-dragging:cursor-grabbing sm:-mx-6 sm:scroll-px-6 sm:px-6">
         {articles.map((article) => (
-          <li key={article.to} className="w-[calc((100%-2rem)/1.5)] shrink-0 sm:w-[calc((100%-4rem)/2.5)]">
+          <li key={article.to} className="w-[calc((100%-2rem)/1.5)] shrink-0 snap-start sm:w-[calc((100%-4rem)/2.5)]">
             <ArticleCard article={article}/>
           </li>
         ))}
