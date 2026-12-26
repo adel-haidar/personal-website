@@ -11,6 +11,7 @@ import LocalizationModuleFederation
 import TheVerbPrendre from "@/TheVerbPrendre/TheVerbPrendre";
 import AllezSie from "@/AllezSie/AllezSie";
 import EudiBanking from "@/EudiBanking/EudiBanking";
+import SideProjects from "@/pages/SideProjects";
 
 
 const Shell = () => {
@@ -32,6 +33,7 @@ const Shell = () => {
           <Route path="/localization-module-federation" element={<LocalizationModuleFederation/>}/>
           <Route path="/le-verbe-prendre" element={<TheVerbPrendre/>}/>
           <Route path="/allez-sie" element={<AllezSie/>}/>
+          <Route path="/side-projects" element={<SideProjects/>}/>
           <Route path="/eudi-banking" element={<EudiBanking/>}/>
         </Routes>
       </main>
