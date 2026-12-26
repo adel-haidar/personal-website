@@ -33,10 +33,15 @@ const Portrait = () => {
   return (
     <div ref={orbit} className="orbit" data-open={open || undefined}
          onPointerLeave={(event) => event.pointerType === "mouse" && setOpen(false)}
-         onFocus={(event) => event.target.matches(":focus-visible") && setOpen(true)}
+         onFocus={(event) => !event.currentTarget.contains(event.relatedTarget) && event.target.matches(":focus-visible") && setOpen(true)}
          onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
-         onKeyDown={(event) => event.key === "Escape" && setOpen(false)}>
-      <button type="button" className="portrait rounded-full" aria-expanded={open} aria-label={t.showLinks}
+         onKeyDown={(event) => {
+           if (event.key !== "Escape") return;
+           // The links are hidden once closed, so focus goes back to the photo first.
+           orbit.current?.querySelector<HTMLButtonElement>("button.portrait")?.focus();
+           setOpen(false);
+         }}>
+      <button type="button" className="portrait rounded-full" aria-expanded={open} aria-label={t.getInTouch}
               onPointerEnter={(event) => event.pointerType === "mouse" && setOpen(true)}
               onClick={(event) => {
                 // A mouse already opened the ring by hovering, so only touch and keyboard toggle it.

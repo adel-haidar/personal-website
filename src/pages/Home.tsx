@@ -140,7 +140,7 @@ const Home = () => {
             {certifications.map(({name, date, Icon}) => (
               <li key={name} className="neu-pressed flex justify-between gap-3 px-4 py-3 text-sm [--neu-depth:0.3]">
                 <span className="flex items-center gap-3">
-                  <Icon className="size-5 shrink-0 text-(--neu-text-muted)"/>
+                  <Icon aria-hidden="true" className="size-5 shrink-0 text-(--neu-text-muted)"/>
                   <bdi>{name}</bdi>
                 </span>
                 <span className="shrink-0 text-(--neu-text-muted)">{date}</span>
