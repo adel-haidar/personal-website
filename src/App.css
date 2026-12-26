@@ -554,3 +554,37 @@ button:not(:disabled) { cursor: pointer; }
     color: Highlight;
   }
 }
+/* Home page: a cobalt field for the introduction, a cool white sheet for the work, saffron for what is picked. */
+.home { --neu-surface: oklch(0.985 0.004 275); --field: oklch(0.41 0.19 268); --saffron: oklch(0.82 0.16 80);
+  --rule: color-mix(in oklab, var(--neu-text) 14%, transparent);
+  font-family: "Archivo Variable", ui-sans-serif, system-ui, sans-serif; }
+.dark .home, .dark.home { --neu-surface: oklch(0.19 0.035 272); --field: oklch(0.31 0.15 268); }
+.home .masthead, .home .hero { --neu-surface: var(--field); }
+.home .hero { padding: 1.5rem 1rem 3.5rem; }
+.home .display { font-stretch: 118%; font-weight: 750; line-height: 1.1; letter-spacing: -0.01em; }
+.home .display:lang(ar) { font-stretch: normal; letter-spacing: 0; }
+.hero .signature { filter: none; opacity: 1; }
+.hero .name-arabic { filter: invert(1); }
+.hero .job-title { text-transform: none; letter-spacing: 0; font-family: inherit; font-stretch: 112%; font-weight: 500; font-size: 1.35rem; }
+
+.row { display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr; align-items: center; gap: 1rem; width: 100%;
+  text-align: start; padding: 0.7rem 0.75rem; border-radius: 0.5rem; }
+button.row:hover { background: color-mix(in oklab, var(--neu-text) 6%, transparent); }
+button.row[aria-pressed="true"] { background: var(--field); color: white; }
+.row:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+.row-name { font-weight: 600; }
+.track { position: relative; height: 0.75rem; }
+.track::before { content: ""; position: absolute; inset-inline: 0; top: 50%; border-top: 1px solid currentColor; opacity: 0.18; }
+.bar, .dot { position: absolute; top: 0; height: 100%; border-radius: 2px; background: var(--field); }
+.dot { width: 0.75rem; border-radius: 50%; }
+.dark .bar, .dark .dot { background: oklch(0.7 0.13 268); }
+[aria-pressed="true"] .bar, [aria-pressed="true"] .dot { background: var(--saffron); }
+.row-axis { font-size: 0.75rem; color: var(--neu-text-muted); padding-block: 0.25rem; }
+.detail { border-top: 4px solid var(--saffron); padding-top: 1.25rem; align-self: start; }
+
+.tool-group { display: grid; gap: 0.75rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+@media (min-width: 40rem) { .tool-group { grid-template-columns: 11rem 1fr; } }
+.chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.7rem; border-radius: 0.4rem; font-size: 0.875rem;
+  border: 1px solid var(--rule); transition: background-color 200ms, border-color 200ms, color 200ms; }
+.chip-lit { background: var(--saffron); border-color: var(--saffron); color: oklch(0.2 0.05 270); font-weight: 600; }
+.line { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--rule); font-size: 0.9375rem; }

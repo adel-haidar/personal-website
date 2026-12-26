@@ -1,3 +1,4 @@
+import {useState} from "react";
 import type {ComponentType} from "react";
 import {Award} from "lucide-react";
 import {FaAws, FaJava} from "react-icons/fa6";
@@ -13,7 +14,8 @@ import {languageArticles, talks, techArticles} from "@/articles";
 import ArticleRow from "@/components/ArticleRow";
 import SideProjectsTeaser from "@/components/SideProjectsTeaser";
 import Portrait from "@/components/Portrait";
-import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
+import WorkExplorer from "@/components/WorkExplorer";
+import {engagements, work, type EngagementId} from "@/work";
 
 // Text on this page follows the CV (public/assets/cv.pdf); update both together.
 // Tools are laid out as an aligned grid with the vendors' marks in the text colour; practices read as plain text,
@@ -54,101 +56,95 @@ const languages = [
 ] as const;
 
 const Home = () => {
-  const {t, rtl} = useI18n();
+  const {t, rtl, locale} = useI18n();
   const years = yearsOfExperience();
+  const [picked, setPicked] = useState<EngagementId>("atruvia");
+  const copy = work[locale];
+  const current = engagements.find((item) => item.id === picked)!;
+  const lit = new Set<string>(current.tools);
   return (
-  <div className="mx-auto flex w-full max-w-6xl flex-col gap-10">
-    <section className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
-      <div className="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left">
-        <h1 dir="ltr" className="w-full max-w-lg">
-          {/* The artwork's own subtitle is clipped off so the title can follow the CV. */}
-          {/* The brush artwork is Latin, so Arabic has its own calligraphy. */}
-          {rtl
-            ? <img src="/assets/name-arabic.png" alt={t.name} className="signature name-arabic mx-auto w-full"/>
-            : <img src="/assets/name-and-title.svg" alt={t.name} className="signature name-art w-full"/>}
-          <span className="job-title" dir="auto"><Decode text={t.jobTitle}/></span>
-        </h1>
-        <p className="mt-6 text-sm text-(--neu-text-muted)">{t.hint}</p>
-      </div>
-      <div className="order-1 flex justify-center md:order-2">
-        <Portrait/>
+  <>
+    <section className="hero neu-ground">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-8 md:grid-cols-[1.4fr_1fr]">
+        <div className="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-start">
+          <h1 dir="ltr" className="w-full max-w-lg">
+            {/* The artwork's own subtitle is clipped off so the title can follow the CV. */}
+            {/* The brush artwork is Latin, so Arabic has its own calligraphy. */}
+            {rtl
+              ? <img src="/assets/name-arabic.png" alt={t.name} className="signature name-arabic mx-auto w-full"/>
+              : <img src="/assets/name-and-title.svg" alt={t.name} className="signature name-art w-full"/>}
+            <span className="job-title" dir="auto"><Decode text={t.jobTitle}/></span>
+          </h1>
+          {/* From 11 on, Arabic counts years in the singular. */}
+          <p className="mt-6 max-w-xl leading-relaxed">{t.about.replace("{years} سنوات", years > 10 ? `${years} سنة` : `${years} سنوات`).replace("{years}", String(years))}</p>
+          <p className="mt-4 text-sm text-(--neu-text-muted)">{t.hint}</p>
+        </div>
+        <div className="order-1 flex justify-center md:order-2">
+          <Portrait/>
+        </div>
       </div>
     </section>
 
-    <Card>
-      <CardHeader><CardTitle className="text-xl">{t.aboutTitle}</CardTitle></CardHeader>
-      <CardContent className="flex max-w-4xl flex-col gap-4 leading-relaxed">
-        {/* From 11 on, Arabic counts years in the singular. */}
-        <p>{t.about.replace("{years} سنوات", years > 10 ? `${years} سنة` : `${years} سنوات`).replace("{years}", String(years))}</p>
-      </CardContent>
-    </Card>
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 pt-14 sm:px-6">
+      <WorkExplorer picked={picked} onPick={setPicked}/>
 
-    <Card>
-      <CardHeader><CardTitle className="text-xl">{t.skillsTitle}</CardTitle></CardHeader>
-      <CardContent>
-        <dl className="flex flex-col gap-4">
-          {skills.map((skill) => (
-            <div key={skill.area} className="neu-pressed grid gap-2 px-4 py-3 text-sm [--neu-depth:0.3] sm:grid-cols-[10rem_1fr]">
+      <section aria-labelledby="tools-title">
+        <h2 id="tools-title" className="display text-3xl sm:text-4xl">{copy.tools}</h2>
+        <p className="mt-2 text-(--neu-text-muted)">{copy.used} <bdi className="chip chip-lit">{current.name || copy.agentic}</bdi></p>
+        <dl className="mt-6">
+          {skills.map((skill) => "tools" in skill && (
+            <div key={skill.area} className="tool-group">
               <dt className="font-semibold">{t.areas[skill.area]}</dt>
-              <dd className="leading-relaxed">
-                {"practices" in skill ? t[skill.practices].join(" · ") : (
-                  <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:grid-cols-3 lg:grid-cols-4">
-                    {skill.tools.map(([label, Icon]) => (
-                      <li key={label} className="flex items-start gap-2">
-                        {/* A fixed slot keeps the labels aligned; tools without a published mark get a dot. */}
-                        <span aria-hidden="true" className="flex h-[1lh] w-4 shrink-0 items-center justify-center text-(--neu-text-muted)">
-                          {Icon ? <Icon className="size-4"/> : <span className="size-1.5 rounded-full bg-current"/>}
-                        </span>
-                        <bdi>{label}</bdi>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+              <dd>
+                <ul className="flex flex-wrap gap-2">
+                  {skill.tools.map(([label, Icon]) => (
+                    <li key={label} className={lit.has(label) ? "chip chip-lit" : "chip"}>
+                      {Icon && <Icon className="size-4 shrink-0"/>}<bdi>{label}</bdi>
+                    </li>
+                  ))}
+                </ul>
               </dd>
             </div>
           ))}
+          {(["agentic", "architecture", "leadership"] as const).map((area) => (
+            <div key={area} className="tool-group">
+              <dt className="font-semibold">{t.areas[area]}</dt>
+              <dd className="leading-relaxed">{t[area].join(", ")}</dd>
+            </div>
+          ))}
         </dl>
-      </CardContent>
-    </Card>
+      </section>
 
-    <div className="grid gap-10 md:grid-cols-[1.5fr_1fr]">
-      <Card>
-        <CardHeader><CardTitle className="text-xl">{t.certificationsTitle}</CardTitle></CardHeader>
-        <CardContent>
-          <ul className="flex flex-col gap-4">
+      <div className="grid gap-14 md:grid-cols-[1.5fr_1fr]">
+        <section aria-labelledby="cert-title">
+          <h2 id="cert-title" className="display text-2xl">{t.certificationsTitle}</h2>
+          <ul className="mt-4">
             {certifications.map(({name, date, Icon}) => (
-              <li key={name} className="neu-pressed flex justify-between gap-3 px-4 py-3 text-sm [--neu-depth:0.3]">
-                <span className="flex items-center gap-3">
-                  <Icon className="size-5 shrink-0 text-(--neu-text-muted)"/>
-                  <bdi>{name}</bdi>
-                </span>
+              <li key={name} className="line">
+                <span className="flex items-center gap-3"><Icon className="size-5 shrink-0"/><bdi>{name}</bdi></span>
                 <span className="shrink-0 text-(--neu-text-muted)">{date}</span>
               </li>
             ))}
           </ul>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader><CardTitle className="text-xl">{t.languagesTitle}</CardTitle></CardHeader>
-        <CardContent>
-          <ul className="flex flex-col gap-4">
+        </section>
+        <section aria-labelledby="lang-title">
+          <h2 id="lang-title" className="display text-2xl">{t.languagesTitle}</h2>
+          <ul className="mt-4">
             {languages.map(({name, level}) => (
-              <li key={name} className="neu-pressed flex justify-between px-4 py-3 text-sm [--neu-depth:0.3]">
+              <li key={name} className="line">
                 <span>{t.languages[name]}</span>
                 <span className="text-(--neu-text-muted)">{t.levels[level]}</span>
               </li>
             ))}
           </ul>
-        </CardContent>
-      </Card>
+        </section>
+      </div>
+
+      <SideProjectsTeaser/>
+      <ArticleRow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
+      <ArticleRow title={t.presentations} articles={talks}/>
     </div>
-
-    <SideProjectsTeaser/>
-
-    <ArticleRow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
-
-    <ArticleRow title={t.presentations} articles={talks}/>
-  </div>
+  </>
   );
 };
 

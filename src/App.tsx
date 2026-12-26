@@ -28,9 +28,9 @@ const Shell = () => {
   }, [pathname]);
 
   return (
-    <div className="neu-ground flex min-h-screen flex-col">
-      <SiteHeader/>
-      <main key={pathname} className="page flex-1 px-4 py-10 sm:px-6">
+    <div className={`neu-ground flex min-h-screen flex-col ${pathname === "/" ? "home" : ""}`}>
+      <div className="masthead neu-ground"><SiteHeader/></div>
+      <main key={pathname} className={`page flex-1 ${pathname === "/" ? "min-w-0 pb-10" : "px-4 py-10 sm:px-6"}`}>
         <Routes>
           <Route path="/" element={<Home/>}/>
           <Route path="/tech-articles" element={<Articles title={t.techArticles} articles={techArticles}/>}/>
