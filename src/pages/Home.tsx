@@ -1,6 +1,5 @@
 import {FaGithub, FaInstagram} from "react-icons/fa";
 import {CiLinkedin} from "react-icons/ci";
-import {LiaXingSquare} from "react-icons/lia";
 import {FileText, Mail} from "lucide-react";
 import {languageArticles, techArticles} from "@/articles";
 import ArticleGrid from "@/components/ArticleGrid";
@@ -10,7 +9,6 @@ import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card
 const socials = [
   {label: "GitHub", href: "https://github.com/adel-haidar", Icon: FaGithub},
   {label: "LinkedIn", href: "https://www.linkedin.com/in/adel-haidar-7937689a/", Icon: CiLinkedin},
-  {label: "Xing", href: "https://www.xing.com/profile/Adel_Haidar/web_profiles", Icon: LiaXingSquare},
   {label: "Instagram", href: "https://www.instagram.com/adel.haider.946/", Icon: FaInstagram},
 ];
 
