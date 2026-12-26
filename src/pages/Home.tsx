@@ -9,7 +9,7 @@ import {useI18n, type Messages} from "@/i18n";
 import Decode from "@/components/Decode";
 import {yearsOfExperience} from "@/experience";
 import PlaywrightIcon from "@/components/PlaywrightIcon";
-import {languageArticles, techArticles} from "@/articles";
+import {languageArticles, talks, techArticles} from "@/articles";
 import ArticleRow from "@/components/ArticleRow";
 import SideProjectsTeaser from "@/components/SideProjectsTeaser";
 import Portrait from "@/components/Portrait";
@@ -146,6 +146,8 @@ const Home = () => {
     <SideProjectsTeaser/>
 
     <ArticleRow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
+
+    <ArticleRow title={t.presentations} articles={talks}/>
   </div>
   );
 };

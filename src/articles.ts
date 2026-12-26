@@ -1,6 +1,6 @@
 // `descriptionKey` marks a teaser that follows the site language; the French ones stay French.
 export type Article = {to: string; image: string; title: string; description: string; tag: string;
-  descriptionKey?: "eudiDescription" | "localizationDescription"};
+  descriptionKey?: "eudiDescription" | "localizationDescription" | "glassTalk" | "eudiTalk" | "coopTalk"};
 
 export const techArticles: Article[] = [{
   to: "/eudi-banking",
@@ -30,4 +30,29 @@ export const languageArticles: Article[] = [{
   title: "Allez Sie!",
   description: "Le gag linguistique.",
   tag: "Français",
+}];
+
+export const talkSlugs = ["glass-steagall", "eudi-wallet", "genossenschaftsbanken"] as const;
+
+export const talks: Article[] = [{
+  to: "/presentations/glass-steagall",
+  image: "/assets/talks/cover-glass-steagall.svg",
+  title: "Glass-Steagall: 1929 bis 2008",
+  descriptionKey: "glassTalk",
+  description: "",
+  tag: "Deutsch",
+}, {
+  to: "/presentations/eudi-wallet",
+  image: "/assets/talks/cover-eudi.svg",
+  title: "EUDI Wallet & European Banking",
+  descriptionKey: "eudiTalk",
+  description: "",
+  tag: "English",
+}, {
+  to: "/presentations/genossenschaftsbanken",
+  image: "/assets/talks/cover-genossenschaft.svg",
+  title: "Genossenschaftsbanken",
+  descriptionKey: "coopTalk",
+  description: "",
+  tag: "Deutsch",
 }];

@@ -1,7 +1,7 @@
 import './App.css'
-import {useEffect} from "react";
+import {lazy, Suspense, useEffect} from "react";
 import {Route, Routes, useLocation} from "react-router-dom"
-import {languageArticles, techArticles} from "@/articles";
+import {languageArticles, talks, talkSlugs, techArticles} from "@/articles";
 import {I18nProvider, useI18n} from "@/i18n";
 import SiteHeader from "@/components/SiteHeader";
 import Home from "@/pages/Home";
@@ -15,6 +15,8 @@ import SideProjects from "@/pages/SideProjects";
 import LetItGo from "@/pages/LetItGo";
 import PrivateInternet from "@/pages/PrivateInternet";
 
+// The talks are only downloaded when one is opened.
+const Presentation = lazy(() => import("@/pages/Presentation"));
 
 const Shell = () => {
   const {t} = useI18n();
@@ -32,6 +34,10 @@ const Shell = () => {
           <Route path="/tech-articles" element={<Articles title={t.techArticles} articles={techArticles}/>}/>
           <Route path="/language-learning"
                  element={<Articles title={t.languageArticles} articles={languageArticles}/>}/>
+          <Route path="/presentations" element={<Articles title={t.presentations} articles={talks}/>}/>
+          {talkSlugs.map((slug) => (
+            <Route key={slug} path={`/presentations/${slug}`} element={<Suspense><Presentation slug={slug}/></Suspense>}/>
+          ))}
           <Route path="/localization-module-federation" element={<LocalizationModuleFederation/>}/>
           <Route path="/le-verbe-prendre" element={<TheVerbPrendre/>}/>
           <Route path="/allez-sie" element={<AllezSie/>}/>

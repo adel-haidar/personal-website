@@ -5,7 +5,7 @@ import {createContext, useContext, useLayoutEffect, useState, type ReactNode} fr
 const en = {
   name: "Adel Haidar",
   monogram: "A",
-  nav: {home: "Home", tech: "Tech", techMore: " Articles", language: "Language", languageMore: " Learning", ideas: "Ideas"},
+  nav: {home: "Home", tech: "Tech", techMore: " Articles", language: "Language", languageMore: " Learning", talks: "Talks", ideas: "Ideas"},
   switchToLight: "Switch to light theme",
   switchToDark: "Switch to dark theme",
   chooseLanguage: "Language",
@@ -34,6 +34,11 @@ const en = {
   allArticles: "All articles",
   eudiDescription: "What the EU Digital Identity Wallet means for banks: issuance, verification, credential formats and middleware.",
   localizationDescription: "Explore advanced strategies for international global web applications with modern module federation.",
+  presentations: "Presentations",
+  deck: {all: "All presentations", previous: "Previous slide", next: "Next slide", overview: "All slides", fullscreen: "Full screen", position: "Slide {n} of {total}"},
+  glassTalk: "How a 1933 banking law was born, fell, and what 2008 had to do with it.",
+  eudiTalk: "What the EU Digital Identity Wallet changes for banks, with a selective disclosure demo.",
+  coopTalk: "History, figures and IT of Germany’s cooperative banks.",
   side: {
     title: "Side projects & ideas",
     intro: "Two things I built in my spare time and put online. Neither has found users yet. I’m showing them to share what I tried and to hear your ideas.",
@@ -131,7 +136,7 @@ export type Messages = typeof en;
 const de: Messages = {
   name: "Adel Haidar",
   monogram: "A",
-  nav: {home: "Start", tech: "Tech", techMore: "-Artikel", language: "Sprachen", languageMore: " lernen", ideas: "Ideen"},
+  nav: {home: "Start", tech: "Tech", techMore: "-Artikel", language: "Sprachen", languageMore: " lernen", talks: "Vorträge", ideas: "Ideen"},
   switchToLight: "Zum hellen Design wechseln",
   switchToDark: "Zum dunklen Design wechseln",
   chooseLanguage: "Sprache",
@@ -160,6 +165,11 @@ const de: Messages = {
   allArticles: "Alle Artikel",
   eudiDescription: "Was die EU Digital Identity Wallet für Banken bedeutet: Ausstellung, Verifizierung, Nachweisformate und Middleware.",
   localizationDescription: "Fortgeschrittene Strategien für internationale Webanwendungen mit moderner Module Federation.",
+  presentations: "Präsentationen",
+  deck: {all: "Alle Präsentationen", previous: "Vorherige Folie", next: "Nächste Folie", overview: "Alle Folien", fullscreen: "Vollbild", position: "Folie {n} von {total}"},
+  glassTalk: "Wie ein Bankengesetz von 1933 entstand und fiel, und was 2008 damit zu tun hatte.",
+  eudiTalk: "Was die EU Digital Identity Wallet für Banken ändert, mit Demo zur selektiven Offenlegung.",
+  coopTalk: "Geschichte, Zahlen und IT der Genossenschaftsbanken in Deutschland.",
   side: {
     title: "Nebenprojekte & Ideen",
     intro: "Zwei Dinge, die ich in meiner Freizeit gebaut und online gestellt habe. Beide haben noch keine Nutzer gefunden. Ich zeige sie, um zu teilen, was ich versucht habe, und um Ihre Ideen zu hören.",
@@ -255,7 +265,7 @@ const de: Messages = {
 const fr: Messages = {
   name: "Adel Haidar",
   monogram: "A",
-  nav: {home: "Accueil", tech: "Tech", techMore: " : articles", language: "Langues", languageMore: "", ideas: "Idées"},
+  nav: {home: "Accueil", tech: "Tech", techMore: " : articles", language: "Langues", languageMore: "", talks: "Exposés", ideas: "Idées"},
   switchToLight: "Passer au thème clair",
   switchToDark: "Passer au thème sombre",
   chooseLanguage: "Langue",
@@ -284,6 +294,11 @@ const fr: Messages = {
   allArticles: "Tous les articles",
   eudiDescription: "Ce que le portefeuille d’identité numérique européen signifie pour les banques : émission, vérification, formats d’attestations et middleware.",
   localizationDescription: "Stratégies avancées pour les applications web internationales avec la Module Federation moderne.",
+  presentations: "Présentations",
+  deck: {all: "Toutes les présentations", previous: "Diapositive précédente", next: "Diapositive suivante", overview: "Toutes les diapositives", fullscreen: "Plein écran", position: "Diapositive {n} sur {total}"},
+  glassTalk: "La naissance et la chute d’une loi bancaire de 1933, et son lien avec 2008.",
+  eudiTalk: "Ce que le portefeuille d’identité numérique européen change pour les banques, avec une démo de divulgation sélective.",
+  coopTalk: "Histoire, chiffres et informatique des banques coopératives allemandes.",
   side: {
     title: "Projets personnels et idées",
     intro: "Deux choses que j’ai construites sur mon temps libre et mises en ligne. Aucune n’a encore trouvé ses utilisateurs. Je les montre pour partager ce que j’ai tenté et écouter vos idées.",
@@ -379,7 +394,7 @@ const fr: Messages = {
 const ar: Messages = {
   name: "عادل حيدر",
   monogram: "ع",
-  nav: {home: "الرئيسية", tech: "تقنية", techMore: "", language: "اللغات", languageMore: "", ideas: "أفكار"},
+  nav: {home: "الرئيسية", tech: "تقنية", techMore: "", language: "اللغات", languageMore: "", talks: "عروض", ideas: "أفكار"},
   switchToLight: "التبديل إلى المظهر الفاتح",
   switchToDark: "التبديل إلى المظهر الداكن",
   chooseLanguage: "اللغة",
@@ -408,6 +423,11 @@ const ar: Messages = {
   allArticles: "كل المقالات",
   eudiDescription: "ماذا تعني محفظة الهوية الرقمية الأوروبية للبنوك: الإصدار والتحقق وصيغ الإثباتات والبرمجيات الوسيطة.",
   localizationDescription: "استراتيجيات متقدمة لتطبيقات الويب العالمية باستخدام Module Federation الحديثة.",
+  presentations: "العروض التقديمية",
+  deck: {all: "كل العروض", previous: "الشريحة السابقة", next: "الشريحة التالية", overview: "كل الشرائح", fullscreen: "ملء الشاشة", position: "الشريحة {n} من {total}"},
+  glassTalk: "كيف وُلد قانون مصرفي عام 1933 وكيف سقط، وما علاقة أزمة 2008 به.",
+  eudiTalk: "ما الذي تغيّره محفظة الهوية الرقمية الأوروبية للبنوك، مع تجربة للإفصاح الانتقائي.",
+  coopTalk: "تاريخ البنوك التعاونية الألمانية وأرقامها وأنظمتها المعلوماتية.",
   side: {
     title: "مشاريع جانبية وأفكار",
     intro: "مشروعان بنيتهما في وقت فراغي ونشرتهما على الإنترنت. لم يجد أي منهما مستخدمين بعد. أعرضهما لأشارك ما حاولت القيام به وأسمع أفكاركم.",
