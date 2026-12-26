@@ -101,12 +101,16 @@ button:not(:disabled) { cursor: pointer; }
 
 /* The links wait behind the portrait and fly out to an arc on its right. */
 .orbit {
-  --ring: 9.5rem;
+  --ring: min(9.5rem, calc(50vw - 2.5rem));
   position: relative; display: grid; place-items: center; border-radius: 50%;
   width: calc(2 * var(--ring) + 3rem); height: calc(2 * var(--ring) + 3rem);
 }
 @media (min-width: 40rem) { .orbit { --ring: 11rem; } }
 .orbit .portrait { position: relative; z-index: 1; }
+/* In right-to-left the photo sits on the left, so the links fan out to that side. */
+[dir="rtl"] .orbit { --mirror: -1; }
+/* Arabic letters join, so they must not be tracked apart. */
+.job-title:dir(rtl) { letter-spacing: 0; }
 /* Out of the grid flow, so the portrait stays at the exact centre of the arc. */
 .orbit ul { position: absolute; inset: 0; pointer-events: none; }
 .orbit-item { pointer-events: auto; }
@@ -117,7 +121,7 @@ button:not(:disabled) { cursor: pointer; }
 }
 .orbit[data-open] .orbit-item {
   z-index: 2; visibility: visible; opacity: 1; scale: 1;
-  translate: calc(var(--x) * var(--ring)) calc(var(--y) * var(--ring));
+  translate: calc(var(--x) * var(--ring) * var(--mirror, 1)) calc(var(--y) * var(--ring));
   transition-delay: calc(var(--i) * 40ms);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -155,13 +159,13 @@ button:not(:disabled) { cursor: pointer; }
 .prose h3 { margin-top: 0.75rem; }
 .prose p { text-wrap: pretty; }
 .prose h4 { font-weight: 600; margin-bottom: 0.5rem; }
-.prose ul { list-style: disc; padding-left: 1.5rem; margin-block: 0.5rem; }
+.prose ul { list-style: disc; padding-inline-start: 1.5rem; margin-block: 0.5rem; }
 .prose .dropcap { float: left; margin: 0.25rem 0.75rem 0 0; font-family: Georgia, serif; font-size: 4.5rem; line-height: 1; }
 .prose pre { overflow-x: auto; font-size: 0.85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .prose .code-well { margin-block: 1.5rem; padding: 1rem; }
 .prose .code-well pre { white-space: pre; overflow-wrap: normal; border-radius: 0.5rem; }
 .prose table { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-.prose th, .prose td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid color-mix(in oklch, var(--neu-text) 15%, transparent); }
+.prose th, .prose td { text-align: start; padding: 0.5rem 0.75rem; border-bottom: 1px solid color-mix(in oklch, var(--neu-text) 15%, transparent); }
 @media (max-width: 640px) {
   .prose table { font-size: 0.8rem; }
   .prose th, .prose td { padding: 0.4rem 0.25rem; }

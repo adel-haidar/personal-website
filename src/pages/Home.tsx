@@ -5,6 +5,7 @@ import {SiAmazons3, SiAngular, SiApachekafka, SiClaude, SiCucumber, SiDocker, Si
   SiJenkins, SiJson, SiJunit5, SiKotlin, SiKubernetes, SiLiquibase, SiOracle, SiPostgresql,
   SiQuarkus, SiReact, SiRedhatopenshift, SiSonarqube, SiSpring, SiSpringboot, SiTrino, SiVuedotjs} from "react-icons/si";
 import {TbBrandAzure} from "react-icons/tb";
+import {useI18n, type Messages} from "@/i18n";
 import PlaywrightIcon from "@/components/PlaywrightIcon";
 import {languageArticles, techArticles} from "@/articles";
 import ArticleRow from "@/components/ArticleRow";
@@ -15,24 +16,21 @@ import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card
 // Tools are laid out as an aligned grid with the vendors' marks in the text colour; practices read as plain text,
 // so icons never sit in the middle of a running line.
 type Tool = [label: string, Icon?: ComponentType<{className?: string}>];
-type Skill = {area: string} & ({tools: Tool[]} | {practices: string[]});
+type Skill = {area: keyof Messages["areas"]} & ({tools: Tool[]} | {practices: "agentic" | "architecture" | "leadership"});
 
 const skills: Skill[] = [
-  {area: "Agentic AI", practices: ["Agentic loops", "Hub-and-spoke coordinator–subagent orchestration", "Task decomposition",
-    "MCP tool design and integration", "Claude Agent SDK", "Claude Code configuration (CLAUDE.md, skills, subagents)",
-    "Structured outputs and evals", "Context management", "Human escalation patterns"]},
-  {area: "Backend", tools: [["Java 8–21", FaJava], ["Kotlin", SiKotlin], ["Spring Boot", SiSpringboot],
+  {area: "agentic", practices: "agentic"},
+  {area: "backend", tools: [["Java 8–21", FaJava], ["Kotlin", SiKotlin], ["Spring Boot", SiSpringboot],
     ["Spring Modulith", SiSpring], ["Spring Integration", SiSpring], ["Quarkus", SiQuarkus]]},
-  {area: "Data & Streaming", tools: [["Kafka", SiApachekafka], ["Debezium (CDC)"], ["Trino", SiTrino], ["PostgreSQL", SiPostgresql],
+  {area: "data", tools: [["Kafka", SiApachekafka], ["Debezium (CDC)"], ["Trino", SiTrino], ["PostgreSQL", SiPostgresql],
     ["Oracle SQL", SiOracle], ["Liquibase", SiLiquibase], ["S3", SiAmazons3], ["JSON Schema", SiJson], ["Data Products"]]},
-  {area: "Testing", tools: [["Playwright", PlaywrightIcon], ["Cucumber / Gherkin", SiCucumber], ["JUnit", SiJunit5],
+  {area: "testing", tools: [["Playwright", PlaywrightIcon], ["Cucumber / Gherkin", SiCucumber], ["JUnit", SiJunit5],
     ["Testcontainers"], ["RestAssured"], ["Mockito"]]},
-  {area: "Frontend", tools: [["Angular (Module Federation)", SiAngular], ["Vue.js", SiVuedotjs], ["React", SiReact]]},
-  {area: "Cloud & DevOps", tools: [["AWS (Bedrock, Lambda, S3, SES)", FaAws], ["OpenShift", SiRedhatopenshift], ["Kubernetes", SiKubernetes],
+  {area: "frontend", tools: [["Angular (Module Federation)", SiAngular], ["Vue.js", SiVuedotjs], ["React", SiReact]]},
+  {area: "cloud", tools: [["AWS (Bedrock, Lambda, S3, SES)", FaAws], ["OpenShift", SiRedhatopenshift], ["Kubernetes", SiKubernetes],
     ["Docker", SiDocker], ["Helm", SiHelm], ["GitLab CI", SiGitlab], ["Jenkins", SiJenkins], ["SonarQube", SiSonarqube]]},
-  {area: "Architecture", practices: ["Clean Architecture", "Modular Monolith", "Microfrontends", "Event-driven systems"]},
-  {area: "Leadership", practices: ["Tech lead", "Scrum / Agile", "Three Amigos", "Arc42",
-    "Conventional Commits & Conventional Comments", "Code review", "Mentoring"]},
+  {area: "architecture", practices: "architecture"},
+  {area: "leadership", practices: "leadership"},
 ];
 
 // Certifications without a usable issuer mark get a generic badge, so the rows stay aligned.
@@ -46,22 +44,24 @@ const certifications = [
 ];
 
 const languages = [
-  {name: "Arabic", level: "native"},
-  {name: "German", level: "fluent · C1"},
-  {name: "English", level: "fluent · C1"},
-  {name: "French", level: "B1–B2"},
-];
+  {name: "arabic", level: "native"},
+  {name: "german", level: "fluent"},
+  {name: "english", level: "fluent"},
+  {name: "french", level: "french"},
+] as const;
 
-const Home = () => (
+const Home = () => {
+  const {t} = useI18n();
+  return (
   <div className="mx-auto flex w-full max-w-6xl flex-col gap-10">
     <section className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
       <div className="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left">
-        <h1 className="w-full max-w-lg">
+        <h1 dir="ltr" className="w-full max-w-lg">
           {/* The artwork's own subtitle is clipped off so the title can follow the CV. */}
           <img src="/assets/name-and-title.svg" alt="Adel Haidar" className="signature name-art w-full"/>
-          <span className="job-title">Senior Software Engineer</span>
+          <span className="job-title" dir="auto">{t.jobTitle}</span>
         </h1>
-        <p className="mt-6 text-sm text-(--neu-text-muted)">Hover or tap my photo to get in touch.</p>
+        <p className="mt-6 text-sm text-(--neu-text-muted)">{t.hint}</p>
       </div>
       <div className="order-1 flex justify-center md:order-2">
         <Portrait/>
@@ -69,27 +69,21 @@ const Home = () => (
     </section>
 
     <Card>
-      <CardHeader><CardTitle className="text-xl">About me</CardTitle></CardHeader>
+      <CardHeader><CardTitle className="text-xl">{t.aboutTitle}</CardTitle></CardHeader>
       <CardContent className="flex max-w-4xl flex-col gap-4 leading-relaxed">
-        <p>
-          Senior software engineer with 7+ years building production systems for major European banks and insurers
-          (Atruvia, apoBank, Allianz, Rabobank), working as engineer and tech lead. Focused on Java/Kotlin backends,
-          event-driven architecture (Kafka, CDC) and Clean Architecture on OpenShift and Kubernetes. Enthusiastic
-          about the cloud and AI, I am now applying that foundation to GenAI and agentic systems on AWS Bedrock and
-          Claude.
-        </p>
+        <p>{t.about}</p>
       </CardContent>
     </Card>
 
     <Card>
-      <CardHeader><CardTitle className="text-xl">Skills</CardTitle></CardHeader>
+      <CardHeader><CardTitle className="text-xl">{t.skillsTitle}</CardTitle></CardHeader>
       <CardContent>
         <dl className="flex flex-col gap-4">
           {skills.map((skill) => (
             <div key={skill.area} className="neu-pressed grid gap-2 px-4 py-3 text-sm [--neu-depth:0.3] sm:grid-cols-[10rem_1fr]">
-              <dt className="font-semibold">{skill.area}</dt>
+              <dt className="font-semibold">{t.areas[skill.area]}</dt>
               <dd className="leading-relaxed">
-                {"practices" in skill ? skill.practices.join(" · ") : (
+                {"practices" in skill ? t[skill.practices].join(" · ") : (
                   <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:grid-cols-3 lg:grid-cols-4">
                     {skill.tools.map(([label, Icon]) => (
                       <li key={label} className="flex items-start gap-2">
@@ -97,7 +91,7 @@ const Home = () => (
                         <span aria-hidden="true" className="flex h-[1lh] w-4 shrink-0 items-center justify-center text-(--neu-text-muted)">
                           {Icon ? <Icon className="size-4"/> : <span className="size-1.5 rounded-full bg-current"/>}
                         </span>
-                        {label}
+                        <bdi>{label}</bdi>
                       </li>
                     ))}
                   </ul>
@@ -111,14 +105,14 @@ const Home = () => (
 
     <div className="grid gap-10 md:grid-cols-[1.5fr_1fr]">
       <Card>
-        <CardHeader><CardTitle className="text-xl">Certifications</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-xl">{t.certificationsTitle}</CardTitle></CardHeader>
         <CardContent>
           <ul className="flex flex-col gap-4">
             {certifications.map(({name, date, Icon}) => (
               <li key={name} className="neu-pressed flex justify-between gap-3 px-4 py-3 text-sm [--neu-depth:0.3]">
                 <span className="flex items-center gap-3">
                   <Icon className="size-5 shrink-0 text-(--neu-text-muted)"/>
-                  {name}
+                  <bdi>{name}</bdi>
                 </span>
                 <span className="shrink-0 text-(--neu-text-muted)">{date}</span>
               </li>
@@ -127,13 +121,13 @@ const Home = () => (
         </CardContent>
       </Card>
       <Card>
-        <CardHeader><CardTitle className="text-xl">Languages</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-xl">{t.languagesTitle}</CardTitle></CardHeader>
         <CardContent>
           <ul className="flex flex-col gap-4">
             {languages.map(({name, level}) => (
               <li key={name} className="neu-pressed flex justify-between px-4 py-3 text-sm [--neu-depth:0.3]">
-                <span>{name}</span>
-                <span className="text-(--neu-text-muted)">{level}</span>
+                <span>{t.languages[name]}</span>
+                <span className="text-(--neu-text-muted)">{t.levels[level]}</span>
               </li>
             ))}
           </ul>
@@ -141,8 +135,9 @@ const Home = () => (
       </Card>
     </div>
 
-    <ArticleRow title="Writing" articles={[...techArticles, ...languageArticles]}/>
+    <ArticleRow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
   </div>
-);
+  );
+};
 
 export default Home;

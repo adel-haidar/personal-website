@@ -2,15 +2,16 @@ import {useEffect, useState, type MouseEvent} from "react";
 import {flushSync} from "react-dom";
 import {Link, NavLink} from "react-router-dom";
 import {Moon, Sun} from "lucide-react";
+import {locales, useI18n, type Locale} from "@/i18n";
 import {Button} from "@/components/ui/neu/button";
 
-const links = [
-  {to: "/", label: "Home"},
-  {to: "/tech-articles", label: "Tech", more: " Articles"},
-  {to: "/language-learning", label: "Language", more: " Learning"},
-];
-
 const SiteHeader = () => {
+  const {t, locale, setLocale} = useI18n();
+  const links = [
+    {to: "/", label: t.nav.home},
+    {to: "/tech-articles", label: t.nav.tech, more: t.nav.techMore},
+    {to: "/language-learning", label: t.nav.language, more: t.nav.languageMore},
+  ];
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
 
   useEffect(() => {
@@ -49,7 +50,7 @@ const SiteHeader = () => {
 
   return (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 pt-5 sm:px-6">
-      <Link to="/" aria-label="Home" className="neu neu-convex hidden size-11 items-center justify-center rounded-full font-serif text-xl sm:flex">
+      <Link to="/" aria-label={t.nav.home} className="neu neu-convex hidden size-11 items-center justify-center rounded-full font-serif text-xl sm:flex">
         A
       </Link>
       <nav aria-label="Main" className="neu-pressed flex gap-1 rounded-full p-1.5 [--neu-depth:0.35]">
@@ -60,10 +61,16 @@ const SiteHeader = () => {
           </NavLink>
         ))}
       </nav>
+      <div className="flex items-center gap-2 sm:gap-3">
+      <select aria-label={t.chooseLanguage} value={locale} onChange={(event) => setLocale(event.target.value as Locale)}
+              className="neu neu-convex h-11 cursor-pointer appearance-none rounded-full px-3 text-center text-sm font-semibold [--neu-depth:0.5]">
+        {locales.map((code) => <option key={code} value={code}>{code.toUpperCase()}</option>)}
+      </select>
       <Button size="icon-lg" className="rounded-full [--neu-depth:0.5]" onClick={toggleTheme}
-              aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
+              aria-label={dark ? t.switchToLight : t.switchToDark}>
         {dark ? <Sun/> : <Moon/>}
       </Button>
+      </div>
     </header>
   );
 };

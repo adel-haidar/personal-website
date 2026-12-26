@@ -2,6 +2,7 @@ import './App.css'
 import {useEffect} from "react";
 import {Route, Routes, useLocation} from "react-router-dom"
 import {languageArticles, techArticles} from "@/articles";
+import {I18nProvider, useI18n} from "@/i18n";
 import SiteHeader from "@/components/SiteHeader";
 import Home from "@/pages/Home";
 import Articles from "@/pages/Articles";
@@ -12,7 +13,8 @@ import AllezSie from "@/AllezSie/AllezSie";
 import EudiBanking from "@/EudiBanking/EudiBanking";
 
 
-const App = () => {
+const Shell = () => {
+  const {t} = useI18n();
   const {pathname} = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -24,9 +26,9 @@ const App = () => {
       <main key={pathname} className="page flex-1 px-4 py-10 sm:px-6">
         <Routes>
           <Route path="/" element={<Home/>}/>
-          <Route path="/tech-articles" element={<Articles title="Tech Articles" articles={techArticles}/>}/>
+          <Route path="/tech-articles" element={<Articles title={t.techArticles} articles={techArticles}/>}/>
           <Route path="/language-learning"
-                 element={<Articles title="Language Learning Articles" articles={languageArticles}/>}/>
+                 element={<Articles title={t.languageArticles} articles={languageArticles}/>}/>
           <Route path="/localization-module-federation" element={<LocalizationModuleFederation/>}/>
           <Route path="/le-verbe-prendre" element={<TheVerbPrendre/>}/>
           <Route path="/allez-sie" element={<AllezSie/>}/>
@@ -39,5 +41,7 @@ const App = () => {
     </div>
   );
 };
+
+const App = () => <I18nProvider><Shell/></I18nProvider>;
 
 export default App;

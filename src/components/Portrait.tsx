@@ -2,12 +2,13 @@ import {useEffect, useRef, useState, type CSSProperties} from "react";
 import {FaGithub, FaInstagram} from "react-icons/fa";
 import {CiLinkedin} from "react-icons/ci";
 import {FileText, Mail, Plus} from "lucide-react";
+import {useI18n} from "@/i18n";
 import {Button} from "@/components/ui/neu/button";
 import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/neu/tooltip";
 
 const links = [
-  {label: "View CV", href: "/assets/cv.pdf", Icon: FileText, newTab: true},
-  {label: "Email me", href: "mailto:info@adel-haidar.com", Icon: Mail, newTab: false},
+  {label: "viewCv", href: "/assets/cv.pdf", Icon: FileText, newTab: true},
+  {label: "emailMe", href: "mailto:info@adel-haidar.com", Icon: Mail, newTab: false},
   {label: "LinkedIn", href: "https://www.linkedin.com/in/adel-haidar-7937689a/", Icon: CiLinkedin, newTab: true},
   {label: "GitHub", href: "https://github.com/adel-haidar", Icon: FaGithub, newTab: true},
   {label: "Instagram", href: "https://www.instagram.com/adel.haider.946/", Icon: FaInstagram, newTab: true},
@@ -15,6 +16,7 @@ const links = [
 
 // At rest a pulsing ring and a tag invite a hover; hovering, tapping or focusing fans the links out on the right.
 const Portrait = () => {
+  const {t, rtl} = useI18n();
   const [open, setOpen] = useState(false);
   const orbit = useRef<HTMLDivElement>(null);
 
@@ -34,7 +36,7 @@ const Portrait = () => {
          onFocus={(event) => event.target.matches(":focus-visible") && setOpen(true)}
          onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
          onKeyDown={(event) => event.key === "Escape" && setOpen(false)}>
-      <button type="button" className="portrait rounded-full" aria-expanded={open} aria-label="Show contact links"
+      <button type="button" className="portrait rounded-full" aria-expanded={open} aria-label={t.showLinks}
               onPointerEnter={(event) => event.pointerType === "mouse" && setOpen(true)}
               onClick={(event) => {
                 // A mouse already opened the ring by hovering, so only touch and keyboard toggle it.
@@ -44,18 +46,19 @@ const Portrait = () => {
         <div className="portrait-frame neu neu-convex rounded-full p-3">
           <div className="neu-pressed rounded-full p-3 [--neu-depth:0.5]">
             <div className="portrait-photo relative overflow-hidden rounded-full">
-              <img src="/assets/portrait.jpg" alt="Portrait of Adel Haidar" draggable={false}
+              <img src="/assets/portrait.jpg" alt={t.portraitAlt} draggable={false}
                    className="size-52 object-cover sm:size-64"/>
             </div>
           </div>
         </div>
         {/* The invitation: visible at rest, gone once the links are out. */}
         <span aria-hidden="true" className="portrait-tag neu neu-convex [--neu-depth:0.6]">
-          <Plus className="size-3.5"/>Get in touch
+          <Plus className="size-3.5"/>{t.getInTouch}
         </span>
       </button>
-      <ul aria-label="Contact and profiles">
-        {links.map(({label, href, Icon, newTab}, index) => {
+      <ul aria-label={t.linksList}>
+        {links.map(({label: key, href, Icon, newTab}, index) => {
+          const label = key === "viewCv" || key === "emailMe" ? t[key] : key;
           // Evenly spaced over 140 degrees of the right side, first link at the top.
           const angle = (-70 + index * (140 / (links.length - 1))) * (Math.PI / 180);
           return (
@@ -71,7 +74,7 @@ const Portrait = () => {
                     </a>
                   </TooltipTrigger>
                 </Button>
-                <TooltipContent side="right" className="pointer-events-none">{label}</TooltipContent>
+                <TooltipContent side={rtl ? "left" : "right"} className="pointer-events-none">{label}</TooltipContent>
               </Tooltip>
             </li>
           );
