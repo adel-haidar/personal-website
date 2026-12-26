@@ -1,11 +1,10 @@
 import type {ComponentType} from "react";
 import {Award} from "lucide-react";
 import {FaAws, FaJava} from "react-icons/fa6";
-import {SiAmazons3, SiAngular, SiApachekafka, SiClaude, SiConventionalcommits, SiCucumber, SiDocker, SiGitlab, SiHelm,
+import {SiAmazons3, SiAngular, SiApachekafka, SiClaude, SiCucumber, SiDocker, SiGitlab, SiHelm,
   SiJenkins, SiJson, SiJunit5, SiKotlin, SiKubernetes, SiLiquibase, SiOracle, SiPostgresql,
   SiQuarkus, SiReact, SiRedhatopenshift, SiSonarqube, SiSpring, SiSpringboot, SiTrino, SiVuedotjs} from "react-icons/si";
 import {TbBrandAzure} from "react-icons/tb";
-import McpIcon from "@/components/McpIcon";
 import PlaywrightIcon from "@/components/PlaywrightIcon";
 import {languageArticles, techArticles} from "@/articles";
 import ArticleRow from "@/components/ArticleRow";
@@ -13,26 +12,27 @@ import Portrait from "@/components/Portrait";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
 
 // Text on this page follows the CV (public/assets/cv.pdf); update both together.
-// Icons are the vendors' marks in the text colour; entries without a published mark stay text only.
-type Item = [label: string, ...icons: ComponentType<{className?: string}>[]];
+// Tools are laid out as an aligned grid with the vendors' marks in the text colour; practices read as plain text,
+// so icons never sit in the middle of a running line.
+type Tool = [label: string, Icon?: ComponentType<{className?: string}>];
+type Skill = {area: string} & ({tools: Tool[]} | {practices: string[]});
 
-const skills: {area: string; items: Item[]}[] = [
-  {area: "Agentic AI", items: [["Agentic loops"], ["Hub-and-spoke coordinator–subagent orchestration"], ["Task decomposition"],
-    ["MCP tool design and integration", McpIcon], ["Claude Agent SDK", SiClaude],
-    ["Claude Code configuration (CLAUDE.md, skills, subagents)", SiClaude], ["Structured outputs and evals"],
-    ["Context management"], ["Human escalation patterns"]]},
-  {area: "Backend", items: [["Java 8–21", FaJava], ["Kotlin", SiKotlin], ["Spring Boot", SiSpringboot],
+const skills: Skill[] = [
+  {area: "Agentic AI", practices: ["Agentic loops", "Hub-and-spoke coordinator–subagent orchestration", "Task decomposition",
+    "MCP tool design and integration", "Claude Agent SDK", "Claude Code configuration (CLAUDE.md, skills, subagents)",
+    "Structured outputs and evals", "Context management", "Human escalation patterns"]},
+  {area: "Backend", tools: [["Java 8–21", FaJava], ["Kotlin", SiKotlin], ["Spring Boot", SiSpringboot],
     ["Spring Modulith", SiSpring], ["Spring Integration", SiSpring], ["Quarkus", SiQuarkus]]},
-  {area: "Data & Streaming", items: [["Kafka", SiApachekafka], ["Debezium (CDC)"], ["Trino", SiTrino], ["Data Products"],
-    ["JSON Schema", SiJson], ["PostgreSQL", SiPostgresql], ["Oracle SQL", SiOracle], ["Liquibase", SiLiquibase], ["S3", SiAmazons3]]},
-  {area: "Testing", items: [["Playwright", PlaywrightIcon], ["Cucumber / Gherkin", SiCucumber], ["Testcontainers"],
-    ["RestAssured"], ["JUnit", SiJunit5], ["Mockito"]]},
-  {area: "Frontend", items: [["Angular (Module Federation)", SiAngular], ["Vue.js", SiVuedotjs], ["React", SiReact]]},
-  {area: "Cloud & DevOps", items: [["AWS (Bedrock, Lambda, S3, SES)", FaAws], ["OpenShift", SiRedhatopenshift], ["Helm", SiHelm],
-    ["Kubernetes", SiKubernetes], ["Docker", SiDocker], ["GitLab CI", SiGitlab], ["Jenkins", SiJenkins], ["SonarQube", SiSonarqube]]},
-  {area: "Architecture", items: [["Clean Architecture"], ["Modular Monolith"], ["Microfrontends"], ["Event-driven systems"]]},
-  {area: "Leadership", items: [["Tech lead"], ["Scrum / Agile"], ["Three Amigos"], ["Arc42"],
-    ["Conventional Commits & Conventional Comments", SiConventionalcommits], ["Code review"], ["Mentoring"]]},
+  {area: "Data & Streaming", tools: [["Kafka", SiApachekafka], ["Debezium (CDC)"], ["Trino", SiTrino], ["PostgreSQL", SiPostgresql],
+    ["Oracle SQL", SiOracle], ["Liquibase", SiLiquibase], ["S3", SiAmazons3], ["JSON Schema", SiJson], ["Data Products"]]},
+  {area: "Testing", tools: [["Playwright", PlaywrightIcon], ["Cucumber / Gherkin", SiCucumber], ["JUnit", SiJunit5],
+    ["Testcontainers"], ["RestAssured"], ["Mockito"]]},
+  {area: "Frontend", tools: [["Angular (Module Federation)", SiAngular], ["Vue.js", SiVuedotjs], ["React", SiReact]]},
+  {area: "Cloud & DevOps", tools: [["AWS (Bedrock, Lambda, S3, SES)", FaAws], ["OpenShift", SiRedhatopenshift], ["Kubernetes", SiKubernetes],
+    ["Docker", SiDocker], ["Helm", SiHelm], ["GitLab CI", SiGitlab], ["Jenkins", SiJenkins], ["SonarQube", SiSonarqube]]},
+  {area: "Architecture", practices: ["Clean Architecture", "Modular Monolith", "Microfrontends", "Event-driven systems"]},
+  {area: "Leadership", practices: ["Tech lead", "Scrum / Agile", "Three Amigos", "Arc42",
+    "Conventional Commits & Conventional Comments", "Code review", "Mentoring"]},
 ];
 
 // Certifications without a usable issuer mark get a generic badge, so the rows stay aligned.
@@ -85,18 +85,23 @@ const Home = () => (
       <CardHeader><CardTitle className="text-xl">Skills</CardTitle></CardHeader>
       <CardContent>
         <dl className="flex flex-col gap-4">
-          {skills.map(({area, items}) => (
-            <div key={area} className="neu-pressed grid gap-1 px-4 py-3 text-sm [--neu-depth:0.3] sm:grid-cols-[10rem_1fr]">
-              <dt className="font-semibold">{area}</dt>
-              <dd>
-                <ul className="flex flex-wrap gap-x-4 gap-y-2">
-                  {items.map(([label, Icon]) => (
-                    <li key={label} className="flex items-center gap-1.5 leading-relaxed">
-                      {Icon && <Icon className="size-4 shrink-0 text-(--neu-text-muted)"/>}
-                      {label}
-                    </li>
-                  ))}
-                </ul>
+          {skills.map((skill) => (
+            <div key={skill.area} className="neu-pressed grid gap-2 px-4 py-3 text-sm [--neu-depth:0.3] sm:grid-cols-[10rem_1fr]">
+              <dt className="font-semibold">{skill.area}</dt>
+              <dd className="leading-relaxed">
+                {"practices" in skill ? skill.practices.join(" · ") : (
+                  <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:grid-cols-3 lg:grid-cols-4">
+                    {skill.tools.map(([label, Icon]) => (
+                      <li key={label} className="flex items-start gap-2">
+                        {/* A fixed slot keeps the labels aligned; tools without a published mark get a dot. */}
+                        <span aria-hidden="true" className="flex h-[1lh] w-4 shrink-0 items-center justify-center text-(--neu-text-muted)">
+                          {Icon ? <Icon className="size-4"/> : <span className="size-1.5 rounded-full bg-current"/>}
+                        </span>
+                        {label}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </dd>
             </div>
           ))}
