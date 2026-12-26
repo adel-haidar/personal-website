@@ -20,13 +20,20 @@ const LanguageSwitcher = () => {
     return () => document.removeEventListener("pointerdown", onDown);
   }, [open]);
 
+  // The languages are hidden once closed, so focus goes back to the globe first.
+  const close = () => {
+    root.current?.querySelector("button")?.focus();
+    setOpen(false);
+  };
+
   return (
     <div ref={root} className="lang-orbit" data-open={open || undefined}
          onPointerEnter={(event) => event.pointerType === "mouse" && setOpen(true)}
          onPointerLeave={(event) => event.pointerType === "mouse" && setOpen(false)}
-         onFocus={(event) => event.target.matches(":focus-visible") && setOpen(true)}
+         // Only focus arriving from outside opens it, so handing focus back to the globe keeps it closed.
+         onFocus={(event) => !event.currentTarget.contains(event.relatedTarget) && event.target.matches(":focus-visible") && setOpen(true)}
          onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
-         onKeyDown={(event) => event.key === "Escape" && setOpen(false)}>
+         onKeyDown={(event) => event.key === "Escape" && close()}>
       <Button size="icon-lg" className="relative rounded-full [--neu-depth:0.5]" aria-expanded={open} aria-label={t.chooseLanguage}
               onClick={(event) => {
                 // A mouse already opened it by hovering, so only touch and keyboard toggle.
@@ -48,7 +55,7 @@ const LanguageSwitcher = () => {
                       className={`size-10 cursor-pointer rounded-full text-xs font-semibold [--neu-depth:0.5] ${code === locale ? "neu-pressed" : "neu neu-convex"}`}
                       onClick={() => {
                         setLocale(code);
-                        setOpen(false);
+                        close();
                       }}>
                 {code.toUpperCase()}
               </button>

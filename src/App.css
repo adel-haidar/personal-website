@@ -141,7 +141,7 @@ button:not(:disabled) { cursor: pointer; }
 .portrait-frame { position: relative; }
 .portrait-frame::after {
   content: ""; position: absolute; inset: 0; border-radius: 9999px; pointer-events: none;
-  border: 1.5px solid var(--neu-text-muted); opacity: 0; animation: portrait-pulse 2.8s ease-out infinite;
+  border: 1.5px solid var(--neu-text-muted); opacity: 0; animation: portrait-pulse 2.4s ease-out 2;
 }
 .portrait-tag {
   position: absolute; bottom: 0; left: 50%; translate: -50% 40%;

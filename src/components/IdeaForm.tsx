@@ -7,7 +7,7 @@ import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card
 import {Button} from "@/components/ui/neu/button";
 
 const address = "info@adel-haidar.com";
-const field = "neu-pressed w-full rounded-xl bg-transparent px-4 py-2.5 text-sm [--neu-depth:0.3] focus-visible:outline-2";
+const field = "neu-pressed w-full rounded-xl border border-(--neu-text-muted) bg-transparent px-4 py-2.5 text-sm [--neu-depth:0.3] focus-visible:outline-2";
 
 // Posts to public/contact.php, which emails the message.
 const IdeaForm = ({topic}: {topic?: string}) => {

@@ -27,6 +27,21 @@ const Shell = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  // Each page names itself in the tab title, so tabs, history and screen readers can tell them apart.
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      "/tech-articles": t.techArticles,
+      "/language-learning": t.languageArticles,
+      "/presentations": t.presentations,
+      "/side-projects": t.side.title,
+      "/side-projects/let-it-go": "Let-it-Go",
+      "/side-projects/private-internet": "Private Internet",
+      "/datenschutz": privacy[locale].link,
+    };
+    const page = titles[pathname] ?? [...techArticles, ...languageArticles, ...talks].find(({to}) => to === pathname)?.title;
+    document.title = page ? `${page} · ${t.name}` : t.name;
+  }, [pathname, t, locale]);
+
   return (
     <div className="neu-ground flex min-h-screen flex-col">
       <SiteHeader/>
