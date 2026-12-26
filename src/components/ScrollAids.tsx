@@ -81,9 +81,15 @@ export const DockedPhoto = () => {
   }, [open]);
 
   return (
-    <div ref={root} className="relative" onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
+    <div ref={root} className="relative"
+         onKeyDown={(event) => {
+           if (event.key !== "Escape") return;
+           // The menu is removed once closed, so focus goes back to the photo first.
+           root.current?.querySelector("button")?.focus();
+           setOpen(false);
+         }}
          onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}>
-      <button type="button" className="block rounded-full" aria-expanded={open} aria-label={t.showLinks}
+      <button type="button" className="block rounded-full" aria-expanded={open} aria-label={t.getInTouch}
               onClick={() => setOpen(!open)}>
         <img ref={photo} src="/assets/portrait.jpg" alt="" className="relative z-10 size-9 rounded-full object-cover sm:size-11"/>
       </button>
