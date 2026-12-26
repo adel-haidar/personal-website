@@ -12,6 +12,8 @@ import TheVerbPrendre from "@/TheVerbPrendre/TheVerbPrendre";
 import AllezSie from "@/AllezSie/AllezSie";
 import EudiBanking from "@/EudiBanking/EudiBanking";
 import SideProjects from "@/pages/SideProjects";
+import LetItGo from "@/pages/LetItGo";
+import PrivateInternet from "@/pages/PrivateInternet";
 
 
 const Shell = () => {
@@ -34,6 +36,8 @@ const Shell = () => {
           <Route path="/le-verbe-prendre" element={<TheVerbPrendre/>}/>
           <Route path="/allez-sie" element={<AllezSie/>}/>
           <Route path="/side-projects" element={<SideProjects/>}/>
+          <Route path="/side-projects/let-it-go" element={<LetItGo/>}/>
+          <Route path="/side-projects/private-internet" element={<PrivateInternet/>}/>
           <Route path="/eudi-banking" element={<EudiBanking/>}/>
         </Routes>
       </main>

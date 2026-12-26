@@ -1,4 +1,5 @@
 import {ExternalLink} from "lucide-react";
+import {Link} from "react-router-dom";
 import {useI18n} from "@/i18n";
 import {sideProjects} from "@/sideProjects";
 import IdeaForm from "@/components/IdeaForm";
@@ -16,7 +17,7 @@ const SideProjects = () => {
         <p className="mt-3 max-w-3xl leading-relaxed">{t.side.intro}</p>
       </header>
       <div className="grid gap-10 lg:grid-cols-2">
-        {sideProjects.map(({key, name, url}) => (
+        {sideProjects.map(({key, slug, name, url}) => (
           <Card key={key}>
             <CardHeader>
               <CardTitle className="text-xl"><h2><bdi>{name}</bdi></h2></CardTitle>
@@ -31,9 +32,12 @@ const SideProjects = () => {
                   </div>
                 ))}
               </dl>
-              <Button asChild className="mt-auto">
-                <a href={url} target="_blank" rel="noreferrer">{t.side[key].link}<ExternalLink/></a>
-              </Button>
+              <div className="mt-auto flex flex-wrap gap-3">
+                <Button asChild><Link to={`/side-projects/${slug}`}>{t.detail.more}</Link></Button>
+                <Button asChild>
+                  <a href={url} target="_blank" rel="noreferrer">{t.side[key].link}<ExternalLink/></a>
+                </Button>
+              </div>
             </CardContent>
           </Card>
         ))}

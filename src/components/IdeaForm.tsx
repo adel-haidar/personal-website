@@ -8,7 +8,7 @@ const address = "info@adel-haidar.com";
 const field = "neu-pressed w-full rounded-xl bg-transparent px-4 py-2.5 text-sm [--neu-depth:0.3] focus-visible:outline-2";
 
 // Posts to public/contact.php, which emails the message.
-const IdeaForm = () => {
+const IdeaForm = ({topic}: {topic?: string}) => {
   const {t} = useI18n();
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
 
@@ -43,7 +43,7 @@ const IdeaForm = () => {
           </label>
           <label className="flex flex-col gap-1.5 text-sm sm:col-span-2">
             {t.form.about}
-            <select name="topic" className={`${field} bg-(--neu-surface)`}>
+            <select name="topic" defaultValue={topic} className={`${field} bg-(--neu-surface)`}>
               {sideProjects.map(({key, name}) => <option key={key} value={name}>{name}</option>)}
               <option value="Other">{t.form.general}</option>
             </select>
