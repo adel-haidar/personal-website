@@ -11,9 +11,9 @@ const ArticleCard = ({article}: {article: Article}) => {
     <Card className="h-full overflow-hidden">
       <img src={article.image} alt="" className="aspect-video w-full object-cover"/>
       <CardHeader>
-        <Badge variant="secondary">{article.tag}</Badge>
-        <CardTitle dir="auto" className="mt-1 text-lg leading-snug underline-offset-4 group-hover:underline">{article.title}</CardTitle>
-        <CardDescription dir="auto">{article.descriptionKey ? t[article.descriptionKey] : article.description}</CardDescription>
+        <Badge variant="secondary" lang={article.lang}>{article.tag}</Badge>
+        <CardTitle dir="auto" lang={article.lang} className="mt-1 text-lg leading-snug underline-offset-4 group-hover:underline">{article.title}</CardTitle>
+        <CardDescription dir="auto" lang={article.descriptionKey ? undefined : article.lang}>{article.descriptionKey ? t[article.descriptionKey] : article.description}</CardDescription>
       </CardHeader>
     </Card>
   </Link>

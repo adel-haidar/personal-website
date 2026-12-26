@@ -257,7 +257,7 @@ const LocalizationModuleFederation = () => {
           <br/>
           <div className="code-well neu-pressed">
             <h4>Language Switching in Host</h4>
-            <SyntaxHighlighter language="jsx" style={atomOneDark} showLineNumbers={true}>
+            <SyntaxHighlighter tabIndex={0} language="jsx" style={atomOneDark} showLineNumbers={true}>
               {languageSwitcherExample}
             </SyntaxHighlighter>
           </div>
@@ -268,7 +268,7 @@ const LocalizationModuleFederation = () => {
           <br/>
           <div className="code-well neu-pressed">
             <h4>Event Listener in Remote</h4>
-            <SyntaxHighlighter language="jsx" style={atomOneDark} showLineNumbers={true}>
+            <SyntaxHighlighter tabIndex={0} language="jsx" style={atomOneDark} showLineNumbers={true}>
               {eventListenerExample}
             </SyntaxHighlighter>
           </div>
@@ -279,14 +279,14 @@ const LocalizationModuleFederation = () => {
           <br/>
           <div className="code-well neu-pressed">
             <h4>English Translations</h4>
-            <SyntaxHighlighter language="json" style={atomOneDark} showLineNumbers={true}>
+            <SyntaxHighlighter tabIndex={0} language="json" style={atomOneDark} showLineNumbers={true}>
               {englishTranslations}
             </SyntaxHighlighter>
           </div>
           <br/>
           <div className="code-well neu-pressed">
             <h4>German Translations</h4>
-            <SyntaxHighlighter language="json" style={atomOneDark} showLineNumbers={true}>
+            <SyntaxHighlighter tabIndex={0} language="json" style={atomOneDark} showLineNumbers={true}>
               {germanTranslations}
             </SyntaxHighlighter>
           </div>
@@ -297,14 +297,14 @@ const LocalizationModuleFederation = () => {
           <br/>
           <div className="code-well neu-pressed">
             <h4>In angular.json</h4>
-            <SyntaxHighlighter language="json" style={atomOneDark} showLineNumbers={true}>
+            <SyntaxHighlighter tabIndex={0} language="json" style={atomOneDark} showLineNumbers={true}>
               {angularJsonBuildTimeExample}
             </SyntaxHighlighter>
           </div>
           <br/>
           <div className="code-well neu-pressed">
             <h4>In angular.json</h4>
-            <SyntaxHighlighter language="json" style={atomOneDark} showLineNumbers={true}>
+            <SyntaxHighlighter tabIndex={0} language="json" style={atomOneDark} showLineNumbers={true}>
               {nginxConfExample}
             </SyntaxHighlighter>
           </div>
