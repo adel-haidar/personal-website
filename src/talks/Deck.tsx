@@ -3,9 +3,11 @@ import {Link, useSearchParams} from "react-router-dom";
 import {ArrowLeft, ChevronLeft, ChevronRight, LayoutGrid, Maximize, Minimize} from "lucide-react";
 import {useI18n} from "@/i18n";
 import {Button} from "@/components/ui/neu/button";
+import "@/talks/talks.css";
 
-export type Slide = {title: string; kicker?: string; backup?: boolean; body: ReactNode};
-export type Talk = {title: string; lang: "de" | "en"; slides: Slide[]};
+export type Slide = {title: string; kicker?: string; backup?: boolean; image?: string; body: ReactNode};
+// Each talk has its own colours and type (see talks.css), apart from the site's design.
+export type Talk = {title: string; lang: "de" | "en"; theme: "gold" | "violet" | "ocean"; slides: Slide[]};
 
 const Deck = ({talk}: {talk: Talk}) => {
   const {t} = useI18n();
@@ -14,6 +16,7 @@ const Deck = ({talk}: {talk: Talk}) => {
   const index = Math.min(Math.max(Math.trunc(Number(params.get("slide"))) || 1, 1), slides.length) - 1;
   const [overview, setOverview] = useState(false);
   const [full, setFull] = useState(false);
+  const [forward, setForward] = useState(true);
   const stage = useRef<HTMLDivElement>(null);
   const swipe = useRef<{x: number; y: number} | null>(null);
   const slide = slides[index];
@@ -21,14 +24,16 @@ const Deck = ({talk}: {talk: Talk}) => {
   const go = useCallback((next: number) => {
     const clamped = Math.min(Math.max(next, 0), slides.length - 1);
     setOverview(false);
+    setForward(clamped >= index);
     setParams({slide: String(clamped + 1)}, {replace: true});
-  }, [slides.length, setParams]);
+  }, [index, slides.length, setParams]);
 
   useEffect(() => {
     const onKey = (event: globalThis.KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       // Buttons and links keep Space and Enter for themselves.
-      const onControl = (event.target as HTMLElement).closest("button, a, input");
+      if ((event.target as HTMLElement).closest("input")) return;
+      const onControl = (event.target as HTMLElement).closest("button, a");
       if (event.key === "ArrowRight" || event.key === "PageDown" || (event.key === " " && !onControl)) go(index + 1);
       else if (event.key === "ArrowLeft" || event.key === "PageUp") go(index - 1);
       else if (event.key === "Home") go(0);
@@ -52,7 +57,7 @@ const Deck = ({talk}: {talk: Talk}) => {
   };
 
   const onPointerDown = (event: PointerEvent) => {
-    swipe.current = event.pointerType === "touch" ? {x: event.clientX, y: event.clientY} : null;
+    swipe.current = event.pointerType === "touch" && !(event.target as HTMLElement).closest("input") ? {x: event.clientX, y: event.clientY} : null;
   };
   const onPointerUp = (event: PointerEvent) => {
     if (!swipe.current) return;
@@ -74,31 +79,40 @@ const Deck = ({talk}: {talk: Talk}) => {
       <h1 className="sr-only">{talk.title}</h1>
       {/* The talk keeps its own language and direction, whatever the site is set to. */}
       <div ref={stage} className="deck neu-ground flex flex-col gap-5" dir="ltr" onKeyDown={stopEscape}>
-        <section className="neu deck-stage flex min-h-[32rem] flex-col p-5 sm:p-10" aria-roledescription="slide"
+        <section className={`deck-stage talk-${talk.theme} flex min-h-[36rem] flex-col`} aria-roledescription="slide"
                  aria-label={position} lang={talk.lang} onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
           {overview ? (
-            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ol className="grid gap-4 p-5 sm:grid-cols-2 sm:p-10 lg:grid-cols-3">
               {slides.map((item, i) => (
                 <li key={item.title}>
                   <button type="button" onClick={() => go(i)} aria-current={i === index}
-                          className="neu neu-active-sink flex h-full w-full gap-3 px-4 py-3 text-left text-sm [--neu-depth:0.4] aria-[current=true]:font-bold">
-                    <span className="text-(--neu-text-muted)">{i + 1}</span>
-                    <span>{item.title}</span>
+                          className="choice flex h-full w-full flex-col overflow-hidden text-left text-sm aria-[current=true]:font-bold">
+                    {item.image && <img src={`/assets/talks/${item.image}`} alt="" className="h-20 w-full object-cover"/>}
+                    <span className="flex gap-3 px-4 py-3"><span className="opacity-60">{i + 1}</span>{item.title}</span>
                   </button>
                 </li>
               ))}
             </ol>
           ) : (
-            <div key={index} className="deck-slide flex flex-1 flex-col gap-6">
-              <header>
-                {(slide.kicker || slide.backup) && (
-                  <p className="text-xs font-semibold tracking-widest text-(--neu-text-muted) uppercase">
-                    {slide.backup ? "Backup" : slide.kicker}
-                  </p>
+            <div key={index} className={`deck-slide flex flex-1 flex-col ${forward ? "" : "deck-back"}`}>
+              <header className={slide.image ? "deck-hero" : "px-5 pt-6 sm:px-10 sm:pt-10"}>
+                {slide.image && <img src={`/assets/talks/${slide.image}`} alt=""/>}
+                {/* The generated pictures say so, so nobody takes them for historical ones. */}
+                {slide.image?.startsWith("ai-") && (
+                  <span className="absolute top-3 right-3 rounded-full bg-black/60 px-2 py-0.5 text-[0.65rem] text-white">
+                    {talk.lang === "de" ? "KI-Illustration" : "AI illustration"}
+                  </span>
                 )}
-                <h2 className="mt-1 font-serif text-2xl leading-tight font-bold sm:text-4xl">{slide.title}</h2>
+                <div className={slide.image ? "deck-hero-text px-5 pb-4 sm:px-10" : ""}>
+                  {(slide.kicker || slide.backup) && (
+                    <p className="text-xs font-bold tracking-widest text-(--d-accent) uppercase">
+                      {slide.backup ? "Backup" : slide.kicker}
+                    </p>
+                  )}
+                  <h2 className="deck-title mt-1 text-3xl leading-tight font-bold sm:text-5xl">{slide.title}</h2>
+                </div>
               </header>
-              <div className="flex flex-1 flex-col justify-center gap-6 leading-relaxed">{slide.body}</div>
+              <div className="deck-body flex flex-1 flex-col justify-center gap-6 p-5 leading-relaxed sm:px-10 sm:pb-10">{slide.body}</div>
             </div>
           )}
         </section>
