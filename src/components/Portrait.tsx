@@ -3,7 +3,7 @@ import {FaGithub, FaInstagram} from "react-icons/fa";
 import {CiLinkedin} from "react-icons/ci";
 import {FileText, Mail} from "lucide-react";
 import {Button} from "@/components/ui/neu/button";
-import ParticlePortrait from "@/components/ParticlePortrait";
+import PuzzlePortrait from "@/components/PuzzlePortrait";
 import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/neu/tooltip";
 
 const links = [
@@ -14,7 +14,7 @@ const links = [
   {label: "Instagram", href: "https://www.instagram.com/adel.haider.946/", Icon: FaInstagram, newTab: true},
 ];
 
-// A particle portrait at rest. Hovering, tapping or focusing it shows the photo and fans the links out on the right.
+// An unsolved jigsaw at rest. Hovering, tapping or focusing it completes the photo and fans the links out on the right.
 const Portrait = () => {
   const [open, setOpen] = useState(false);
   const orbit = useRef<HTMLDivElement>(null);
@@ -45,7 +45,7 @@ const Portrait = () => {
         <div className="portrait-frame neu neu-convex rounded-full p-3">
           <div className="neu-pressed rounded-full p-3 [--neu-depth:0.5]">
             <div className="portrait-photo relative overflow-hidden rounded-full">
-              <ParticlePortrait src="/assets/portrait.jpg" alt="Portrait of Adel Haidar" revealed={open} className="size-52 sm:size-64"/>
+              <PuzzlePortrait src="/assets/portrait.jpg" alt="Portrait of Adel Haidar" solved={open} className="size-52 sm:size-64"/>
             </div>
           </div>
         </div>
