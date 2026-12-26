@@ -58,13 +58,15 @@ const Portrait = () => {
             <li key={label} className="orbit-item"
                 style={{"--x": Math.cos(angle), "--y": Math.sin(angle), "--i": index} as CSSProperties}>
               <Tooltip disableHoverableContent>
-                <TooltipTrigger asChild>
-                  <Button asChild size="icon-lg" className="size-12 rounded-full [--neu-depth:0.6]">
+                {/* TooltipTrigger sits inside Button: neu's Button can't pass a ref on React 18, and the
+                    tooltip needs the link's ref to position itself. */}
+                <Button asChild size="icon-lg" className="size-12 rounded-full [--neu-depth:0.6]">
+                  <TooltipTrigger asChild>
                     <a href={href} aria-label={label} {...(newTab && {target: "_blank", rel: "noopener noreferrer"})}>
                       <Icon className="!size-5"/>
                     </a>
-                  </Button>
-                </TooltipTrigger>
+                  </TooltipTrigger>
+                </Button>
                 <TooltipContent side="right" className="pointer-events-none">{label}</TooltipContent>
               </Tooltip>
             </li>
