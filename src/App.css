@@ -582,3 +582,15 @@ button:not(:disabled) { cursor: pointer; }
   .section-nav { animation: none; }
 }
 @media (max-width: 23rem) { .header-row nav a { padding-inline: 0.3rem; } .header-row { gap: 0.25rem; padding-inline: 0.25rem; } .header-row nav { gap: 0; } }
+
+/* The work timeline: a grey rail, the drawn part on top of it, and a dot per project. */
+.timeline { position: relative; display: flex; flex-direction: column; gap: 2rem; }
+.timeline::before, .timeline::after { content: ""; position: absolute; top: 0; inset-inline-start: 0.4rem; width: 3px; border-radius: 2px; }
+.timeline::before { height: 100%; background: color-mix(in oklab, var(--neu-text) 14%, transparent); }
+.timeline::after { height: var(--drawn, 0px); background: oklch(0.55 0.17 262); }
+.timeline > li { position: relative; padding-inline-start: 2.25rem; }
+.timeline > li::before { content: ""; position: absolute; top: 0.3rem; inset-inline-start: 0; z-index: 1; width: 1.1rem; height: 1.1rem;
+  border-radius: 50%; background: var(--neu-surface); border: 3px solid color-mix(in oklab, var(--neu-text) 30%, transparent);
+  transition: background-color 250ms, border-color 250ms, scale 250ms; }
+.timeline > li[data-reached]::before { background: oklch(0.55 0.17 262); border-color: oklch(0.55 0.17 262); scale: 1.15; }
+@media (prefers-reduced-motion: reduce) { .timeline > li::before { transition: none; } }

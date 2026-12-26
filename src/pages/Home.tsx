@@ -13,6 +13,7 @@ import {languageArticles, talks, techArticles} from "@/articles";
 import ArticleRow from "@/components/ArticleRow";
 import SideProjectsTeaser from "@/components/SideProjectsTeaser";
 import Portrait from "@/components/Portrait";
+import Timeline from "@/components/Timeline";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
 
 // Text on this page follows the CV (public/assets/cv.pdf); update both together.
@@ -83,6 +84,10 @@ const Home = () => {
         <p>{t.about.replace("{years} سنوات", years > 10 ? `${years} سنة` : `${years} سنوات`).replace("{years}", String(years))}</p>
       </CardContent>
     </Card>
+    </div>
+
+    <div id="work" data-section>
+    <Timeline/>
     </div>
 
     <div id="ideas" data-section>

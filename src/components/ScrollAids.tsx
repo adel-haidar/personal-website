@@ -1,15 +1,16 @@
 import {useEffect, useLayoutEffect, useRef, useState, type RefObject} from "react";
 import {Link, useLocation} from "react-router-dom";
 import {useI18n} from "@/i18n";
+import {work} from "@/work";
 import {links} from "@/components/Portrait";
 
 const motionOk = () => !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Home page sections, in page order; the labels reuse the headings' translations.
 const useSections = () => {
-  const {t} = useI18n();
+  const {t, locale} = useI18n();
   return [
-    ["about", t.aboutTitle], ["ideas", t.nav.ideas], ["writing", t.writing],
+    ["about", t.aboutTitle], ["work", work[locale].nav], ["ideas", t.nav.ideas], ["writing", t.writing],
     ["talks", t.nav.talks], ["skills", t.skillsTitle], ["certifications", t.certificationsTitle],
   ] as const;
 };
