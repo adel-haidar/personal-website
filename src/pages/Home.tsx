@@ -9,7 +9,7 @@ import {useI18n, type Messages} from "@/i18n";
 import Decode from "@/components/Decode";
 import {yearsOfExperience} from "@/experience";
 import PlaywrightIcon from "@/components/PlaywrightIcon";
-import {languageArticles, techArticles} from "@/articles";
+import {languageArticles, talks, techArticles} from "@/articles";
 import ArticleRow from "@/components/ArticleRow";
 import Portrait from "@/components/Portrait";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
@@ -143,6 +143,8 @@ const Home = () => {
     </div>
 
     <ArticleRow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
+
+    <ArticleRow title={t.presentations} articles={talks}/>
   </div>
   );
 };
