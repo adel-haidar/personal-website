@@ -105,7 +105,7 @@ const Home = () => (
 
     <section>
       <h2 className="mb-6 text-2xl font-bold">Writing</h2>
-      <ArticleGrid articles={[...techArticles, ...languageArticles]} className="sm:grid-cols-2 lg:grid-cols-3"/>
+      <ArticleGrid articles={[...techArticles, ...languageArticles]}/>
     </section>
   </div>
 );

@@ -9,6 +9,7 @@ import LocalizationModuleFederation
   from "@/LocalizationModuleFederation/LocalizationModuleFederation";
 import TheVerbPrendre from "@/TheVerbPrendre/TheVerbPrendre";
 import AllezSie from "@/AllezSie/AllezSie";
+import EudiBanking from "@/EudiBanking/EudiBanking";
 
 
 const App = () => {
@@ -29,6 +30,7 @@ const App = () => {
           <Route path="/localization-module-federation" element={<LocalizationModuleFederation/>}/>
           <Route path="/le-verbe-prendre" element={<TheVerbPrendre/>}/>
           <Route path="/allez-sie" element={<AllezSie/>}/>
+          <Route path="/eudi-banking" element={<EudiBanking/>}/>
         </Routes>
       </main>
       <footer className="pb-8 text-center text-sm text-(--neu-text-muted)">
