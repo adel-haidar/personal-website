@@ -48,7 +48,7 @@ const SiteHeader = () => {
   };
 
   return (
-    <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 pt-5 sm:px-6">
+    <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 pt-5 sm:px-6">
       <Link to="/" aria-label="Home" className="neu neu-convex hidden size-11 items-center justify-center rounded-full font-serif text-xl sm:flex">
         A
       </Link>

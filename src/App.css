@@ -21,6 +21,10 @@
     }
   }
 
+/* Everything is sized in rem, so growing the root size on wide windows scales the whole layout with it.
+   Unchanged below 1600px; at most 1.5x on very large screens. */
+html { font-size: clamp(100%, 50% + 0.5vw, 150%); }
+
 :root {
   color-scheme: light;
   --neu-surface: oklch(0.92 0.005 250);

@@ -53,7 +53,7 @@ const languages = [
 ];
 
 const Home = () => (
-  <div className="mx-auto flex w-full max-w-5xl flex-col gap-10">
+  <div className="mx-auto flex w-full max-w-6xl flex-col gap-10">
     <section className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
       <div className="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left">
         <h1 className="w-full max-w-lg">
@@ -70,7 +70,7 @@ const Home = () => (
 
     <Card>
       <CardHeader><CardTitle className="text-xl">About me</CardTitle></CardHeader>
-      <CardContent className="flex max-w-3xl flex-col gap-4 leading-relaxed">
+      <CardContent className="flex max-w-4xl flex-col gap-4 leading-relaxed">
         <p>
           Senior software engineer with 7+ years building production systems for major European banks and insurers
           (Atruvia, apoBank, Allianz, Rabobank), working as engineer and tech lead. Focused on Java/Kotlin backends,
