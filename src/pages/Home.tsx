@@ -1,17 +1,7 @@
-import {FaGithub, FaInstagram} from "react-icons/fa";
-import {CiLinkedin} from "react-icons/ci";
-import {FileText, Mail} from "lucide-react";
 import {languageArticles, techArticles} from "@/articles";
 import ArticleGrid from "@/components/ArticleGrid";
 import Portrait from "@/components/Portrait";
-import {Button} from "@/components/ui/neu/button";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
-
-const socials = [
-  {label: "GitHub", href: "https://github.com/adel-haidar", Icon: FaGithub},
-  {label: "LinkedIn", href: "https://www.linkedin.com/in/adel-haidar-7937689a/", Icon: CiLinkedin},
-  {label: "Instagram", href: "https://www.instagram.com/adel.haider.946/", Icon: FaInstagram},
-];
 
 // Text on this page follows the CV (public/assets/cv.pdf); update both together.
 const skills = [
@@ -50,23 +40,7 @@ const Home = () => (
           <img src="/assets/name-and-title.svg" alt="Adel Haidar" className="signature name-art w-full"/>
           <span className="job-title">Senior Software Engineer</span>
         </h1>
-        <div className="mt-6 flex flex-wrap justify-center gap-4">
-          <Button asChild size="lg" className="rounded-full">
-            <a href="/assets/cv.pdf" target="_blank" rel="noopener noreferrer"><FileText/> View CV</a>
-          </Button>
-          <Button asChild size="lg" variant="secondary" className="rounded-full">
-            <a href="mailto:info@adel-haidar.com"><Mail/> Email me</a>
-          </Button>
-        </div>
-        <div className="mt-6 flex gap-4">
-          {socials.map(({label, href, Icon}) => (
-            <Button key={label} asChild size="icon-lg" className="size-12 rounded-full [--neu-depth:0.5]">
-              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
-                <Icon className="!size-5"/>
-              </a>
-            </Button>
-          ))}
-        </div>
+        <p className="mt-6 text-sm text-(--neu-text-muted)">Hover or tap my photo to get in touch.</p>
       </div>
       <div className="order-1 flex justify-center md:order-2">
         <Portrait/>

@@ -89,6 +89,28 @@ body {
   mix-blend-mode: normal;
 }
 
+/* The links wait behind the portrait and fly out to a circle around it. */
+.orbit {
+  --ring: 8.75rem;
+  position: relative; display: grid; place-items: center; border-radius: 50%;
+  width: calc(2 * var(--ring) + 3rem); height: calc(2 * var(--ring) + 3rem);
+}
+@media (min-width: 40rem) { .orbit { --ring: 11rem; } }
+.orbit .portrait { position: relative; z-index: 1; }
+.orbit-item {
+  position: absolute; top: calc(50% - 1.5rem); left: calc(50% - 1.5rem);
+  visibility: hidden; opacity: 0; scale: 0.4; translate: 0 0;
+  transition: translate 450ms cubic-bezier(0.34, 1.4, 0.64, 1), scale 450ms, opacity 200ms, visibility 0s 450ms;
+}
+.orbit[data-open] .orbit-item {
+  z-index: 2; visibility: visible; opacity: 1; scale: 1;
+  translate: calc(var(--x) * var(--ring)) calc(var(--y) * var(--ring));
+  transition-delay: calc(var(--i) * 40ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-item { transition: none; }
+}
+
 /* Interactive portrait; the values are set by Portrait.tsx. The outer box stays still so hit-testing is stable. */
 .portrait { perspective: 700px; cursor: pointer; touch-action: pan-y; user-select: none; }
 .portrait-frame {
