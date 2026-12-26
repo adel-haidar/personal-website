@@ -1,27 +1,48 @@
+import type {ComponentType} from "react";
+import {Award} from "lucide-react";
+import {FaAws, FaJava} from "react-icons/fa6";
+import {SiAmazons3, SiAngular, SiApachekafka, SiClaude, SiConventionalcommits, SiCucumber, SiDocker, SiGitlab, SiHelm,
+  SiJenkins, SiJson, SiJunit5, SiKotlin, SiKubernetes, SiLiquibase, SiOracle, SiPostgresql,
+  SiQuarkus, SiReact, SiRedhatopenshift, SiSonarqube, SiSpring, SiSpringboot, SiTrino, SiVuedotjs} from "react-icons/si";
+import {TbBrandAzure} from "react-icons/tb";
+import McpIcon from "@/components/McpIcon";
+import PlaywrightIcon from "@/components/PlaywrightIcon";
 import {languageArticles, techArticles} from "@/articles";
 import ArticleRow from "@/components/ArticleRow";
 import Portrait from "@/components/Portrait";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
 
 // Text on this page follows the CV (public/assets/cv.pdf); update both together.
-const skills = [
-  {area: "Agentic AI", items: "Agentic loops, hub-and-spoke coordinator–subagent orchestration, task decomposition, MCP tool design and integration, Claude Agent SDK, Claude Code configuration (CLAUDE.md, skills, subagents), structured outputs and evals, context management, human escalation patterns"},
-  {area: "Backend", items: "Java 8–21, Kotlin, Spring Boot, Spring Modulith, Spring Integration, Quarkus"},
-  {area: "Data & Streaming", items: "Kafka, Debezium (CDC), Trino, Data Products, JSON Schema, PostgreSQL, Oracle SQL, Liquibase, S3"},
-  {area: "Testing", items: "Playwright, Cucumber / Gherkin, Testcontainers, RestAssured, JUnit, Mockito"},
-  {area: "Frontend", items: "Angular (Module Federation), Vue.js, React"},
-  {area: "Cloud & DevOps", items: "AWS (Bedrock, Lambda, S3, SES), OpenShift, Helm, Kubernetes, Docker, GitLab CI, Jenkins, SonarQube"},
-  {area: "Architecture", items: "Clean Architecture, Modular Monolith, microfrontends, event-driven systems"},
-  {area: "Leadership", items: "Tech lead, Scrum / Agile, Three Amigos, Arc42, Conventional Commits & Conventional Comments, code review, mentoring"},
+// Icons are the vendors' marks in the text colour; entries without a published mark stay text only.
+type Item = [label: string, ...icons: ComponentType<{className?: string}>[]];
+
+const skills: {area: string; items: Item[]}[] = [
+  {area: "Agentic AI", items: [["Agentic loops"], ["Hub-and-spoke coordinator–subagent orchestration"], ["Task decomposition"],
+    ["MCP tool design and integration", McpIcon], ["Claude Agent SDK", SiClaude],
+    ["Claude Code configuration (CLAUDE.md, skills, subagents)", SiClaude], ["Structured outputs and evals"],
+    ["Context management"], ["Human escalation patterns"]]},
+  {area: "Backend", items: [["Java 8–21", FaJava], ["Kotlin", SiKotlin], ["Spring Boot", SiSpringboot],
+    ["Spring Modulith", SiSpring], ["Spring Integration", SiSpring], ["Quarkus", SiQuarkus]]},
+  {area: "Data & Streaming", items: [["Kafka", SiApachekafka], ["Debezium (CDC)"], ["Trino", SiTrino], ["Data Products"],
+    ["JSON Schema", SiJson], ["PostgreSQL", SiPostgresql], ["Oracle SQL", SiOracle], ["Liquibase", SiLiquibase], ["S3", SiAmazons3]]},
+  {area: "Testing", items: [["Playwright", PlaywrightIcon], ["Cucumber / Gherkin", SiCucumber], ["Testcontainers"],
+    ["RestAssured"], ["JUnit", SiJunit5], ["Mockito"]]},
+  {area: "Frontend", items: [["Angular (Module Federation)", SiAngular], ["Vue.js", SiVuedotjs], ["React", SiReact]]},
+  {area: "Cloud & DevOps", items: [["AWS (Bedrock, Lambda, S3, SES)", FaAws], ["OpenShift", SiRedhatopenshift], ["Helm", SiHelm],
+    ["Kubernetes", SiKubernetes], ["Docker", SiDocker], ["GitLab CI", SiGitlab], ["Jenkins", SiJenkins], ["SonarQube", SiSonarqube]]},
+  {area: "Architecture", items: [["Clean Architecture"], ["Modular Monolith"], ["Microfrontends"], ["Event-driven systems"]]},
+  {area: "Leadership", items: [["Tech lead"], ["Scrum / Agile"], ["Three Amigos"], ["Arc42"],
+    ["Conventional Commits & Conventional Comments", SiConventionalcommits], ["Code review"], ["Mentoring"]]},
 ];
 
+// Certifications without a usable issuer mark get a generic badge, so the rows stay aligned.
 const certifications = [
-  {name: "CFA Institute Investment Foundations Certificate", date: "11/2026"},
-  {name: "Kubernetes and Cloud Native Associate (KCNA)", date: "11/2026"},
-  {name: "Certified Claude Architect", date: "06/2026"},
-  {name: "AWS Certified AI Practitioner", date: "03/2026"},
-  {name: "Microsoft Certified: Azure Fundamentals", date: "11/2025"},
-  {name: "Certified Professional for Software Architecture — Foundation Level (iSAQB)", date: "03/2023"},
+  {name: "CFA Institute Investment Foundations Certificate", date: "11/2026", Icon: Award},
+  {name: "Kubernetes and Cloud Native Associate (KCNA)", date: "11/2026", Icon: SiKubernetes},
+  {name: "Certified Claude Architect", date: "06/2026", Icon: SiClaude},
+  {name: "AWS Certified AI Practitioner", date: "03/2026", Icon: FaAws},
+  {name: "Microsoft Certified: Azure Fundamentals", date: "11/2025", Icon: TbBrandAzure},
+  {name: "Certified Professional for Software Architecture — Foundation Level (iSAQB)", date: "03/2023", Icon: Award},
 ];
 
 const languages = [
@@ -67,7 +88,16 @@ const Home = () => (
           {skills.map(({area, items}) => (
             <div key={area} className="neu-pressed grid gap-1 px-4 py-3 text-sm [--neu-depth:0.3] sm:grid-cols-[10rem_1fr]">
               <dt className="font-semibold">{area}</dt>
-              <dd className="leading-relaxed">{items}</dd>
+              <dd>
+                <ul className="flex flex-wrap gap-x-4 gap-y-2">
+                  {items.map(([label, Icon]) => (
+                    <li key={label} className="flex items-center gap-1.5 leading-relaxed">
+                      {Icon && <Icon className="size-4 shrink-0 text-(--neu-text-muted)"/>}
+                      {label}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
             </div>
           ))}
         </dl>
@@ -79,9 +109,12 @@ const Home = () => (
         <CardHeader><CardTitle className="text-xl">Certifications</CardTitle></CardHeader>
         <CardContent>
           <ul className="flex flex-col gap-4">
-            {certifications.map(({name, date}) => (
+            {certifications.map(({name, date, Icon}) => (
               <li key={name} className="neu-pressed flex justify-between gap-3 px-4 py-3 text-sm [--neu-depth:0.3]">
-                <span>{name}</span>
+                <span className="flex items-center gap-3">
+                  <Icon className="size-5 shrink-0 text-(--neu-text-muted)"/>
+                  {name}
+                </span>
                 <span className="shrink-0 text-(--neu-text-muted)">{date}</span>
               </li>
             ))}
