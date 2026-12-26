@@ -14,7 +14,7 @@ const links = [
   {label: "Instagram", href: "https://www.instagram.com/adel.haider.946/", Icon: FaInstagram, newTab: true},
 ];
 
-// Hovering, tapping or focusing the portrait fans the links out along its right side.
+// A particle portrait at rest. Hovering, tapping or focusing it shows the photo and fans the links out on the right.
 const Portrait = () => {
   const [open, setOpen] = useState(false);
   const orbit = useRef<HTMLDivElement>(null);
@@ -31,12 +31,12 @@ const Portrait = () => {
 
   return (
     <div ref={orbit} className="orbit" data-open={open || undefined}
-         onPointerEnter={(event) => event.pointerType === "mouse" && setOpen(true)}
          onPointerLeave={(event) => event.pointerType === "mouse" && setOpen(false)}
          onFocus={(event) => event.target.matches(":focus-visible") && setOpen(true)}
          onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
          onKeyDown={(event) => event.key === "Escape" && setOpen(false)}>
       <button type="button" className="portrait rounded-full" aria-expanded={open} aria-label="Show contact links"
+              onPointerEnter={(event) => event.pointerType === "mouse" && setOpen(true)}
               onClick={(event) => {
                 // A mouse already opened the ring by hovering, so only touch and keyboard toggle it.
                 const mouse = (event.nativeEvent as globalThis.PointerEvent).pointerType === "mouse";
@@ -45,7 +45,7 @@ const Portrait = () => {
         <div className="portrait-frame neu neu-convex rounded-full p-3">
           <div className="neu-pressed rounded-full p-3 [--neu-depth:0.5]">
             <div className="portrait-photo relative overflow-hidden rounded-full">
-              <ParticlePortrait src="/assets/portrait.jpg" alt="Portrait of Adel Haidar" className="size-52 sm:size-64"/>
+              <ParticlePortrait src="/assets/portrait.jpg" alt="Portrait of Adel Haidar" revealed={open} className="size-52 sm:size-64"/>
             </div>
           </div>
         </div>
