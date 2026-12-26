@@ -4,6 +4,10 @@
 
 @theme inline {
   --color-neu-surface: var(--neu-surface);
+}
+
+/* Outside @theme: Tailwind drops theme keyframes that no --animate-* uses, and without
+   neu-overlay-out a closing tooltip waits forever for its animation to end. */
   @keyframes neu-overlay-in {
   from {
     opacity: 0;
@@ -16,7 +20,6 @@
     transform: translate(var(--_tx), var(--_ty));
     }
   }
-}
 
 :root {
   color-scheme: light;
