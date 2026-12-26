@@ -53,7 +53,7 @@ body {
 /* The signature logo is white artwork, so it is inked dark on the light surface. */
 .name-art { clip-path: inset(0 0 21% 0); margin-bottom: -6%; }
 .job-title {
-  display: block; position: relative; text-align: right; padding-right: 10%;
+  display: block; position: relative; text-align: right; padding-right: 10%; white-space: nowrap;
   font-family: Georgia, "Times New Roman", serif; font-size: clamp(0.8rem, 2.4vw, 1.1rem);
   font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase;
 }
@@ -89,9 +89,9 @@ body {
   mix-blend-mode: normal;
 }
 
-/* The links wait behind the portrait and fly out to a circle around it. */
+/* The links wait behind the portrait and fly out to an arc on its left. */
 .orbit {
-  --ring: 8.75rem;
+  --ring: 9.5rem;
   position: relative; display: grid; place-items: center; border-radius: 50%;
   width: calc(2 * var(--ring) + 3rem); height: calc(2 * var(--ring) + 3rem);
 }
@@ -111,28 +111,8 @@ body {
   .orbit-item { transition: none; }
 }
 
-/* Interactive portrait; the values are set by Portrait.tsx. The outer box stays still so hit-testing is stable. */
-.portrait { perspective: 700px; cursor: pointer; touch-action: pan-y; user-select: none; }
-.portrait-frame {
-  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 250ms ease-out, --neu-depth 250ms ease-out;
-}
-.portrait-photo { transition: scale 250ms ease-out; }
-.portrait-photo img { transition: scale 400ms ease-out; }
-.portrait[data-active] .portrait-frame { --neu-depth: 1.8; transition-duration: 80ms, 250ms; }
-.portrait[data-active] .portrait-photo img { scale: 1.08; }
-.portrait:active .portrait-frame { --neu-depth: 0.3; }
-.portrait:active .portrait-photo { scale: 0.95; }
-.portrait-glare {
-  background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), oklch(1 0 0 / 0.35), transparent 60%);
-  opacity: 0;
-  transition: opacity 250ms ease-out;
-}
-.portrait[data-active] .portrait-glare { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .portrait-frame { transform: none; }
-  .portrait-photo img { scale: 1 !important; }
-}
+/* The portrait itself stays still; it is only the trigger for the links. */
+.portrait { cursor: pointer; user-select: none; }
 
 .prose { font-size: 1.0625rem; line-height: 1.8; }
 .prose p { margin-block: 0.25rem; }
