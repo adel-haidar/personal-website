@@ -3,6 +3,7 @@ import {CiLinkedin} from "react-icons/ci";
 import {FileText, Mail} from "lucide-react";
 import {languageArticles, techArticles} from "@/articles";
 import ArticleGrid from "@/components/ArticleGrid";
+import Portrait from "@/components/Portrait";
 import {Button} from "@/components/ui/neu/button";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
 
@@ -68,12 +69,7 @@ const Home = () => (
         </div>
       </div>
       <div className="order-1 flex justify-center md:order-2">
-        <div className="neu neu-convex rounded-full p-3">
-          <div className="neu-pressed rounded-full p-3 [--neu-depth:0.5]">
-            <img src="/assets/portrait.jpg" alt="Portrait of Adel Haidar"
-                 className="size-52 rounded-full object-cover sm:size-64"/>
-          </div>
-        </div>
+        <Portrait/>
       </div>
     </section>
 
