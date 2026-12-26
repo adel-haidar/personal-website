@@ -1,5 +1,7 @@
 import {useState, type FormEvent} from "react";
+import {Link} from "react-router-dom";
 import {useI18n} from "@/i18n";
+import {privacy} from "@/privacy";
 import {sideProjects} from "@/sideProjects";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
 import {Button} from "@/components/ui/neu/button";
@@ -9,7 +11,7 @@ const field = "neu-pressed w-full rounded-xl bg-transparent px-4 py-2.5 text-sm 
 
 // Posts to public/contact.php, which emails the message.
 const IdeaForm = ({topic}: {topic?: string}) => {
-  const {t} = useI18n();
+  const {t, locale} = useI18n();
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -55,7 +57,7 @@ const IdeaForm = ({topic}: {topic?: string}) => {
           {/* Bots fill in every field; people never see this one. */}
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden"/>
           <div className="flex flex-col items-start gap-3 sm:col-span-2">
-            <p className="text-xs text-(--neu-text-muted)">{t.form.privacy}</p>
+            <p className="text-xs text-(--neu-text-muted)">{t.form.privacy} <Link to="/datenschutz" className="underline">{privacy[locale].link}</Link></p>
             <Button type="submit" disabled={state === "sending"}>{state === "sending" ? t.form.sending : t.form.send}</Button>
             <p role="status" className="text-sm">
               {state === "sent" && t.form.sent}
