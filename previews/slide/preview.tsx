@@ -44,7 +44,7 @@ const Slide = () => {
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element).closest?.("a");
       const to = link?.getAttribute("href");
-      if (!link || !to?.startsWith("/") || to.startsWith("/assets") || to === pathname || link.target) return;
+      if (!link || !to?.startsWith("/") || to.startsWith("/assets") || to.split("#")[0] === pathname || link.target) return;
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       // Article covers keep their growing picture.
       if (link.closest(".page") && link.querySelector("img") && !to.startsWith("/presentations")) return;
