@@ -8,10 +8,15 @@ export const useStacking = () => {
 
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(".site-header");
-    const sheets = [...root.current!.querySelectorAll<HTMLElement>(".sheet")];
-    const place = () => sheets.forEach((sheet) => {
-      sheet.style.top = `${Math.min(header?.offsetHeight ?? 0, innerHeight - sheet.offsetHeight)}px`;
-    });
+    const sheets = [...root.current!.querySelectorAll<HTMLElement>(":scope > .sheet")];
+    const place = () => {
+      const top = header?.offsetHeight ?? 0;
+      // The last sheet leaves room for what follows it, so it is still whole at the very bottom of the page.
+      const below = document.documentElement.scrollHeight - scrollY - root.current!.getBoundingClientRect().bottom;
+      const last = sheets.at(-1)!;
+      last.style.minHeight = matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `${innerHeight - top - below}px`;
+      sheets.forEach((sheet) => { sheet.style.top = `${Math.min(top, innerHeight - sheet.offsetHeight)}px`; });
+    };
     const resize = new ResizeObserver(place);
     [header, ...sheets].forEach((element) => element && resize.observe(element));
     addEventListener("resize", place);
