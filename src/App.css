@@ -597,3 +597,9 @@ button:not(:disabled) { cursor: pointer; }
   .lang-orbit[data-open]::before { inset: 0 0 -7rem -5rem; border-radius: 1.5rem; }
   [dir="rtl"] .lang-orbit[data-open]::before { inset: 0 -5rem -7rem 0; }
 }
+/* The arc needs its own room: the page below slides down while it is open, so nothing is covered. */
+@media (max-width: 63.99rem) {
+  .page { transition: translate 300ms ease; }
+  body:has(.site-header .lang-orbit[data-open]) .page { translate: 0 5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .page { transition: none; } }
