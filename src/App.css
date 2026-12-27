@@ -171,13 +171,22 @@ button:not(:disabled) { cursor: pointer; }
 .lang-item button { display: block; }
 .lang-orbit[data-open] .lang-item {
   visibility: visible; opacity: 1; scale: 1;
-  translate: calc(var(--mx) * 6rem * var(--mirror, 1)) calc(var(--my) * 6rem);
-  transition-delay: calc(var(--i) * 40ms);
+    transition-delay: calc(var(--i) * 40ms);
 }
 /* Right-to-left puts the free space on the other side. */
 [dir="rtl"] .lang-orbit { --mirror: -1; }
 @media (min-width: 40rem) {
   .lang-orbit[data-open] .lang-item { translate: calc(var(--x) * 6rem * var(--mirror, 1)) calc(var(--y) * 6rem); }
+}
+/* On phones an arc would cover the menu, so the languages line up in the top row beside the globe. */
+@media (max-width: 39.99rem) {
+  .lang-orbit[data-open] .lang-item { translate: calc((var(--i) + 1) * -2.75rem * var(--mirror, 1)) 0; }
+  .lang-orbit[data-open]::before { display: none; }
+}
+@media (max-width: 23rem) {
+  .lang-item button { width: 2.25rem; height: 2.25rem; }
+  .lang-item { top: calc(50% - 1.125rem); left: calc(50% - 1.125rem); }
+  .lang-orbit[data-open] .lang-item { translate: calc((var(--i) + 1) * -2.5rem * var(--mirror, 1)) 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lang-item { transition: none; }
@@ -582,3 +591,8 @@ button:not(:disabled) { cursor: pointer; }
   .section-nav { animation: none; }
 }
 @media (max-width: 23rem) { .header-row nav a { padding-inline: 0.3rem; } .header-row { gap: 0.25rem; padding-inline: 0.25rem; } .header-row nav { gap: 0; } }
+/* On tablets the menu reaches close to the globe, so the languages drop straight down instead. */
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .lang-orbit[data-open] .lang-item { translate: 0 calc((var(--i) + 1) * 2.75rem); }
+  .lang-orbit[data-open]::before { inset: 0 0 -12rem 0; border-radius: 1.5rem; }
+}

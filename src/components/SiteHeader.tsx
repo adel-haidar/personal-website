@@ -60,22 +60,23 @@ const SiteHeader = () => {
     <header className="site-header" data-scrolled={scrolled || undefined}>
       <div ref={line} className="progress" aria-hidden="true"/>
       <div className="header-row relative mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-2 px-3 sm:flex-nowrap sm:justify-between sm:gap-3 sm:px-6">
-      <div className={`order-last sm:order-none sm:block sm:size-11 ${docked ? "" : "hidden"}`}>
+      {/* Phones: logo, language and theme share the top row; the docked photo moves down beside the menu. */}
+      <div className={`sm:order-none sm:size-11 ${docked ? "order-last" : ""}`}>
         {docked ? <DockedPhoto/> : (
           <Link to="/" aria-label={t.nav.home} className="neu neu-convex flex size-11 items-center justify-center rounded-full font-serif text-xl">
             {t.monogram}
           </Link>
         )}
       </div>
-      <nav aria-label="Main" className="relative z-[1] neu-pressed order-last flex gap-1 sm:order-none rounded-full p-1.5 [--neu-depth:0.35]">
+      <nav aria-label="Main" className={`relative z-[1] neu-pressed order-last flex justify-between gap-1 sm:order-none ${docked ? "flex-1 sm:flex-none" : "w-full sm:w-auto"} rounded-full p-1.5 [--neu-depth:0.35]`}>
         {links.map(({to, label, more}) => (
           <NavLink key={to} to={to} end={to === "/"}
                    className="nav-link rounded-full px-2 py-1.5 text-xs sm:text-sm font-medium text-(--neu-text-muted) sm:px-4 aria-[current=page]:text-(--neu-text)">
-            {label}<span className="hidden sm:inline">{more}</span>
+            {label}<span className="hidden md:inline">{more}</span>
           </NavLink>
         ))}
       </nav>
-      <div className="flex w-full items-center justify-end gap-2 sm:w-auto sm:gap-3">
+      <div className={`flex items-center justify-end gap-2 sm:w-auto sm:flex-none sm:gap-3 ${docked ? "w-full" : "flex-1"}`}>
       <LanguageSwitcher/>
       <Button size="icon-lg" className="relative z-[1] rounded-full [--neu-depth:0.5]" onClick={toggleTheme}
               aria-label={dark ? t.switchToLight : t.switchToDark}>
