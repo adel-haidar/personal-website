@@ -14,3 +14,16 @@ html.nav-slide.nav-back::view-transition-new(root) { animation-name: under-in; b
 @keyframes over-out { to { transform: translateX(100%); } }
 @keyframes under-out { to { transform: translateX(-100%); filter: brightness(0.4); } }
 @keyframes under-in { from { transform: translateX(-100%); filter: brightness(0.4); } }
+
+/* Time travel, for skipped pages: each one rushes past the viewer through a tunnel of light. Back runs it in reverse. */
+html.nav-slide.nav-warp::view-transition { background:
+  radial-gradient(circle, #05060f 8%, transparent 70%),
+  repeating-conic-gradient(from 0deg, #05060f 0 4deg, #3b5bdb 4.5deg, #05060f 5deg 11deg, #9ec5ff 11.3deg, #05060f 11.8deg 17deg); }
+html.nav-slide.nav-warp::view-transition-old(root) { animation: warp-past var(--dur) var(--ease) both; z-index: 1; box-shadow: none; }
+html.nav-slide.nav-warp::view-transition-new(root) { animation: warp-arrive var(--dur) var(--ease) both; box-shadow: none; }
+html.nav-slide.nav-warp.nav-back::view-transition-old(root) { animation-name: warp-recede; }
+html.nav-slide.nav-warp.nav-back::view-transition-new(root) { animation-name: warp-return; }
+@keyframes warp-past { to { transform: scale(3.2); opacity: 0; filter: blur(14px); } }
+@keyframes warp-arrive { from { transform: scale(0.12); opacity: 0; filter: blur(8px); } }
+@keyframes warp-recede { to { transform: scale(0.12); opacity: 0; filter: blur(8px); } }
+@keyframes warp-return { from { transform: scale(3.2); opacity: 0; filter: blur(14px); } }

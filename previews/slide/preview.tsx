@@ -14,7 +14,7 @@ const rank = (path: string) => {
   return section < 0 ? order.length : section + (path === order[section] ? 0 : 0.5);
 };
 
-// Skipping menu pages scrolls through each of them: one slide per page, easing only at both ends.
+// Skipping menu pages is time travel: a warp through each page on the way. One step just slides.
 const scrollThrough = async (to: string, from: string, navigate: (path: string, options?: {replace: boolean}) => void) => {
   const [a, b] = [rank(from), rank(to)];
   const between = b < order.length ? order.filter((_, i) => i > Math.min(a, b) && i < Math.max(a, b)) : [];
@@ -24,15 +24,17 @@ const scrollThrough = async (to: string, from: string, navigate: (path: string, 
   root.classList.toggle("nav-back", b < a);
   for (const [i, path] of steps.entries()) {
     const single = steps.length === 1;
-    root.style.setProperty("--dur", `${1100 / 2 ** (steps.length - 1)}ms`);
+    const last = i === steps.length - 1;
+    root.classList.toggle("nav-warp", !single);
+    root.style.setProperty("--dur", single ? "1100ms" : last ? "800ms" : i === 0 ? "450ms" : "260ms");
     root.style.setProperty("--ease", single ? "cubic-bezier(0.65, 0, 0.35, 1)"
-      : i === 0 ? "cubic-bezier(0.4, 0, 1, 1)" : i === steps.length - 1 ? "cubic-bezier(0, 0, 0.6, 1)" : "linear");
+      : last ? "cubic-bezier(0.1, 0.6, 0.2, 1)" : i === 0 ? "cubic-bezier(0.5, 0, 1, 1)" : "linear");
     await document.startViewTransition(() => {
       flushSync(() => navigate(path, {replace: i < steps.length - 1}));
       scrollTo(0, 0);
     }).finished;
   }
-  root.classList.remove("nav-slide", "nav-back");
+  root.classList.remove("nav-slide", "nav-back", "nav-warp");
 };
 
 const Slide = () => {
