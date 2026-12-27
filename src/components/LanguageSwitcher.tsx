@@ -44,13 +44,11 @@ const LanguageSwitcher = () => {
       </Button>
       <ul>
         {locales.map((code, index) => {
-          // Equal 30 degree steps at one radius, swinging left, away from the theme button. Small screens
-          // start the arc lower (60° to 150° instead of 90° to 180°) so it does not cover the menu.
-          const at = (start: number) => (start + index * 30) * (Math.PI / 180);
-          const [wide, narrow] = [at(90), at(60)];
+          // Equal 30 degree steps at one radius, swinging left, away from the theme button. Phones line them up
+          // in a row instead (see App.css).
+          const angle = (90 + index * 30) * (Math.PI / 180);
           return (
-            <li key={code} className="lang-item" style={{"--x": Math.cos(wide), "--y": Math.sin(wide), "--mx": Math.cos(narrow), "--my": Math.sin(narrow),
-                                             "--i": index} as CSSProperties}>
+            <li key={code} className="lang-item" style={{"--x": Math.cos(angle), "--y": Math.sin(angle), "--i": index} as CSSProperties}>
               <button type="button" lang={code} title={names[code]} aria-label={names[code]} aria-pressed={code === locale}
                       className={`size-10 cursor-pointer rounded-full text-xs font-semibold [--neu-depth:0.5] ${code === locale ? "neu-pressed" : "neu neu-convex"}`}
                       onClick={() => {
