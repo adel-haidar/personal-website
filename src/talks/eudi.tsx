@@ -127,6 +127,7 @@ const EuropeMap = () => {
           const group = groups.findIndex((item) => item.codes.includes(code));
           return (
             <button key={code} type="button" disabled={group < 0} onClick={() => setActive(group)}
+                    aria-label={group < 0 ? code : `${code}: ${groups[group].name}`} aria-pressed={group < 0 ? undefined : group === active}
                     className={`grid aspect-square place-items-center rounded-md text-xs font-bold transition-all duration-300 ${group === active ? "scale-110" : group < 0 ? "opacity-40" : "opacity-60"}`}
                     style={{gridColumn: column, gridRow: row, background: groups[group]?.color ?? "#555a7a", color: group < 0 ? "#fff" : "#10102a"}}>
               {code}

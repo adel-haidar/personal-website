@@ -57,3 +57,6 @@
   .deck-slide, .deck-body > *, .deck-reveal, .deck-hero > img, .pulse { animation: none; }
   .flip > span, .domino, .packet { transition: none; }
 }
+
+/* The slider itself is invisible, so its frame shows keyboard focus. */
+.wipe:has(> input:focus-visible) { outline: 3px solid var(--d-accent2); outline-offset: 3px; }

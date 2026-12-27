@@ -32,7 +32,7 @@ const IdeaForm = ({topic}: {topic?: string}) => {
 
   return (
     <Card>
-      <CardHeader><CardTitle className="text-xl">{t.form.title}</CardTitle></CardHeader>
+      <CardHeader><CardTitle className="text-xl"><h2>{t.form.title}</h2></CardTitle></CardHeader>
       <CardContent>
         <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1.5 text-sm">

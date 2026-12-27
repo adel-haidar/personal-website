@@ -37,7 +37,7 @@ const LetItGo = () => {
         </div>
       </section>
       <Card>
-        <CardHeader><CardTitle className="text-xl">{d.lg_whyTitle}</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-xl"><h2>{d.lg_whyTitle}</h2></CardTitle></CardHeader>
         <CardContent>
           <ul className="list-disc space-y-2 ps-5 text-sm leading-relaxed">
             {[d.lg_why1, d.lg_why2, d.lg_why3].map((why) => <li key={why}>{why}</li>)}

@@ -3,72 +3,81 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 ">
   <url>
-    <loc>https://www.adel-haidar.com/</loc>
+    <loc>https://adel-haidar.com/</loc>
     <lastmod>2025-06-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.adel-haidar.com/tech-articles</loc>
+    <loc>https://adel-haidar.com/tech-articles</loc>
     <lastmod>2025-06-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.adel-haidar.com/localization-module-federation</loc>
+    <loc>https://adel-haidar.com/localization-module-federation</loc>
     <lastmod>2025-06-14</lastmod>
     <changefreq>never</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.adel-haidar.com/language-learning</loc>
+    <loc>https://adel-haidar.com/language-learning</loc>
     <lastmod>2025-06-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.adel-haidar.com/le-verbe-prendre</loc>
+    <loc>https://adel-haidar.com/le-verbe-prendre</loc>
     <lastmod>2025-06-14</lastmod>
     <changefreq>never</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.adel-haidar.com/eudi-banking</loc>
+    <loc>https://adel-haidar.com/eudi-banking</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>never</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.adel-haidar.com/allez-sie</loc>
+    <loc>https://adel-haidar.com/allez-sie</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>never</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.adel-haidar.com/presentations</loc>
+    <loc>https://adel-haidar.com/presentations</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>never</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.adel-haidar.com/presentations/glass-steagall</loc>
+    <loc>https://adel-haidar.com/presentations/glass-steagall</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>never</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.adel-haidar.com/presentations/eudi-wallet</loc>
+    <loc>https://adel-haidar.com/presentations/eudi-wallet</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>never</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.adel-haidar.com/presentations/genossenschaftsbanken</loc>
+    <loc>https://adel-haidar.com/presentations/genossenschaftsbanken</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>never</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.adel-haidar.com/datenschutz</loc>
+    <loc>https://adel-haidar.com/datenschutz</loc>
+  </url>
+  <url>
+    <loc>https://adel-haidar.com/side-projects</loc>
+  </url>
+  <url>
+    <loc>https://adel-haidar.com/side-projects/let-it-go</loc>
+  </url>
+  <url>
+    <loc>https://adel-haidar.com/side-projects/private-internet</loc>
   </url>
 </urlset>

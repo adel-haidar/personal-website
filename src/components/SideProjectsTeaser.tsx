@@ -9,7 +9,7 @@ const SideProjectsTeaser = () => {
   const {t} = useI18n();
   return (
     <Card>
-      <CardHeader><CardTitle className="text-xl">{t.side.title}</CardTitle></CardHeader>
+      <CardHeader><CardTitle className="text-xl"><h2>{t.side.title}</h2></CardTitle></CardHeader>
       <CardContent className="flex flex-col items-start gap-4">
         <p className="leading-relaxed">{t.side.teaser}</p>
         <ul className="grid w-full gap-4 sm:grid-cols-2">

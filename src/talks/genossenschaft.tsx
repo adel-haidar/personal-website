@@ -72,7 +72,7 @@ const Compare = () => {
   const [split, setSplit] = useState(50);
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:aspect-video">
+      <div className="wipe relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:aspect-video">
         <img src="/assets/talks/city.jpg" alt="Volksbank in der Stadt" className="absolute inset-0 size-full object-cover"/>
         <img src="/assets/talks/village.jpg" alt="Raiffeisenbank im Dorf" className="absolute inset-0 size-full object-cover" style={{clipPath: `inset(0 ${100 - split}% 0 0)`}}/>
         <div className="absolute inset-y-0 w-1 bg-(--d-accent2)" style={{left: `${split}%`}}/>

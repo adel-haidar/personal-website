@@ -93,11 +93,14 @@ export const Quiz = ({questions, score}: {questions: {q: string; options: string
           </div>
         </fieldset>
       ))}
-      {Object.keys(answers).length === questions.length && (
-        <p className="deck-reveal big text-center text-3xl font-bold text-(--d-accent)">
-          {score.replace("{n}", String(correct)).replace("{total}", String(questions.length))}
-        </p>
-      )}
+      {/* Always present, so the score is announced when it appears. */}
+      <div role="status">
+        {Object.keys(answers).length === questions.length && (
+          <p className="deck-reveal big text-center text-3xl font-bold text-(--d-accent)">
+            {score.replace("{n}", String(correct)).replace("{total}", String(questions.length))}
+          </p>
+        )}
+      </div>
     </div>
   );
 };

@@ -1,6 +1,12 @@
 import ArticleLayout from "@/components/ArticleLayout";
 import { Light as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { atomOneDark } from "react-syntax-highlighter/dist/cjs/styles/hljs";
+import javascript from "react-syntax-highlighter/dist/esm/languages/hljs/javascript";
+import json from "react-syntax-highlighter/dist/esm/languages/hljs/json";
+import {atomOneDark} from "react-syntax-highlighter/dist/esm/styles/hljs";
+
+// The light build colours only the languages it is given.
+SyntaxHighlighter.registerLanguage("javascript", javascript);
+SyntaxHighlighter.registerLanguage("json", json);
 
 const LocalizationModuleFederation = () => {
   const languageSwitcherExample: string = `
@@ -257,7 +263,7 @@ const LocalizationModuleFederation = () => {
           <br/>
           <div className="code-well neu-pressed">
             <h4>Language Switching in Host</h4>
-            <SyntaxHighlighter tabIndex={0} language="jsx" style={atomOneDark} showLineNumbers={true}>
+            <SyntaxHighlighter tabIndex={0} language="javascript" style={atomOneDark} showLineNumbers={true}>
               {languageSwitcherExample}
             </SyntaxHighlighter>
           </div>
@@ -268,7 +274,7 @@ const LocalizationModuleFederation = () => {
           <br/>
           <div className="code-well neu-pressed">
             <h4>Event Listener in Remote</h4>
-            <SyntaxHighlighter tabIndex={0} language="jsx" style={atomOneDark} showLineNumbers={true}>
+            <SyntaxHighlighter tabIndex={0} language="javascript" style={atomOneDark} showLineNumbers={true}>
               {eventListenerExample}
             </SyntaxHighlighter>
           </div>

@@ -149,8 +149,10 @@ const Dominoes = () => {
       <Choice onClick={() => setFallen(fallen === chain.length ? 0 : fallen + 1)} className="pulse self-center">
         {fallen === 0 ? "👉 Anstoßen" : fallen === chain.length ? "Aufstellen" : "Weiter fallen"}
       </Choice>
-      <div key={fallen} className="deck-reveal panel min-h-24 px-5 py-4 text-lg" aria-live="polite">
+      <div className="panel min-h-24 px-5 py-4 text-lg" aria-live="polite">
+        <div key={fallen} className="deck-reveal">
         {fallen ? <><strong className="text-(--d-accent)">{chain[fallen - 1][0]}. </strong>{chain[fallen - 1][1]}</> : "Fünf Steine. Stoß den ersten an."}
+        </div>
       </div>
     </div>
   );
