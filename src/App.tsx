@@ -12,6 +12,7 @@ import TheVerbPrendre from "@/TheVerbPrendre/TheVerbPrendre";
 import AllezSie from "@/AllezSie/AllezSie";
 import EudiBanking from "@/EudiBanking/EudiBanking";
 import SideProjects from "@/pages/SideProjects";
+import NotFound from "@/pages/NotFound";
 import Privacy from "@/pages/Privacy";
 import {privacy} from "@/privacy";
 import LetItGo from "@/pages/LetItGo";
@@ -43,7 +44,10 @@ const Shell = () => {
       "/side-projects/private-internet": "Private Internet",
       "/datenschutz": privacy[locale].link,
     };
-    const page = titles[pathname] ?? [...techArticles, ...languageArticles, ...talks].find(({to}) => to === pathname)?.title;
+    // The router also accepts capitals and a trailing slash, so the lookup must too.
+    const path = pathname.toLowerCase().replace(/\/+$/, "");
+    const page = titles[path] ?? [...techArticles, ...languageArticles, ...talks].find(({to}) => to === path)?.title
+      ?? (path && t.notFound.title);
     document.title = page ? `${page} · ${t.name}` : t.name;
   }, [pathname, t, locale]);
 
@@ -68,6 +72,7 @@ const Shell = () => {
           <Route path="/side-projects/private-internet" element={<PrivateInternet/>}/>
           <Route path="/datenschutz" element={<Privacy/>}/>
           <Route path="/eudi-banking" element={<EudiBanking/>}/>
+          <Route path="*" element={<NotFound/>}/>
         </Routes>
       </main>
       <footer className="pb-8 text-center text-sm text-(--neu-text-muted)">
