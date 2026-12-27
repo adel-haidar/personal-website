@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion previews for adel-haidar.com</title>
+<meta name="claude:search" content="Seven interactive previews of transitions and scroll effects for a personal website: sections, pages, parallax, scrolling, cursor, media and small details. Switch between variants, pick favourites and copy the list of picks.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:oklch(.92 .005 250);--text:oklch(.25 .02 250);--muted:oklch(.45 .02 250);--dark:oklch(.78 .012 250);--light:oklch(.995 0 0);--accent:oklch(.48 .15 262);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:oklch(.25 .02 250);--text:oklch(.93 .01 250);--muted:oklch(.75 .015 250);--dark:oklch(.17 .018 250);--light:oklch(.33 .022 250);--accent:oklch(.55 .15 262);color-scheme:dark}}
+:root[data-theme=light]{--bg:oklch(.92 .005 250);--text:oklch(.25 .02 250);--muted:oklch(.45 .02 250);--dark:oklch(.78 .012 250);--light:oklch(.995 0 0);--accent:oklch(.48 .15 262);color-scheme:light}
+:root[data-theme=dark]{--bg:oklch(.25 .02 250);--text:oklch(.93 .01 250);--muted:oklch(.75 .015 250);--dark:oklch(.17 .018 250);--light:oklch(.33 .022 250);--accent:oklch(.55 .15 262);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px 120px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 .5rem}
+h2{font-size:1.25rem;margin:0}
+p{margin:.35rem 0}
+.muted{color:var(--muted);font-size:.9rem}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:var(--bg);cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.up{background:var(--bg);box-shadow:5px 5px 12px var(--dark),-5px -5px 12px var(--light);border-radius:16px}
+.in{background:var(--bg);box-shadow:inset 3px 3px 7px var(--dark),inset -3px -3px 7px var(--light);border-radius:999px}
+.index{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 0;padding:0;list-style:none}
+.index a{display:block;color:inherit;text-decoration:none;padding:.35rem .8rem;border-radius:999px;font-size:.85rem}
+section.item{margin-top:56px;scroll-margin-top:16px}
+.bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin:.9rem 0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:22px}
+.seg button{padding:.35rem .85rem;border-radius:999px;font-size:.875rem;color:var(--muted)}
+.seg button[aria-pressed=true]{color:var(--text);box-shadow:2px 2px 6px var(--dark),-2px -2px 6px var(--light)}
+.act{padding:.4rem 1rem;border-radius:999px;font-size:.875rem;font-weight:600}
+.act[aria-pressed=true],.primary{background:var(--accent);color:#fff}
+.stage{position:relative;height:400px;border-radius:18px;overflow:hidden;box-shadow:inset 3px 3px 9px var(--dark),inset -3px -3px 9px var(--light)}
+.scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:18px}
+.card{padding:16px;margin-bottom:22px}
+.card h3{margin:0 0 .3rem;font-size:1.05rem}
+.covers{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cover{overflow:hidden;border-radius:12px;aspect-ratio:16/9;position:relative}
+.cover img{width:100%;height:100%;object-fit:cover}
+.hero{display:flex;align-items:center;gap:20px;justify-content:center;flex-wrap:wrap;padding:22px 0 34px}
+.face{width:120px;height:120px;border-radius:50%;object-fit:cover}
+.sig{width:230px;clip-path:inset(0 0 21% 0);filter:brightness(0);opacity:.82}
+:root[data-theme=dark] .sig{filter:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sig{filter:none}}
+/* 1 sections */
+.sec{min-height:250px}
+[data-v=stack] .sec{position:sticky;top:0;margin-bottom:60px}
+/* 2 pages */
+.pane{position:absolute;inset:0;padding:18px;overflow:auto;background:var(--bg)}
+.pane .cover{width:100%}
+.open{display:block;padding:0;text-align:start;width:100%}
+/* 3 parallax */
+.watermark{position:absolute;inset:auto 0 0 0;pointer-events:none;width:80%;margin:auto;opacity:.09;top:20px}
+:root[data-theme=dark] .watermark{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .watermark{filter:invert(1)}}
+[data-v=drift] .drift img{height:140%}
+/* 4 scroll */
+.read{font-size:1.45rem;line-height:1.5;padding:40px 6px 220px;margin:0}
+.read span{transition:color .2s}
+.certs{list-style:none;padding:0;margin:0 0 200px}
+.certs li{padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
+/* 5 cursor */
+.pill{position:absolute;left:0;top:0;pointer-events:none;background:var(--accent);color:#fff;font-size:.85rem;font-weight:600;padding:.4rem .9rem;border-radius:999px;opacity:0;transform:translate(-50%,-50%);transition:opacity .15s;z-index:3;white-space:nowrap}
+.row{display:flex;gap:18px;overflow-x:auto;padding:8px 4px 18px;cursor:grab;scrollbar-width:none}
+.row .tile{flex:0 0 62%;padding:10px}
+.mags{display:flex;gap:18px;justify-content:center;margin-top:26px}
+.mags button{padding:.8rem 1.4rem;border-radius:999px;transition:translate .18s ease-out}
+/* 6 media */
+.strip{display:flex;gap:10px;height:250px}
+.strip button{flex:1;min-width:0;padding:0;border-radius:14px;overflow:hidden;position:relative;transition:flex .5s cubic-bezier(.22,1,.36,1)}
+.strip button[aria-expanded=true]{flex:4}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip span,.deck span{position:absolute;left:0;right:0;bottom:0;padding:.6rem .8rem;background:rgb(0 0 0/.72);color:#fff;font-size:.8rem;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip button[aria-expanded=false] span{display:none}
+.decks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.deck{padding:0;aspect-ratio:3/4;position:relative;border-radius:14px;overflow:hidden}
+.deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.deck img.on{opacity:1}
+.deck i{position:absolute;top:8px;left:8px;right:8px;height:3px;background:rgb(255 255 255/.35);z-index:2;border-radius:9px;overflow:hidden}
+.deck i b{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+dialog{border:0;padding:0;border-radius:14px;width:min(92vw,900px);background:var(--bg);color:var(--text)}
+dialog::backdrop{background:rgb(0 0 0/.75)}
+dialog img{width:100%}
+/* 7 micro */
+.micro{display:grid;gap:26px;justify-items:center;align-content:center;height:100%;padding:18px}
+.nav{position:relative;display:flex;padding:5px}
+.nav button{position:relative;z-index:1;background:none;padding:.45rem 1rem;border-radius:999px;font-size:.9rem}
+.nav .ind{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;box-shadow:2px 2px 6px var(--dark),-2px -2px 6px var(--light)}
+[data-v=on] .nav .ind{transition:transform .35s cubic-bezier(.34,1.4,.64,1),width .35s}
+.round{width:52px;height:52px;border-radius:50%;font-size:1.3rem}
+.round span{display:inline-block}
+[data-v=on] .round span{transition:rotate .5s cubic-bezier(.34,1.56,.64,1)}
+[data-v=on] .press{transition:box-shadow .1s,scale .1s}
+[data-v=on] .press:active{box-shadow:inset 3px 3px 7px var(--dark),inset -3px -3px 7px var(--light);scale:.97}
+.arrow{display:inline-block}
+[data-v=on] .arrow{transition:translate .2s}
+[data-v=on] button:hover>.arrow{translate:5px 0}
+.verdict{margin:.7rem 2px 0}
+.tray{position:fixed;left:0;right:0;bottom:0;background:var(--bg);box-shadow:0 -4px 14px var(--dark);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:10}
+.tray .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between}
+#picks{font-size:.85rem;margin:0;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#copy{white-space:nowrap;flex:none}
+@media(max-width:600px){.decks{gap:10px}.covers{grid-template-columns:1fr}.strip{height:220px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Seven ways your site could move</h1>
+  <p>Each box is a small copy of your site. Switch between the versions, scroll inside the box or press Play, then tap “I want this” on the ones you like.</p>
+  <p class="muted" id="rm" hidden>Your device asks for reduced motion, so most movement here is switched off. Turn that setting off to judge the effects.</p>
+  <ul class="index" id="index"></ul>
+  <div id="items"></div>
+</main>
+<div class="tray"><div class="wrap"><p id="picks" aria-live="polite">Nothing picked yet.</p><button class="act primary" id="copy">Copy my picks</button></div></div>
+<dialog id="lb" aria-label="Enlarged picture"><img alt=""><form method="dialog" style="padding:10px;text-align:end"><button class="act up">Close</button></form></dialog>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; $('#rm').hidden=!reduce;
+const ms=n=>reduce?0:n, ease='cubic-bezier(.22,1,.36,1)';
+const ART=[['EUDI in banking','img/eudi-wallet.jpg'],['Localization and Module Federation','img/federation.jpg'],['Allez, Sie!','img/allez-sie.jpg'],['Le verbe prendre','img/prendre.jpg']];
+const cover=([t,src],cls='')=>`<div class="up card ${cls}"><div class="cover drift"><img src="${src}" alt=""></div><h3 style="margin-top:12px">${t}</h3></div>`;
+const hero=`<div class="hero"><img class="sig" src="img/name.svg" alt="Adel Haidar"><img class="face" src="img/portrait.jpg" alt=""></div>`;
+const card=(t,b)=>`<div class="up card sec"><h3>${t}</h3><p>${b}</p></div>`;
+
+const items=[
+{id:'sections',name:'Section transitions',play:true,
+ v:[['off','Today'],['rise','Rise from the surface'],['stack','Stacking sheets']],start:'rise',
+ verdict:'I would take “Rise from the surface”. The cards grow their own shadow as they arrive, so it belongs to your design. Stacking sheets looks bolder but hides what you already read.',
+ html:()=>`<div class="scroll">${card('About me','Senior software engineer at adesso in Stuttgart.')}${card('Side projects and ideas','Let-it-Go and Private Internet.')}${card('Writing','EUDI wallets, module federation and French.')}${card('Skills','Java, Kotlin, Spring Boot, Kafka, AWS.')}${card('Certifications','Claude Architect, AWS, Azure, iSAQB.')}<div style="height:160px"></div></div>`,
+ scroll(st,sc,v){ $$('.sec',sc).forEach(c=>{ let p=1; if(v==='rise'){const t=c.getBoundingClientRect().top-sc.getBoundingClientRect().top;p=Math.max(0,Math.min(1,(sc.clientHeight-t)/(sc.clientHeight*.45)));}
+   const d=14*p; c.style.boxShadow=v==='rise'?`${d/2.5}px ${d/2.5}px ${d}px var(--dark),${-d/2.5}px ${-d/2.5}px ${d}px var(--light)`:''; c.style.scale=v==='rise'&&!reduce?.92+.08*p:''; c.style.opacity=v==='rise'&&!reduce?.45+.55*p:''; }); }},
+{id:'pages',name:'Page transitions',
+ v:[['fade','Soft fade'],['grow','Picture grows into the article'],['slide','Slide sideways']],start:'grow',
+ verdict:'I would take the growing picture. It shows where you went and how to get back. Tap a card, then Back.',
+ html:()=>`<div class="pane list"><h3>Writing</h3><div class="covers">${ART.map((a,i)=>`<button class="open" data-i="${i}">${cover(a)}</button>`).join('')}</div></div><div class="pane art" hidden></div>`,
+ init(st){ const list=$('.list',st), art=$('.art',st); let from;
+   list.onclick=e=>{const b=e.target.closest('.open'); if(!b)return; from=b; const [t,src]=ART[b.dataset.i];
+     art.innerHTML=`<button class="act up back">Back</button><div class="cover" style="margin:16px 0"><img src="${src}" alt=""></div><h3>${t}</h3><p>The article text would start here, under its picture.</p>`; art.hidden=false; art.scrollTop=0;
+     const v=st.dataset.v;
+     if(v==='grow'){const a=$('.cover',b).getBoundingClientRect(), img=$('.cover',art), z=img.getBoundingClientRect();
+       img.style.transformOrigin='0 0'; img.animate([{transform:`translate(${a.x-z.x}px,${a.y-z.y}px) scale(${a.width/z.width},${a.height/z.height})`},{transform:'none'}],{duration:ms(520),easing:ease});
+       art.animate([{background:'transparent'},{}],{duration:ms(400)}); $$('h3,p,.back',art).forEach(n=>n.animate([{opacity:0},{opacity:0,offset:.4},{opacity:1}],{duration:ms(600)}));
+     } else art.animate(v==='slide'?[{transform:'translateX(100%)'},{transform:'none'}]:[{opacity:0},{opacity:1}],{duration:ms(420),easing:ease});
+     $('.back',art).onclick=()=>{const v=st.dataset.v; art.animate(v==='slide'?[{transform:'none'},{transform:'translateX(100%)'}]:[{opacity:1},{opacity:0}],{duration:ms(300),easing:ease}).onfinish=()=>{art.hidden=true;from.focus({preventScroll:true});};};
+     $('.back',art).focus({preventScroll:true}); }; },
+ reset(st){$('.art',st).hidden=true;}},
+{id:'parallax',name:'Parallax',play:true,
+ v:[['off','Today'],['drift','Pictures drift in their frames'],['layers','Arabic name behind']],start:'drift',
+ verdict:'I would take the drifting pictures. It is subtle and the text never moves. The Arabic name behind is the more personal one, if you want the page to say something about you.',
+ html:()=>`<div class="scroll"><img class="watermark" src="img/name-arabic.png" alt="">${hero}<div style="position:relative">${ART.map(a=>cover(a)).join('')}<div style="height:120px"></div></div></div>`,
+ scroll(st,sc,v){const w=$('.watermark',sc); w.hidden=v!=='layers'; w.style.translate=reduce?'':`0 ${sc.scrollTop*.55}px`;
+   const box=sc.getBoundingClientRect(); $$('.drift',sc).forEach(c=>{const r=c.getBoundingClientRect(), p=Math.max(0,Math.min(1,(box.bottom-r.top)/(box.height+r.height)));
+     c.firstChild.style.translate=v==='drift'&&!reduce?`0 ${-(1-p)*r.height*.4}px`:'';});}},
+{id:'scrolling',name:'Scroll animations',play:true,
+ v:[['off','Today'],['read','Text lights up as you read'],['count','Certificates slot into place']],start:'read',
+ verdict:'I would take the lighting text, for “About me” only. Used everywhere it gets tiring. The faded words stay readable.',
+ html:()=>`<div class="scroll"></div>`,
+ reset(st,v){const sc=$('.scroll',st);
+   sc.innerHTML=v==='count'?`<p class="muted" style="margin:0 0 240px">Scroll down to the certificates.</p><h3>Certifications</h3><ul class="certs">${[['CFA Investment Foundations','11/2026'],['Kubernetes (KCNA)','11/2026'],['Certified Claude Architect','06/2026'],['AWS AI Practitioner','03/2026'],['Azure Fundamentals','11/2025'],['iSAQB Software Architecture','03/2023']].map(c=>`<li class="up"><span>${c[0]}</span><span class="muted">${c[1]}</span></li>`).join('')}</ul>`
+   :`<p class="read">${'I am a senior software engineer at adesso in Stuttgart. I build backends in Java and Kotlin, I care about banking and good architecture, and in my spare time I try out ideas like Let-it-Go and Private Internet.'.split(' ').map(w=>`<span>${w}</span>`).join(' ')}</p>`;},
+ scroll(st,sc,v){ const words=$$('.read span',sc), max=Math.max(1,sc.scrollHeight-sc.clientHeight), n=sc.scrollTop/max*1.15*words.length;
+   words.forEach((w,i)=>w.style.color=v==='read'&&i>n?'color-mix(in oklch,var(--muted) 80%,var(--bg))':'');
+   $$('.certs li',sc).forEach((li,i)=>{const t=li.getBoundingClientRect().top-sc.getBoundingClientRect().top;
+     if(t<sc.clientHeight-30&&!li.dataset.in){li.dataset.in=1; li.animate([{translate:`${i%2?60:-60}px 0`,opacity:0},{translate:'0 0',opacity:1}],{duration:ms(550),easing:ease});}});}},
+{id:'cursor',name:'Cursor interactions',
+ v:[['off','Today'],['label','Label follows the mouse'],['magnet','Magnetic buttons']],start:'label',
+ verdict:'I would take the label. It tells people the row can be dragged, which is hard to see today. It only shows with a mouse; phones are unchanged. No tilt or light effects here.',
+ html:()=>`<div class="scroll"><h3>Writing</h3><div class="row">${ART.map(a=>`<div class="up tile"><div class="cover"><img src="${a[1]}" alt="" draggable="false"></div><p>${a[0]}</p></div>`).join('')}</div><div class="mags"><button class="up">Email me</button><button class="up">View CV</button></div></div><div class="pill" aria-hidden="true"></div>`,
+ init(st){const pill=$('.pill',st), row=$('.row',st); let x0,l0;
+   st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(), over=e.pointerType==='mouse'&&st.dataset.v==='label'&&e.target.closest('.tile');
+     pill.style.left=e.clientX-r.left+'px'; pill.style.top=e.clientY-r.top+28+'px'; pill.style.opacity=over?1:0; pill.textContent=e.buttons?'Dragging':'Drag or open';
+     if(e.pointerType==='mouse'&&e.buttons===1&&x0!=null) row.scrollLeft=l0-(e.clientX-x0);
+     $$('.mags button',st).forEach(b=>{const q=b.getBoundingClientRect(), dx=e.clientX-q.x-q.width/2, dy=e.clientY-q.y-q.height/2;
+       b.style.translate=st.dataset.v==='magnet'&&!reduce&&Math.hypot(dx,dy)<110?`${dx*.25}px ${dy*.25}px`:'';});});
+   row.onpointerdown=e=>{x0=e.clientX;l0=row.scrollLeft;};
+   addEventListener('pointerup',()=>x0=null);
+   st.onpointerleave=()=>{pill.style.opacity=0; $$('.mags button',st).forEach(b=>b.style.translate='');};}},
+{id:'media',name:'Media showcase',
+ v:[['peek','Talks flip through their slides'],['strip','Expanding covers'],['zoom','Tap to enlarge']],start:'peek',
+ verdict:'I would take the slide flip for your talks. You have good pictures inside the decks that nobody sees until they open one. Hover or tap a talk.',
+ html:()=>'',
+ reset(st,v){
+   if(v==='peek'){const T=[['Glass-Steagall',['jack-morgan','carter-glass','charles-mitchell']],['EUDI wallet',['ai-wallet','ai-counter','ai-data']],['Cooperative banks',['raiffeisen','heddesdorf','skyline']]];
+     st.innerHTML=`<div class="scroll"><div class="decks">${T.map(([t,p])=>`<button class="deck up"><i><b></b></i>${p.map((n,i)=>`<img class="${i?'':'on'}" src="img/${n}.jpg" alt="">`).join('')}<span>${t}</span></button>`).join('')}</div></div>`;
+     $$('.deck',st).forEach(d=>{let timer,k=0; const im=$$('img',d), bar=$('b',d);
+       const show=n=>{k=n%im.length;im.forEach((m,i)=>m.classList.toggle('on',i===k));bar.style.width=(k+1)/im.length*100+'%';};
+       const stop=()=>{clearInterval(timer);timer=0;show(0);bar.style.width=0;};
+       const go=()=>{if(timer||reduce)return;show(1);timer=setInterval(()=>show(k+1),1100);};
+       d.onpointerenter=e=>e.pointerType==='mouse'&&go(); d.onpointerleave=e=>e.pointerType==='mouse'&&stop(); d.onfocus=go; d.onblur=stop; d.onclick=()=>reduce?show(k+1):go();});
+   } else if(v==='strip'){
+     st.innerHTML=`<div class="scroll"><div class="strip">${ART.map(([t,s],i)=>`<button aria-expanded="${!i}" aria-label="${t}"><img src="${s}" alt=""><span>${t}</span></button>`).join('')}</div></div>`;
+     const all=$$('.strip button',st); all.forEach(b=>b.onpointerenter=b.onfocus=b.onclick=()=>all.forEach(o=>o.setAttribute('aria-expanded',o===b)));
+   } else {
+     st.innerHTML=`<div class="scroll"><div class="covers">${ART.map(([t,s])=>`<button class="open" aria-label="Enlarge ${t}">${cover([t,s])}</button>`).join('')}</div></div>`;
+     $$('.open',st).forEach(b=>b.onclick=()=>{const lb=$('#lb'), img=$('img',lb); img.src=$('img',b).src; img.alt=$('h3',b).textContent; lb.showModal(); lb.animate([{opacity:0,scale:.85},{opacity:1,scale:1}],{duration:ms(350),easing:ease});});
+   }}},
+{id:'micro',name:'Micro interactions',
+ v:[['off','Without'],['on','With']],start:'on',
+ verdict:'I would take all four. They are cheap and each one answers something you did. Try the menu, the theme button, copy, and the arrow.',
+ html:()=>`<div class="micro"><div class="nav in"><span class="ind"></span><button aria-pressed="true">Home</button><button aria-pressed="false">Tech articles</button><button aria-pressed="false">Languages</button></div>
+   <button class="up round press theme" aria-label="Switch theme"><span>☀</span></button>
+   <button class="up act press copy">Copy email address</button>
+   <button class="up act press">Read the article <span class="arrow" aria-hidden="true">→</span></button></div>`,
+ init(st){const nav=$$('.nav button',st), ind=$('.ind',st);
+   const move=b=>{ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`;};
+   nav.forEach(b=>b.onclick=()=>{nav.forEach(o=>o.setAttribute('aria-pressed',o===b));move(b);});
+   new ResizeObserver(()=>move($('.nav [aria-pressed=true]',st))).observe($('.nav',st));
+   let turn=0; $('.theme',st).onclick=()=>{turn+=180; const s=$('.theme span',st); s.style.rotate=(st.dataset.v==='on'?turn:0)+'deg'; s.textContent=s.textContent==='☀'?'☾':'☀';};
+   const c=$('.copy',st); c.onclick=()=>{navigator.clipboard?.writeText('info@adel-haidar.com').catch(()=>{}); if(st.dataset.v!=='on')return; c.textContent='✓ Copied'; c.animate([{scale:.9},{scale:1.06},{scale:1}],{duration:ms(300)}); setTimeout(()=>c.textContent='Copy email address',1600);};}}
+];
+
+let saved={}; try{saved=JSON.parse(localStorage.getItem('motion-picks'))||{}}catch{}
+const picks=saved;
+const label=(it,v)=>it.v.find(x=>x[0]===v)[1];
+const summary=()=>{const t=items.map((it,i)=>picks[it.id]&&`${i+1}. ${it.name}: ${label(it,picks[it.id])}`).filter(Boolean); return t.join('; ')||'Nothing picked yet.';};
+const status=()=>{const n=items.filter(it=>picks[it.id]).length; return n?`${n} of 7 picked. `+summary():summary();};
+
+items.forEach((it,i)=>{
+  $('#index').insertAdjacentHTML('beforeend',`<li><a class="up" href="#${it.id}">${i+1}. ${it.name}</a></li>`);
+  $('#items').insertAdjacentHTML('beforeend',`<section class="item" id="${it.id}" aria-labelledby="h-${it.id}"><h2 id="h-${it.id}">${i+1}. ${it.name}</h2>
+  <div class="bar"><div class="seg in" role="group" aria-label="Versions">${it.v.map(([k,l])=>`<button data-v="${k}">${l}</button>`).join('')}</div>
+  <span>${it.play?'<button class="act up play">Play</button> ':''}<button class="act up want" aria-pressed="false">I want this</button></span></div>
+  <div class="stage">${it.html()}</div><p class="verdict muted">${it.verdict}</p></section>`);
+  const root=$('#'+it.id), st=$('.stage',root), want=$('.want',root);
+  let raf;
+  const paint=()=>{const sc=$('.scroll',st); if(it.scroll&&sc) it.scroll(st,sc,st.dataset.v);};
+  const sync=()=>{const on=picks[it.id]===st.dataset.v&&st.dataset.v!=='off'; want.setAttribute('aria-pressed',on); want.textContent=on?'Picked':'I want this'; want.disabled=st.dataset.v==='off'; want.style.opacity=want.disabled?.5:1; $('#picks').textContent=status();};
+  const set=v=>{cancelAnimationFrame(raf); st.dataset.v=v; $$('.seg button',root).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v)); it.reset?.(st,v);
+    const sc=$('.scroll',st); if(sc){sc.scrollTop=0; sc.onscroll=paint;} paint(); sync();};
+  $$('.seg button',root).forEach(b=>b.onclick=()=>set(b.dataset.v));
+  want.onclick=()=>{picks[it.id]===st.dataset.v?delete picks[it.id]:picks[it.id]=st.dataset.v; try{localStorage.setItem('motion-picks',JSON.stringify(picks))}catch{} sync();};
+  if(it.play) $('.play',root).onclick=()=>{cancelAnimationFrame(raf); const sc=$('.scroll',st); sc.scrollTop=0; let t0;
+    const step=t=>{t0??=t; const p=Math.min(1,(t-t0)/4500); sc.scrollTop=p*(sc.scrollHeight-sc.clientHeight); if(p<1) raf=requestAnimationFrame(step);}; raf=requestAnimationFrame(step);};
+  it.init?.(st); set(it.start);
+});
+addEventListener('load',()=>$$('.stage .scroll').forEach(s=>s.onscroll?.()));
+$('#copy').onclick=()=>{const b=$('#copy'); navigator.clipboard?.writeText('My picks: '+summary()).then(()=>b.textContent='Copied',()=>b.textContent='Select the text to copy'); setTimeout(()=>b.textContent='Copy my picks',2000);};
+</script>
+</body>
+</html>

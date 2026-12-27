@@ -79,10 +79,10 @@ button:not(:disabled) { cursor: pointer; }
 .name-arabic { margin-bottom: 0.75rem; }
 
 /* The current page stands raised out of the nav's well. */
-.nav-link[aria-current="page"] {
+.nav-pill { position: absolute; inset: 0; border-radius: 9999px;
   box-shadow: 2px 2px 6px oklch(0 0 0 / 0.2), -2px -2px 6px oklch(1 0 0 / 0.35);
 }
-.dark .nav-link[aria-current="page"] {
+.dark .nav-pill {
   box-shadow: 3px 3px 7px oklch(0 0 0 / 0.45), -2px -2px 6px oklch(1 0 0 / 0.08);
 }
 
@@ -603,3 +603,47 @@ button:not(:disabled) { cursor: pointer; }
   body:has(.site-header .lang-orbit[data-open]) .page { translate: 0 5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .page { transition: none; } }
+
+/* Home sections are sheets that slide over one another. */
+.sheet { position: sticky; min-height: calc(100svh - 4rem); align-content: start; justify-content: flex-start; background: var(--neu-surface); margin-inline: -1.5rem; padding: 3.5rem 1.5rem 2rem;
+  border-radius: 2rem 2rem 0 0; box-shadow: 0 -10px 24px -8px oklch(0 0 0 / 0.18); }
+@media (prefers-reduced-motion: reduce) {
+  .sheet { position: relative; top: auto !important; min-height: 0; box-shadow: none; }
+}
+
+/* The frame crops; the taller picture inside has room to drift. */
+.drift-frame, .cover-strip .frame { overflow: hidden; }
+.drift-frame img, .cover-strip img { width: 100%; height: 120%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) {
+  .drift-frame img, .cover-strip img { height: 100%; }
+}
+/* Drawn covers: keep the whole title, which starts at the left. */
+.cover-strip img[src$=".svg"] { height: 100%; object-position: left; }
+
+.cover-strip { display: flex; flex-direction: column; gap: 0.75rem; height: 40rem; }
+.cover-strip li { flex: 1; min-width: 0; min-height: 0; transition: flex-grow 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+.cover-strip li[data-open] { flex-grow: 6; }
+/* Each cover is a card: the picture, and under it the text, which unfolds when the card opens. */
+.cover-strip a { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.cover-strip .frame { display: block; flex: 1; min-height: 0; }
+.cover-strip .caption { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms; }
+.cover-strip .caption > span { overflow: hidden; min-height: 0; padding-inline: 1rem; }
+.cover-strip li[data-open] .caption { grid-template-rows: 1fr; opacity: 1; }
+.cover-strip li[data-open] .caption > span { padding-block: 0.75rem 1rem; }
+@media (min-width: 40rem) { .cover-strip { flex-direction: row; height: 26rem; } .cover-strip li[data-open] { flex-grow: 4; } }
+@media (prefers-reduced-motion: reduce) { .cover-strip li, .cover-strip .caption { transition: none; } }
+
+/* The clicked picture grows into the article's. Named only while it moves, so the theme wipe stays whole. */
+.growing [data-cover] { view-transition-name: cover; }
+::view-transition-group(cover) { animation-duration: 500ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Small answers to what you do. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="button"]:active:not(:disabled) { scale: 0.96; }
+  .theme-icon { display: contents; }
+  .theme-icon svg { animation: theme-icon 500ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .nudge { transition: translate 200ms; }
+  .group:hover .nudge, .group:focus-visible .nudge { translate: 4px 0; }
+  .group:dir(rtl):hover .nudge { translate: -4px 0; }
+}
+@keyframes theme-icon { from { rotate: -180deg; opacity: 0; } }

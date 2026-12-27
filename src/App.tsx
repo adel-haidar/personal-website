@@ -1,5 +1,5 @@
 import './App.css'
-import {lazy, Suspense, useEffect} from "react";
+import {lazy, Suspense, useEffect, useState} from "react";
 import {Link, Route, Routes, useLocation} from "react-router-dom"
 import {languageArticles, talks, talkSlugs, techArticles} from "@/articles";
 import {I18nProvider, useI18n} from "@/i18n";
@@ -23,6 +23,11 @@ const Presentation = lazy(() => import("@/pages/Presentation"));
 const Shell = () => {
   const {t, locale} = useI18n();
   const {pathname} = useLocation();
+  const [copied, setCopied] = useState(false);
+  const copyEmail = () => navigator.clipboard?.writeText("info@adel-haidar.com").then(() => {
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1600);
+  }, () => {});
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -66,6 +71,10 @@ const Shell = () => {
         </Routes>
       </main>
       <footer className="pb-8 text-center text-sm text-(--neu-text-muted)">
+        <button type="button" onClick={copyEmail} className="neu neu-convex mb-4 rounded-full px-4 py-2 [--neu-depth:0.4]">
+          <span aria-live="polite">{copied ? `✓ ${t.copied}` : t.copyEmail}</span>
+        </button>
+        <br/>
         © {new Date().getFullYear()} {t.name} · <Link to="/datenschutz" className="underline">{privacy[locale].link}</Link>
       </footer>
     </div>

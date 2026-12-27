@@ -2,15 +2,13 @@ import {useEffect, useLayoutEffect, useRef, useState, type RefObject} from "reac
 import {Link, useLocation} from "react-router-dom";
 import {useI18n} from "@/i18n";
 import {links} from "@/components/Portrait";
-
-const motionOk = () => !matchMedia("(prefers-reduced-motion: reduce)").matches;
+import {motionOk, scrollToSheet} from "@/motion";
 
 // Home page sections, in page order; the labels reuse the headings' translations.
 const useSections = () => {
   const {t} = useI18n();
   return [
-    ["about", t.aboutTitle], ["ideas", t.nav.ideas], ["writing", t.writing],
-    ["talks", t.nav.talks], ["skills", t.skillsTitle], ["certifications", t.certificationsTitle],
+    ["about", t.aboutTitle], ["writing", t.writing], ["skills", t.skillsTitle], ["certifications", t.certificationsTitle],
   ] as const;
 };
 
@@ -30,6 +28,12 @@ export const useScroll = (line: RefObject<HTMLDivElement>) => {
       // The section crossing the upper third is current; at the very bottom, the last one.
       const current = scrollY >= max - 2 ? sections.at(-1)
         : sections.filter((section) => section.getBoundingClientRect().top < innerHeight / 3).at(-1);
+      // Pictures drift inside their frames as they cross the window.
+      if (motionOk()) document.querySelectorAll<HTMLImageElement>("[data-drift]").forEach((image) => {
+        const box = image.parentElement!.getBoundingClientRect();
+        const passed = Math.max(0, Math.min(1, (innerHeight - box.top) / (innerHeight + box.height)));
+        image.style.translate = `0 ${(passed - 1) * 100 / 6}%`;
+      });
       const next = {
         scrolled: scrollY > 24,
         docked: portrait ? portrait.getBoundingClientRect().bottom < 90 : scrollY > 240,
@@ -131,7 +135,8 @@ export const SectionNav = ({current}: {current: string}) => {
             <Link to={{pathname, hash: id}} replace aria-current={current === id ? "location" : undefined}
                   onClick={(event) => {
                     event.preventDefault();
-                    document.getElementById(id)?.scrollIntoView({behavior: motionOk() ? "smooth" : "auto"});
+                    const sheet = document.getElementById(id);
+                    if (sheet) scrollToSheet(sheet);
                   }}>
               {label}
             </Link>

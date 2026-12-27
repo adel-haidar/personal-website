@@ -1,4 +1,5 @@
 import {Link} from "react-router-dom";
+import {ArrowRight} from "lucide-react";
 import {useI18n} from "@/i18n";
 import {sideProjects} from "@/sideProjects";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
@@ -19,7 +20,7 @@ const SideProjectsTeaser = () => {
             </li>
           ))}
         </ul>
-        <Button asChild className="accent"><Link to="/side-projects">{t.side.more}</Link></Button>
+        <Button asChild className="accent"><Link to="/side-projects" className="group">{t.side.more}<ArrowRight aria-hidden="true" className="nudge rtl:rotate-180"/></Link></Button>
       </CardContent>
     </Card>
   );
