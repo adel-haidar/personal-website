@@ -1,7 +1,5 @@
-/* The new page slides over the old one, which scrolls away with it and falls into shadow. */
-body { padding-bottom: 0; }
-/* The cards' own rise would compete with the slide. */
-.page [data-slot="card"] { animation: none; }
+/* One step: the new page slides over the old one, which scrolls away into shadow. */
+/* (The cards do not also rise on arrival: that competed with the slide.) */
 html.nav-slide .site-header { view-transition-name: header; }
 html.nav-slide::view-transition { background: #000; }
 html.nav-slide::view-transition-group(header) { z-index: 2; }
