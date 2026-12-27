@@ -6,19 +6,20 @@ import "./glass.css";
 import "./styles.css";
 
 // [id, label]: ids starting with "glass-" drive glass.css, the others styles.css.
-const modes = [["", "Current"], ["glass-controls", "Your mix"], ["depth", "Mix + card depth"], ["glass-all", "Glass everywhere"], ["flat", "Flat"],
+const modes = [["", "Current"], ["glass-controls", "Your mix"], ["depth", "Mix + card depth"], ["liquid", "Liquid fill"], ["glass-all", "Glass everywhere"], ["flat", "Flat"],
   ["glassmorphism", "Glassmorphism"], ["brutal", "Neo-brutalism"], ["bento", "Bento"], ["editorial", "Editorial"], ["soviet", "Soviet"]];
 
 const Switcher = () => {
-  const [mode, setMode] = useState("glass-controls");
+  const [mode, setMode] = useState("liquid");
   useEffect(() => {
     const {dataset} = document.documentElement;
     // "depth" is the chosen mix plus the card depth rules.
-    const applied = mode === "depth" ? "glass-controls" : mode;
+    const applied = mode === "depth" || mode === "liquid" ? "glass-controls" : mode;
     const glass = applied.startsWith("glass-");
     dataset.glass = glass ? applied.slice(6) : "";
     if (applied && !glass) dataset.style = applied; else delete dataset.style;
-    dataset.depth = String(mode === "depth");
+    dataset.depth = String(mode === "depth" || mode === "liquid");
+    dataset.liquid = String(mode === "liquid");
     // Layout changes between styles, so let the sticky sheets re-measure.
     dispatchEvent(new Event("resize"));
   }, [mode]);
