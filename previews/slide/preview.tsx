@@ -24,7 +24,7 @@ const scrollThrough = async (to: string, from: string, navigate: (path: string, 
   root.classList.toggle("nav-back", b < a);
   for (const [i, path] of steps.entries()) {
     const single = steps.length === 1;
-    root.style.setProperty("--dur", single ? "1100ms" : "350ms");
+    root.style.setProperty("--dur", `${1100 / 2 ** (steps.length - 1)}ms`);
     root.style.setProperty("--ease", single ? "cubic-bezier(0.65, 0, 0.35, 1)"
       : i === 0 ? "cubic-bezier(0.4, 0, 1, 1)" : i === steps.length - 1 ? "cubic-bezier(0, 0, 0.6, 1)" : "linear");
     await document.startViewTransition(() => {
