@@ -1,6 +1,7 @@
 /* Liquid Glass experiment, layered over the neumorphic theme. Scoped to [data-glass]. */
 .preview-switch { position: fixed; z-index: 60; bottom: max(0.75rem, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0;
-  display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: #111c; white-space: nowrap; }
+  display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: #111e; white-space: nowrap; max-width: calc(100vw - 1rem); width: max-content; overflow-x: auto; scrollbar-width: thin; }
+.preview-switch button { flex: none; }
 .preview-switch button { color: #fff; font: 600 0.75rem system-ui, sans-serif; padding: 0.55rem 0.8rem; border-radius: 999px; }
 .preview-switch button[aria-pressed="true"] { background: #fff; color: #111; }
 .preview-switch svg { position: absolute; }

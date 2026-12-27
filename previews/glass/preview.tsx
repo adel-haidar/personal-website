@@ -3,12 +3,22 @@ import {createRoot} from "react-dom/client";
 import {MemoryRouter} from "react-router-dom";
 import App from "../../src/App";
 import "./glass.css";
+import "./styles.css";
 
-const modes = [["", "Current"], ["controls", "Glass controls"], ["all", "Glass everywhere"]];
+// [id, label]: ids starting with "glass-" drive glass.css, the others styles.css.
+const modes = [["", "Current"], ["glass-controls", "Glass controls"], ["glass-all", "Glass everywhere"], ["flat", "Flat"],
+  ["glassmorphism", "Glassmorphism"], ["brutal", "Neo-brutalism"], ["bento", "Bento"], ["editorial", "Editorial"], ["soviet", "Soviet"]];
 
 const Switcher = () => {
-  const [mode, setMode] = useState("controls");
-  useEffect(() => { document.documentElement.dataset.glass = mode; }, [mode]);
+  const [mode, setMode] = useState("");
+  useEffect(() => {
+    const {dataset} = document.documentElement;
+    const glass = mode.startsWith("glass-");
+    dataset.glass = glass ? mode.slice(6) : "";
+    if (mode && !glass) dataset.style = mode; else delete dataset.style;
+    // Layout changes between styles, so let the sticky sheets re-measure.
+    dispatchEvent(new Event("resize"));
+  }, [mode]);
   return (
     <div className="preview-switch" role="group" aria-label="Preview style">
       {modes.map(([id, label]) =>
