@@ -11,6 +11,7 @@ All notable changes to this project are documented here. The format is based on
 - Page changes slide sideways; skipping menu pages riffles through them like a book.
 
 ### Fixed
+- Writing and presentation covers open as you scroll on phones.
 - Sideways overflow on phones, visible as an empty strip in Arabic.
 
 ## [1.0.0] - 2026-12-27
