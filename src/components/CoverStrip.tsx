@@ -2,6 +2,8 @@ import {useRef, useState} from "react";
 import {Link, useNavigate} from "react-router-dom";
 import type {Article} from "@/articles";
 import {growCover} from "@/motion";
+import {useI18n} from "@/i18n";
+import {Badge} from "@/components/ui/neu/badge";
 
 // Covers side by side (stacked on phones); the one you point at, focus or tap opens up.
 // `grow` is for targets that show the same picture at the top.
@@ -9,6 +11,7 @@ const CoverStrip = ({title, articles, grow = false}: {title: string; articles: A
   const [open, setOpen] = useState(0);
   const wasOpen = useRef(true);
   const navigate = useNavigate();
+  const {t} = useI18n();
 
   return (
     <section aria-label={title}>
@@ -33,8 +36,13 @@ const CoverStrip = ({title, articles, grow = false}: {title: string; articles: A
               {/* Drawn covers carry their title, so they stay put. */}
               <span className="frame"><img data-drift={article.image.endsWith(".svg") ? undefined : ""} src={article.image} alt="" draggable={false}/></span>
               <span className="caption">
-                <span className="text-xs opacity-80" lang={article.lang}>{article.tag}</span>
-                <span className="font-semibold" dir="auto" lang={article.lang}>{article.title}</span>
+                <span>
+                  <Badge variant="secondary" lang={article.lang}>{article.tag}</Badge>
+                  <span className="mt-1 block text-lg font-semibold leading-snug" dir="auto" lang={article.lang}>{article.title}</span>
+                  <span className="mt-1 block text-sm text-(--neu-text-muted)" dir="auto" lang={article.descriptionKey ? undefined : article.lang}>
+                    {article.descriptionKey ? t[article.descriptionKey] : article.description}
+                  </span>
+                </span>
               </span>
             </Link>
           </li>

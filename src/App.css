@@ -605,10 +605,10 @@ button:not(:disabled) { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .page { transition: none; } }
 
 /* Home sections are sheets that slide over one another. */
-.sheet { position: sticky; background: var(--neu-surface); margin-inline: -1.5rem; padding: 3.5rem 1.5rem 2rem;
+.sheet { position: sticky; min-height: calc(100svh - 4rem); align-content: start; background: var(--neu-surface); margin-inline: -1.5rem; padding: 3.5rem 1.5rem 2rem;
   border-radius: 2rem 2rem 0 0; box-shadow: 0 -10px 24px -8px oklch(0 0 0 / 0.18); }
 @media (prefers-reduced-motion: reduce) {
-  .sheet { position: relative; top: auto !important; box-shadow: none; }
+  .sheet { position: relative; top: auto !important; min-height: 0; box-shadow: none; }
 }
 
 /* The frame crops; the taller picture inside has room to drift. */
@@ -620,15 +620,17 @@ button:not(:disabled) { cursor: pointer; }
 /* Drawn covers: keep the whole title, which starts at the left. */
 .cover-strip img[src$=".svg"] { height: 100%; object-position: left; }
 
-.cover-strip { display: flex; flex-direction: column; gap: 0.75rem; height: 28rem; }
+.cover-strip { display: flex; flex-direction: column; gap: 0.75rem; height: 40rem; }
 .cover-strip li { flex: 1; min-width: 0; min-height: 0; transition: flex-grow 500ms cubic-bezier(0.22, 1, 0.36, 1); }
-.cover-strip li[data-open] { flex-grow: 4; }
-.cover-strip a { position: relative; display: block; height: 100%; overflow: hidden; }
-.cover-strip .frame { display: block; height: 100%; border-radius: inherit; }
-.cover-strip .caption { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; padding: 0.75rem 1rem;
-  background: oklch(0 0 0 / 0.75); color: white; opacity: 0; transition: opacity 250ms; }
-.cover-strip li[data-open] .caption { opacity: 1; }
-@media (min-width: 40rem) { .cover-strip { flex-direction: row; height: 20rem; } }
+.cover-strip li[data-open] { flex-grow: 6; }
+/* Each cover is a card: the picture, and under it the text, which unfolds when the card opens. */
+.cover-strip a { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.cover-strip .frame { display: block; flex: 1; min-height: 0; }
+.cover-strip .caption { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms; }
+.cover-strip .caption > span { overflow: hidden; min-height: 0; padding-inline: 1rem; }
+.cover-strip li[data-open] .caption { grid-template-rows: 1fr; opacity: 1; }
+.cover-strip li[data-open] .caption > span { padding-block: 0.75rem 1rem; }
+@media (min-width: 40rem) { .cover-strip { flex-direction: row; height: 26rem; } .cover-strip li[data-open] { flex-grow: 4; } }
 @media (prefers-reduced-motion: reduce) { .cover-strip li, .cover-strip .caption { transition: none; } }
 
 /* The clicked picture grows into the article's. Named only while it moves, so the theme wipe stays whole. */
