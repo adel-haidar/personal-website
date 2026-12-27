@@ -6,11 +6,11 @@ import "./glass.css";
 import "./styles.css";
 
 // [id, label]: ids starting with "glass-" drive glass.css, the others styles.css.
-const modes = [["", "Current"], ["glass-controls", "Glass controls"], ["glass-all", "Glass everywhere"], ["flat", "Flat"],
+const modes = [["", "Current"], ["glass-controls", "Your mix"], ["glass-all", "Glass everywhere"], ["flat", "Flat"],
   ["glassmorphism", "Glassmorphism"], ["brutal", "Neo-brutalism"], ["bento", "Bento"], ["editorial", "Editorial"], ["soviet", "Soviet"]];
 
 const Switcher = () => {
-  const [mode, setMode] = useState("");
+  const [mode, setMode] = useState("glass-controls");
   useEffect(() => {
     const {dataset} = document.documentElement;
     const glass = mode.startsWith("glass-");

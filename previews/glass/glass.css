@@ -19,14 +19,14 @@ html.dark[data-glass]:not([data-glass=""]) body::before { opacity: 0.6; }
 /* The full-page neumorphic ground would hide that colour. */
 html[data-glass]:not([data-glass=""]) .neu-ground.min-h-screen { background: transparent; }
 
-html[data-glass="controls"] :is(.site-header nav:not(.section-nav), .section-nav ul, .header-slot > a, .header-tools button, footer button:not(.accent), .docked-menu, .portrait-tag:not(.accent), .orbit-item > *, .lang-item, [role="tooltip"]),
+html[data-glass="controls"] :is(.header-slot > a, .header-tools button, footer button:not(.accent), .docked-menu, .portrait-tag:not(.accent), .orbit-item > *, .lang-item, [role="tooltip"]),
 html[data-glass="all"] :is(.site-header nav:not(.section-nav), .section-nav ul, .header-slot > a, .header-tools button, footer button:not(.accent), .docked-menu, .portrait-tag:not(.accent), .orbit-item > *, .lang-item, [role="tooltip"], [data-slot="card"], .page .neu:not(.accent), .page .neu-pressed) {
   background: color-mix(in oklab, var(--neu-surface) 38%, transparent);
   -webkit-backdrop-filter: blur(12px) saturate(180%); backdrop-filter: blur(12px) saturate(180%);
   border: 1px solid oklch(1 0 0 / 0.45);
   box-shadow: inset 1px 1px 1px oklch(1 0 0 / 0.7), inset -1px -1px 2px oklch(1 0 0 / 0.25), 0 8px 24px oklch(0.2 0.03 260 / 0.16);
 }
-html.dark[data-glass="controls"] :is(.site-header nav:not(.section-nav), .section-nav ul, .header-slot > a, .header-tools button, footer button:not(.accent), .docked-menu, .portrait-tag:not(.accent), .orbit-item > *, .lang-item, [role="tooltip"]),
+html.dark[data-glass="controls"] :is(.header-slot > a, .header-tools button, footer button:not(.accent), .docked-menu, .portrait-tag:not(.accent), .orbit-item > *, .lang-item, [role="tooltip"]),
 html.dark[data-glass="all"] :is(.site-header nav:not(.section-nav), .section-nav ul, .header-slot > a, .header-tools button, footer button:not(.accent), .docked-menu, .portrait-tag:not(.accent), .orbit-item > *, .lang-item, [role="tooltip"], [data-slot="card"], .page .neu:not(.accent), .page .neu-pressed) {
   border-color: oklch(1 0 0 / 0.14);
   box-shadow: inset 1px 1px 1px oklch(1 0 0 / 0.22), inset -1px -1px 2px oklch(1 0 0 / 0.08), 0 8px 24px oklch(0 0 0 / 0.4);
@@ -34,10 +34,10 @@ html.dark[data-glass="all"] :is(.site-header nav:not(.section-nav), .section-nav
 /* The well overlay would draw its neumorphic shade over the glass. */
 html[data-glass="all"] [data-slot="card-well"] { display: none; }
 /* Bend what passes behind the floating bars (Chromium only). */
-html.lens[data-glass]:not([data-glass=""]) :is(.site-header nav:not(.section-nav), .section-nav ul) { backdrop-filter: url(#lens) blur(4px) saturate(180%); }
+html.lens[data-glass="all"] :is(.site-header nav:not(.section-nav), .section-nav ul) { backdrop-filter: url(#lens) blur(4px) saturate(180%); }
 /* The current-page pill becomes a brighter drop of glass. */
-html[data-glass]:not([data-glass=""]) .nav-pill { background: oklch(1 0 0 / 0.45); box-shadow: inset 0 1px 2px #fff, 0 2px 8px oklch(0 0 0 / 0.15); }
-html.dark[data-glass]:not([data-glass=""]) .nav-pill { background: oklch(1 0 0 / 0.14); box-shadow: inset 0 1px 1px oklch(1 0 0 / 0.35), 0 2px 8px oklch(0 0 0 / 0.4); }
+html[data-glass="all"] .nav-pill { background: oklch(1 0 0 / 0.45); box-shadow: inset 0 1px 2px #fff, 0 2px 8px oklch(0 0 0 / 0.15); }
+html.dark[data-glass="all"] .nav-pill { background: oklch(1 0 0 / 0.14); box-shadow: inset 0 1px 1px oklch(1 0 0 / 0.35), 0 2px 8px oklch(0 0 0 / 0.4); }
 
 @media (prefers-reduced-transparency: reduce) {
   html[data-glass] :is(.site-header nav:not(.section-nav), .section-nav ul, .header-slot > a, .header-tools button, footer button:not(.accent), .docked-menu, .portrait-tag:not(.accent), .orbit-item > *, .lang-item, [role="tooltip"], [data-slot="card"], .page .neu:not(.accent), .page .neu-pressed) {
@@ -48,12 +48,16 @@ html.dark[data-glass]:not([data-glass=""]) .nav-pill { background: oklch(1 0 0 /
 html[data-glass]:not([data-glass=""]) .accent.accent { background: oklch(0.48 0.15 262 / 0.86); -webkit-backdrop-filter: blur(12px) saturate(180%); backdrop-filter: blur(12px) saturate(180%);
   box-shadow: inset 1px 1px 1px oklch(1 0 0 / 0.55), 0 8px 24px oklch(0.3 0.12 262 / 0.3); }
 /* The stacking sheets stay opaque (they cover each other), so they carry their own colour. */
-html[data-glass]:not([data-glass=""]) .sheet { background:
+html[data-glass="all"] .sheet { background:
   radial-gradient(26rem 26rem at 6% 8%, oklch(0.72 0.15 262 / 0.35), transparent 70%),
   radial-gradient(24rem 24rem at 96% 45%, oklch(0.78 0.13 200 / 0.32), transparent 70%),
   radial-gradient(28rem 28rem at 30% 100%, oklch(0.75 0.14 330 / 0.25), transparent 70%),
   var(--neu-surface); }
-html.dark[data-glass]:not([data-glass=""]) .sheet { background:
+html.dark[data-glass="all"] .sheet { background:
   radial-gradient(26rem 26rem at 6% 8%, oklch(0.55 0.15 262 / 0.3), transparent 70%),
   radial-gradient(24rem 24rem at 96% 45%, oklch(0.6 0.11 200 / 0.22), transparent 70%),
   var(--neu-surface); }
+
+/* A fainter glow in the mix, so the neumorphic depth next to it still reads. */
+html[data-glass="controls"] body::before { opacity: 0.6; }
+html.dark[data-glass="controls"] body::before { opacity: 0.4; }
