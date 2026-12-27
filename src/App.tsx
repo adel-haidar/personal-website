@@ -1,9 +1,12 @@
 import './App.css'
+import './glass.css'
+import './pageTransition.css'
 import {lazy, Suspense, useEffect, useState} from "react";
 import {Link, Route, Routes, useLocation} from "react-router-dom"
 import {languageArticles, talks, talkSlugs, techArticles} from "@/articles";
 import {I18nProvider, useI18n} from "@/i18n";
 import SiteHeader from "@/components/SiteHeader";
+import PageTransition from "@/components/PageTransition";
 import Home from "@/pages/Home";
 import Articles from "@/pages/Articles";
 import LocalizationModuleFederation
@@ -53,6 +56,7 @@ const Shell = () => {
 
   return (
     <div className="neu-ground flex min-h-screen flex-col">
+      <PageTransition/>
       <SiteHeader/>
       <main key={pathname} className="page flex-1 px-4 py-10 sm:px-6">
         <Routes>
