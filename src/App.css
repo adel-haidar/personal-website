@@ -178,16 +178,6 @@ button:not(:disabled) { cursor: pointer; }
 @media (min-width: 40rem) {
   .lang-orbit[data-open] .lang-item { translate: calc(var(--x) * 6rem * var(--mirror, 1)) calc(var(--y) * 6rem); }
 }
-/* On phones an arc would cover the menu, so the languages line up in the top row beside the globe. */
-@media (max-width: 39.99rem) {
-  .lang-orbit[data-open] .lang-item { translate: calc((var(--i) + 1) * -2.75rem * var(--mirror, 1)) 0; }
-  .lang-orbit[data-open]::before { display: none; }
-}
-@media (max-width: 23rem) {
-  .lang-item button { width: 2.25rem; height: 2.25rem; }
-  .lang-item { top: calc(50% - 1.125rem); left: calc(50% - 1.125rem); }
-  .lang-orbit[data-open] .lang-item { translate: calc((var(--i) + 1) * -2.5rem * var(--mirror, 1)) 0; }
-}
 @media (prefers-reduced-motion: reduce) {
   .lang-item { transition: none; }
 }
@@ -571,8 +561,11 @@ button:not(:disabled) { cursor: pointer; }
 .header-row { padding-block: 1.25rem 0; transition: padding 250ms; }
 [data-scrolled] { background: var(--neu-surface); box-shadow: 0 6px 16px oklch(0 0 0 / 0.12); }
 [data-scrolled] .header-row { padding-block: 0.5rem 0.75rem; }
-/* On phones the language and theme row scrolls away and only the menu stays. */
-@media (max-width: 39.99rem) { .site-header { top: -3.5rem; } }
+/* Phones: logo, menu, language and theme share one row, so the round buttons are smaller. */
+@media (max-width: 39.99rem) {
+  .header-slot > a, .header-slot img, .header-tools button[data-slot="button"] { width: 2rem; height: 2rem; }
+  .header-slot > a { font-size: 1rem; }
+}
 .progress { position: absolute; top: 100%; inset-inline: 0; height: 3px; background: oklch(0.55 0.17 262);
   transform-origin: left; scale: 0 1; }
 [dir="rtl"] .progress { transform-origin: right; }
@@ -590,9 +583,17 @@ button:not(:disabled) { cursor: pointer; }
   .header-row { transition: none; }
   .section-nav { animation: none; }
 }
-@media (max-width: 23rem) { .header-row nav a { padding-inline: 0.3rem; } .header-row { gap: 0.25rem; padding-inline: 0.25rem; } .header-row nav { gap: 0; } }
-/* On tablets the menu reaches close to the globe, so the languages drop straight down instead. */
-@media (min-width: 40rem) and (max-width: 63.99rem) {
-  .lang-orbit[data-open] .lang-item { translate: 0 calc((var(--i) + 1) * 2.75rem); }
-  .lang-orbit[data-open]::before { inset: 0 0 -12rem 0; border-radius: 1.5rem; }
+@media (max-width: 23rem) { .header-row { gap: 0.125rem; padding-inline: 0.25rem; } .header-row nav { gap: 0; padding: 0.125rem; } .header-row nav a { padding-inline: 0.2rem; font-size: 0.625rem; }
+  .header-slot > a, .header-slot img, .header-tools button[data-slot="button"] { width: 1.75rem; height: 1.75rem; } .header-tools { gap: 0.125rem; } }
+
+/* Below desktop width the row is full, so the languages fan out in an arc underneath it. */
+@media (max-width: 63.99rem) {
+  .lang-orbit[data-open] .lang-item {
+    translate: calc(cos(76deg + var(--i) * 28deg) * 6rem * var(--mirror, 1)) calc(sin(76deg + var(--i) * 28deg) * 6rem + 0.625rem);
+  }
+}
+/* The hover bridge to the arc stops at the screen edge, so it never widens the page. */
+@media (max-width: 63.99rem) {
+  .lang-orbit[data-open]::before { inset: 0 0 -7rem -5rem; border-radius: 1.5rem; }
+  [dir="rtl"] .lang-orbit[data-open]::before { inset: 0 -5rem -7rem 0; }
 }
