@@ -1,0 +1,23 @@
+name: User story
+description: A change for the website that Claude can implement
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      value: "As a … I want … so that …"
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: What must be true when it is done? One line each.
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. Texts, links, screenshots, what not to touch.
