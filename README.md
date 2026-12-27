@@ -28,6 +28,16 @@ Install dependencies with `npm install` and then run `npm run dev` to start a lo
 
 Only the repository owner can start the agent. It needs the Claude GitHub App and the `CLAUDE_CODE_OAUTH_TOKEN` repository secret (from `claude setup-token`).
 
+## Versioning and releases
+
+The site follows [Semantic Versioning](https://semver.org/). The version lives in `package.json` and is exposed to the app at build time as `__APP_VERSION__`. Changes are recorded in `CHANGELOG.md`.
+
+- `npm run release:patch` &mdash; bug fixes and small tweaks (1.0.0 → 1.0.1).
+- `npm run release:minor` &mdash; new backwards-compatible features or content (1.0.0 → 1.1.0).
+- `npm run release:major` &mdash; breaking or site-wide redesign changes (1.0.0 → 2.0.0).
+
+Each command bumps the version, commits, and creates a `vX.Y.Z` git tag. Update `CHANGELOG.md` first, then push with `git push --follow-tags`.
+
 ## Notes
 
 The project uses path aliases configured in `tsconfig.json`. If TypeScript reports errors about referenced projects, ensure that the `composite` option is enabled in `tsconfig.app.json` and `tsconfig.node.json` (already included).
