@@ -10,7 +10,8 @@ import Decode from "@/components/Decode";
 import {yearsOfExperience} from "@/experience";
 import PlaywrightIcon from "@/components/PlaywrightIcon";
 import {languageArticles, talks, techArticles} from "@/articles";
-import ArticleRow from "@/components/ArticleRow";
+import CoverStrip from "@/components/CoverStrip";
+import {useStacking} from "@/components/useStacking";
 import SideProjectsTeaser from "@/components/SideProjectsTeaser";
 import Portrait from "@/components/Portrait";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
@@ -56,9 +57,10 @@ const languages = [
 const Home = () => {
   const {t, rtl} = useI18n();
   const years = yearsOfExperience();
+  const stacking = useStacking();
   return (
-  <div className="mx-auto flex w-full max-w-6xl flex-col gap-10">
-    <section className="grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
+  <div {...stacking} className="mx-auto flex w-full max-w-6xl flex-col">
+    <section className="mb-5 grid items-center gap-10 md:grid-cols-[1.5fr_1fr]">
       <div className="flex flex-col items-center text-center md:items-start md:text-left">
         <h1 dir="ltr" className="w-full max-w-lg">
           {/* The artwork's own subtitle is clipped off so the title can follow the CV. */}
@@ -75,7 +77,7 @@ const Home = () => {
       </div>
     </section>
 
-    <div id="about" data-section>
+    <div id="about" data-section className="sheet">
     <Card>
       <CardHeader><CardTitle className="text-xl">{t.aboutTitle}</CardTitle></CardHeader>
       <CardContent className="flex max-w-4xl flex-col gap-4 leading-relaxed">
@@ -85,19 +87,19 @@ const Home = () => {
     </Card>
     </div>
 
-    <div id="ideas" data-section>
+    <div id="ideas" data-section className="sheet">
     <SideProjectsTeaser/>
     </div>
 
-    <div id="writing" data-section>
-    <ArticleRow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
+    <div id="writing" data-section className="sheet">
+    <CoverStrip grow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
     </div>
 
-    <div id="talks" data-section>
-    <ArticleRow title={t.presentations} articles={talks}/>
+    <div id="talks" data-section className="sheet">
+    <CoverStrip title={t.presentations} articles={talks}/>
     </div>
 
-    <div id="skills" data-section>
+    <div id="skills" data-section className="sheet">
     <Card>
       <CardHeader><CardTitle className="text-xl">{t.skillsTitle}</CardTitle></CardHeader>
       <CardContent>
@@ -127,7 +129,7 @@ const Home = () => {
     </Card>
     </div>
 
-    <div id="certifications" data-section className="grid gap-10 md:grid-cols-[1.5fr_1fr]">
+    <div id="certifications" data-section className="sheet grid gap-10 md:grid-cols-[1.5fr_1fr]">
       <Card>
         <CardHeader><CardTitle className="text-xl">{t.certificationsTitle}</CardTitle></CardHeader>
         <CardContent>

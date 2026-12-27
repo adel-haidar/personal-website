@@ -2,6 +2,7 @@ import {useEffect, useRef, useState, type MouseEvent} from "react";
 import {flushSync} from "react-dom";
 import {Link, NavLink, useLocation} from "react-router-dom";
 import {Moon, Sun} from "lucide-react";
+import {MotionConfig, motion} from "motion/react";
 import {useI18n} from "@/i18n";
 import {DockedPhoto, SectionNav, useScroll} from "@/components/ScrollAids";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -67,19 +68,26 @@ const SiteHeader = () => {
           </Link>
         )}
       </div>
+      <MotionConfig reducedMotion="user">
       <nav aria-label="Main" className="relative z-[1] neu-pressed flex gap-0.5 rounded-full p-1 sm:gap-1 sm:p-1.5 [--neu-depth:0.35]">
         {links.map(({to, label, more}) => (
           <NavLink key={to} to={to} end={to === "/"}
-                   className="nav-link rounded-full px-1.5 py-1.5 text-[0.6875rem] min-[24rem]:text-xs sm:px-2 sm:text-sm font-medium text-(--neu-text-muted) sm:px-4 aria-[current=page]:text-(--neu-text)">
-            {label}<span className="hidden md:inline">{more}</span>
+                   className="nav-link relative rounded-full px-1.5 py-1.5 text-[0.6875rem] min-[24rem]:text-xs sm:px-2 sm:text-sm font-medium text-(--neu-text-muted) sm:px-4 aria-[current=page]:text-(--neu-text)">
+            {({isActive}) => <>
+              {/* One raised pill, which slides to whichever page is current. */}
+              {isActive && <motion.span layoutId="nav-pill" aria-hidden="true" className="nav-pill"
+                                        transition={{type: "spring", stiffness: 420, damping: 34}}/>}
+              <span className="relative">{label}<span className="hidden md:inline">{more}</span></span>
+            </>}
           </NavLink>
         ))}
       </nav>
+      </MotionConfig>
       <div className="header-tools flex shrink-0 items-center gap-1 sm:gap-3">
       <LanguageSwitcher/>
       <Button size="icon-lg" className="relative z-[1] rounded-full [--neu-depth:0.5]" onClick={toggleTheme}
               aria-label={dark ? t.switchToLight : t.switchToDark}>
-        {dark ? <Sun/> : <Moon/>}
+        <span key={String(dark)} className="theme-icon">{dark ? <Sun/> : <Moon/>}</span>
       </Button>
       </div>
       </div>
