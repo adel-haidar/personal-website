@@ -1,0 +1,46 @@
+name: Claude agent
+
+# Start: add the "claude" label to a user story. Follow up: write @claude in a comment.
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+
+jobs:
+  claude:
+    # This repository is public: only Adel can start a run, and only on stories Adel wrote.
+    if: >-
+      github.event.sender.login == 'adel-haidar' && (
+        (github.event_name == 'issues' && github.event.label.name == 'claude' && github.event.issue.user.login == 'adel-haidar') ||
+        (github.event_name != 'issues' && contains(github.event.comment.body || github.event.review.body, '@claude'))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+      id-token: write # the Claude GitHub App exchanges this for its own token
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Ignore comments that other people leave on the story.
+          include_comments_by_actor: adel-haidar
+          # Lets Claude run the build on its own pull requests. Pull requests from forks are still skipped.
+          restrict_untrusted_prs: "false"
+          claude_args: |
+            --allowedTools "Bash(npm run build),Bash(npm run lint),Bash(gh pr create:*)"
+            --disallowedTools "Bash(gh pr merge:*)"
+            --append-system-prompt "The issue is a user story. Implement only that story and meet every acceptance criterion. Before you finish, npm run build and npm run lint must pass without errors. Then push your branch and open a pull request yourself with gh pr create, against the default branch, with 'Closes #<issue number>' in the body and a short plain-English summary of what changed and how to check it. If a pull request for this work is already open, push to it instead. Never merge a pull request. If the story is unclear, ask in your comment instead of guessing."

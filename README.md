@@ -19,6 +19,15 @@ Install dependencies with `npm install` and then run `npm run dev` to start a lo
 - `public/` &mdash; static assets served at the root.
 - `tsconfig.*.json` &mdash; TypeScript configuration files.
 
+## Working with the Claude agent
+
+1. Open an issue with the **User story** template.
+2. Add the `claude` label. Claude implements the story and opens a pull request.
+3. Review it. To ask for changes, comment on the pull request with `@claude`.
+4. Merge it yourself. Claude never merges, and merging does not deploy the site.
+
+Only the repository owner can start the agent. It needs the Claude GitHub App and the `CLAUDE_CODE_OAUTH_TOKEN` repository secret (from `claude setup-token`).
+
 ## Notes
 
 The project uses path aliases configured in `tsconfig.json`. If TypeScript reports errors about referenced projects, ensure that the `composite` option is enabled in `tsconfig.app.json` and `tsconfig.node.json` (already included).
