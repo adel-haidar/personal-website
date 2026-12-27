@@ -106,9 +106,9 @@ html[data-style="soviet"] {
 }
 html[data-style="bento"] .page :is(.portrait-frame, .portrait-frame img) { border-radius: 9999px; }
 
-/* ---------- Card depth: raised lettering on titles, a pressed well behind descriptions ---------- */
-html[data-depth="true"] [data-slot="card-title"] { text-shadow: 1.5px 1.5px 2px oklch(0 0 0 / 0.22), -1px -1px 1px oklch(1 0 0 / 0.9); }
-html.dark[data-depth="true"] [data-slot="card-title"] { text-shadow: 2px 2px 3px oklch(0 0 0 / 0.7), -1px -1px 1px oklch(1 0 0 / 0.14); }
-html[data-depth="true"] :is([data-slot="card-description"], [data-slot="card-content"] > p) { padding: 0.75rem 1rem; border-radius: 0.75rem;
+/* ---------- Card depth on writing and presentation cards: raised titles, a pressed well behind descriptions ---------- */
+html[data-depth="true"] :is(.page a [data-slot="card-title"], .cover-strip .caption > span > span:nth-child(2)) { text-shadow: 1.5px 1.5px 2px oklch(0 0 0 / 0.22), -1px -1px 1px oklch(1 0 0 / 0.9); }
+html.dark[data-depth="true"] :is(.page a [data-slot="card-title"], .cover-strip .caption > span > span:nth-child(2)) { text-shadow: 2px 2px 3px oklch(0 0 0 / 0.7), -1px -1px 1px oklch(1 0 0 / 0.14); }
+html[data-depth="true"] :is(.page a [data-slot="card-description"], .cover-strip .caption > span > span:last-child) { margin-top: 0.5rem; padding: 0.6rem 0.75rem; border-radius: 0.75rem;
   box-shadow: inset 3px 3px 7px oklch(0 0 0 / 0.12), inset -3px -3px 7px oklch(1 0 0 / 0.7); }
-html.dark[data-depth="true"] :is([data-slot="card-description"], [data-slot="card-content"] > p) { box-shadow: inset 3px 3px 7px oklch(0 0 0 / 0.45), inset -3px -3px 7px oklch(1 0 0 / 0.05); }
+html.dark[data-depth="true"] :is(.page a [data-slot="card-description"], .cover-strip .caption > span > span:last-child) { box-shadow: inset 3px 3px 7px oklch(0 0 0 / 0.45), inset -3px -3px 7px oklch(1 0 0 / 0.05); }
