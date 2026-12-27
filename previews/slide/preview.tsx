@@ -14,6 +14,27 @@ const rank = (path: string) => {
   return section < 0 ? order.length : section + (path === order[section] ? 0 : 0.5);
 };
 
+// Skipping menu pages scrolls through each of them: one slide per page, easing only at both ends.
+const scrollThrough = async (to: string, from: string, navigate: (path: string, options?: {replace: boolean}) => void) => {
+  const [a, b] = [rank(from), rank(to)];
+  const between = b < order.length ? order.filter((_, i) => i > Math.min(a, b) && i < Math.max(a, b)) : [];
+  const steps = [...(b < a ? between.reverse() : between), to];
+  const root = document.documentElement;
+  root.classList.add("nav-slide");
+  root.classList.toggle("nav-back", b < a);
+  for (const [i, path] of steps.entries()) {
+    const single = steps.length === 1;
+    root.style.setProperty("--dur", single ? "1100ms" : "650ms");
+    root.style.setProperty("--ease", single ? "cubic-bezier(0.65, 0, 0.35, 1)"
+      : i === 0 ? "cubic-bezier(0.4, 0, 1, 1)" : i === steps.length - 1 ? "cubic-bezier(0, 0, 0.6, 1)" : "linear");
+    await document.startViewTransition(() => {
+      flushSync(() => navigate(path, {replace: i < steps.length - 1}));
+      scrollTo(0, 0);
+    }).finished;
+  }
+  root.classList.remove("nav-slide", "nav-back");
+};
+
 const Slide = () => {
   const navigate = useNavigate();
   const {pathname} = useLocation();
@@ -32,12 +53,8 @@ const Slide = () => {
       event.preventDefault();
       event.stopPropagation();
       const root = document.documentElement;
-      root.classList.add("nav-slide");
-      root.classList.toggle("nav-back", rank(to) < rank(pathname));
-      document.startViewTransition(() => {
-        flushSync(() => navigate(to));
-        scrollTo(0, 0);
-      }).finished.finally(() => root.classList.remove("nav-slide", "nav-back"));
+      if (root.classList.contains("nav-slide")) return;
+      scrollThrough(to, pathname, navigate);
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
