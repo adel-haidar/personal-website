@@ -596,7 +596,7 @@ button:not(:disabled) { cursor: pointer; }
 /* Nothing may widen the page sideways: phones then let you pan into an empty strip, most visibly in Arabic. */
 html, body { overflow-x: clip; }
 
-/* Home sections are sheets that slide over one another. */
+/* Home sections are sheets that peel off one another. */
 .sheet { position: sticky; min-height: calc(100svh - 4rem); align-content: start; justify-content: flex-start; background: var(--neu-surface); margin-inline: -1rem; padding: 3.5rem 1rem 2rem;
   border-radius: 2rem 2rem 0 0; box-shadow: 0 -10px 24px -8px oklch(0 0 0 / 0.18); }
 /* Wider screens have the wider page padding to bleed into. */
@@ -604,6 +604,17 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .sheet { position: relative; top: auto !important; min-height: 0; box-shadow: none; }
 }
+
+/* The folded corner: the back of the paper, lit along the crease. */
+.peel-flap { position: fixed; inset: 0; z-index: 20; pointer-events: none; filter: drop-shadow(6px 8px 14px oklch(0 0 0 / 0.35)); }
+.peel-flap > div { position: absolute; inset: 0;
+  --back: color-mix(in oklab, var(--neu-surface), white 35%);
+  background: linear-gradient(135deg, var(--back) calc(var(--fold) - 9rem), color-mix(in oklab, var(--back), white 60%) calc(var(--fold) - 2.5rem),
+    color-mix(in oklab, var(--back), black 22%) var(--fold)); }
+.dark .peel-flap > div { --back: color-mix(in oklab, var(--neu-surface), white 14%); }
+[dir="rtl"] .peel-flap { filter: drop-shadow(-6px 8px 14px oklch(0 0 0 / 0.35)); }
+[dir="rtl"] .peel-flap > div { background: linear-gradient(225deg, var(--back) calc(var(--fold) - 9rem), color-mix(in oklab, var(--back), white 60%) calc(var(--fold) - 2.5rem),
+    color-mix(in oklab, var(--back), black 22%) var(--fold)); }
 
 /* The frame crops; the taller picture inside has room to drift. */
 .drift-frame, .cover-strip .frame { overflow: hidden; }
