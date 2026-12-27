@@ -77,7 +77,7 @@ const Home = () => {
       </div>
     </section>
 
-    <div id="about" data-section className="sheet">
+    <div id="about" data-section className="sheet flex flex-col gap-10">
     <Card>
       <CardHeader><CardTitle className="text-xl">{t.aboutTitle}</CardTitle></CardHeader>
       <CardContent className="flex max-w-4xl flex-col gap-4 leading-relaxed">
@@ -85,17 +85,12 @@ const Home = () => {
         <p>{t.about.replace("{years} سنوات", years > 10 ? `${years} سنة` : `${years} سنوات`).replace("{years}", String(years))}</p>
       </CardContent>
     </Card>
-    </div>
 
-    <div id="ideas" data-section className="sheet">
     <SideProjectsTeaser/>
     </div>
 
-    <div id="writing" data-section className="sheet">
+    <div id="writing" data-section className="sheet flex flex-col gap-10">
     <CoverStrip grow title={t.writing} articles={[...techArticles, ...languageArticles]}/>
-    </div>
-
-    <div id="talks" data-section className="sheet">
     <CoverStrip title={t.presentations} articles={talks}/>
     </div>
 

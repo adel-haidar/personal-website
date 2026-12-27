@@ -605,7 +605,7 @@ button:not(:disabled) { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .page { transition: none; } }
 
 /* Home sections are sheets that slide over one another. */
-.sheet { position: sticky; min-height: calc(100svh - 4rem); align-content: start; background: var(--neu-surface); margin-inline: -1.5rem; padding: 3.5rem 1.5rem 2rem;
+.sheet { position: sticky; min-height: calc(100svh - 4rem); align-content: start; justify-content: flex-start; background: var(--neu-surface); margin-inline: -1.5rem; padding: 3.5rem 1.5rem 2rem;
   border-radius: 2rem 2rem 0 0; box-shadow: 0 -10px 24px -8px oklch(0 0 0 / 0.18); }
 @media (prefers-reduced-motion: reduce) {
   .sheet { position: relative; top: auto !important; min-height: 0; box-shadow: none; }

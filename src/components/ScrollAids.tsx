@@ -8,8 +8,7 @@ import {motionOk, scrollToSheet} from "@/motion";
 const useSections = () => {
   const {t} = useI18n();
   return [
-    ["about", t.aboutTitle], ["ideas", t.nav.ideas], ["writing", t.writing],
-    ["talks", t.nav.talks], ["skills", t.skillsTitle], ["certifications", t.certificationsTitle],
+    ["about", t.aboutTitle], ["writing", t.writing], ["skills", t.skillsTitle], ["certifications", t.certificationsTitle],
   ] as const;
 };
 
