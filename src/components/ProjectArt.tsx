@@ -7,11 +7,7 @@ const ProjectArt = ({project}: {project: (typeof sideProjects)[number]["key"]}) 
   <div className={frame}>
     {project === "letItGo"
       ? <img src="/assets/projects/let-it-go.webp" alt="" loading="lazy" className="h-full object-contain"/>
-      : <>
-        {/* One brain for each theme. */}
-        <img src="/assets/projects/brain-light.webp" alt="" loading="lazy" className="h-full object-contain dark:hidden"/>
-        <img src="/assets/projects/brain-dark.webp" alt="" loading="lazy" className="hidden size-full rounded-[inherit] object-cover dark:block"/>
-      </>}
+      : <img src="/assets/projects/brain.webp" alt="" loading="lazy" className="h-full object-contain"/>}
   </div>
 );
 
