@@ -1,0 +1,26 @@
+/* One step: the new page slides over the old one, which scrolls away into shadow. */
+/* (The cards do not also rise on arrival: that competed with the slide.) */
+html.nav-slide .site-header { view-transition-name: header; }
+html.nav-slide::view-transition { background: #000; }
+html.nav-slide::view-transition-group(header) { z-index: 2; }
+html.nav-slide::view-transition-old(root) { animation: under-out var(--dur) var(--ease) both; }
+html.nav-slide::view-transition-new(root) { animation: over-in var(--dur) var(--ease) both; box-shadow: -24px 0 48px oklch(0 0 0 / 0.35); }
+/* Going back, the page on top leaves to the right and uncovers the darker one. */
+html.nav-slide.nav-back::view-transition-old(root) { animation-name: over-out; z-index: 1; box-shadow: -24px 0 48px oklch(0 0 0 / 0.35); }
+html.nav-slide.nav-back::view-transition-new(root) { animation-name: under-in; box-shadow: none; }
+@keyframes over-in { from { transform: translateX(100%); } }
+@keyframes over-out { to { transform: translateX(100%); } }
+@keyframes under-out { to { transform: translateX(-100%); filter: brightness(0.4); } }
+@keyframes under-in { from { transform: translateX(-100%); filter: brightness(0.4); } }
+
+/* Skipped pages riffle like a book: forward, each page lifts off and turns over the spine; back, pages fall back onto it. */
+html.nav-book { --spine: left; --flip: -105deg; }
+html.nav-book[dir="rtl"] { --spine: right; --flip: 105deg; }
+html.nav-slide.nav-book::view-transition { background: var(--neu-surface); }
+html.nav-slide.nav-book::view-transition-old(root) { animation: under-dim var(--dur) var(--ease) both; box-shadow: none; }
+html.nav-slide.nav-book::view-transition-new(root) { animation: none; box-shadow: none; }
+html.nav-slide.nav-book:not(.nav-back)::view-transition-old(root) { z-index: 1; animation-name: leaf-out; transform-origin: var(--spine); box-shadow: 0 0 60px oklch(0 0 0 / 0.45); }
+html.nav-slide.nav-book.nav-back::view-transition-new(root) { z-index: 1; animation: leaf-in var(--dur) var(--ease) both; transform-origin: var(--spine); box-shadow: 0 0 60px oklch(0 0 0 / 0.45); }
+@keyframes leaf-out { from { transform: perspective(1800px) rotateY(0deg); } 80% { opacity: 1; } to { transform: perspective(1800px) rotateY(var(--flip)); filter: brightness(0.6); opacity: 0; } }
+@keyframes leaf-in { from { transform: perspective(1800px) rotateY(var(--flip)); filter: brightness(0.6); opacity: 0; } 20% { opacity: 1; } to { transform: perspective(1800px) rotateY(0deg); } }
+@keyframes under-dim { to { filter: brightness(0.7); } }

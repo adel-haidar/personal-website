@@ -50,6 +50,7 @@ const en = {
     labels: {problem: "The problem", built: "What I built", missed: "What didn’t take off", input: "What I’d like your input on"},
     letItGo: {
       pitch: "Getting rid of old electronics and furniture without the no-shows.",
+      summary: "You take a photo of the thing you want gone and enter your postcode. The app checks the distance from Kuchen, then an AI model names the item, judges its condition and says whether a pickup is possible. You can send the request right away, and a person makes the final call. The plan is to repair what can be saved and pass it on to someone in the region instead of throwing it away.",
       problem: "Giving things away online is often unreliable: people don’t show up, or send confusing messages, and usable things end up as waste.",
       built: "A mobile app where you take a photo and AI judges whether the item can be picked up, based on what it is and how far away you are. The idea is to repair it and pass it on locally. Built with Flutter, AWS Lambda and Amazon Bedrock.",
       missed: "The app is in the Apple App Store, but it hasn’t found its users. One car and a small garage also limit what can be collected.",
@@ -58,6 +59,7 @@ const en = {
     },
     privateInternet: {
       pitch: "Your own AI memory, on a server you control.",
+      summary: "Its heart is the Brain: one memory for your ideas, decisions and facts. AI assistants connect to it through MCP, an open standard, so what you tell one tool can be recalled by the next. It searches by meaning, not only by exact words, and each user sees only their own memories. My long-term dream is to connect the human brain to it, in one direction only.",
       problem: "AI tools get more useful the more they know about you, but that usually means handing your data to someone else.",
       built: "A self-hostable platform where each user gets a private memory that AI assistants can connect to, plus features on top of it such as a content feed and health and finance insights. Built with Python, PostgreSQL, Vue and AWS.",
       missed: "It is online, but it hasn’t gained traction.",
@@ -184,6 +186,7 @@ const de: Messages = {
     labels: {problem: "Das Problem", built: "Was ich gebaut habe", missed: "Was nicht gezündet hat", input: "Wozu ich Ihre Meinung suche"},
     letItGo: {
       pitch: "Alte Elektronik und Möbel loswerden, ohne dass jemand einen versetzt.",
+      summary: "Man fotografiert, was weg soll, und gibt die Postleitzahl ein. Die App prüft die Entfernung von Kuchen, dann benennt ein KI-Modell den Gegenstand, bewertet den Zustand und sagt, ob eine Abholung möglich ist. Die Anfrage lässt sich direkt absenden, und am Ende entscheidet ein Mensch. Was zu retten ist, soll repariert und in der Region weitergegeben werden, statt im Müll zu landen.",
       problem: "Dinge online zu verschenken ist oft unzuverlässig: Leute erscheinen nicht oder schreiben verwirrende Nachrichten, und Brauchbares landet im Müll.",
       built: "Eine App, mit der man ein Foto macht und eine KI einschätzt, ob der Gegenstand abgeholt werden kann, je nach Art und Entfernung. Die Idee ist, ihn zu reparieren und in der Region weiterzugeben. Gebaut mit Flutter, AWS Lambda und Amazon Bedrock.",
       missed: "Die App ist im Apple App Store, hat aber ihre Nutzer noch nicht gefunden. Ein Auto und eine kleine Garage begrenzen außerdem, was abgeholt werden kann.",
@@ -192,6 +195,7 @@ const de: Messages = {
     },
     privateInternet: {
       pitch: "Ein eigenes KI-Gedächtnis auf einem Server, den Sie kontrollieren.",
+      summary: "Das Herzstück ist das Brain: ein Gedächtnis für Ideen, Entscheidungen und Fakten. KI-Assistenten verbinden sich über MCP, einen offenen Standard, sodass das nächste Werkzeug abrufen kann, was man dem ersten erzählt hat. Gesucht wird nach Bedeutung, nicht nur nach exakten Wörtern, und jeder sieht nur die eigenen Erinnerungen. Mein langfristiger Traum ist, das menschliche Gehirn damit zu verbinden, in nur eine Richtung.",
       problem: "KI-Werkzeuge werden nützlicher, je mehr sie über einen wissen, doch meist gibt man dafür seine Daten aus der Hand.",
       built: "Eine selbst hostbare Plattform, auf der jeder ein privates Gedächtnis bekommt, mit dem sich KI-Assistenten verbinden können, dazu Funktionen wie ein Content-Feed und Auswertungen zu Gesundheit und Finanzen. Gebaut mit Python, PostgreSQL, Vue und AWS.",
       missed: "Sie ist online, hat aber keinen Zulauf bekommen.",
@@ -316,6 +320,7 @@ const fr: Messages = {
     labels: {problem: "Le problème", built: "Ce que j’ai construit", missed: "Ce qui n’a pas pris", input: "Ce sur quoi j’aimerais votre avis"},
     letItGo: {
       pitch: "Se débarrasser de vieux appareils et meubles sans lapins.",
+      summary: "Vous photographiez l’objet dont vous voulez vous débarrasser et saisissez votre code postal. L’application vérifie la distance depuis Kuchen, puis un modèle d’IA nomme l’objet, évalue son état et indique si l’enlèvement est possible. Vous pouvez envoyer la demande aussitôt, et une personne tranche à la fin. L’idée est de réparer ce qui peut l’être et de le transmettre à quelqu’un de la région plutôt que de le jeter.",
       problem: "Donner des objets en ligne est souvent peu fiable : les gens ne viennent pas ou envoient des messages confus, et des objets encore utiles finissent à la poubelle.",
       built: "Une application mobile : vous prenez une photo et une IA évalue si l’objet peut être enlevé, selon sa nature et la distance. L’idée est de le réparer et de le transmettre localement. Construite avec Flutter, AWS Lambda et Amazon Bedrock.",
       missed: "L’application est sur l’App Store d’Apple, mais elle n’a pas trouvé son public. Une seule voiture et un petit garage limitent aussi ce qui peut être collecté.",
@@ -324,6 +329,7 @@ const fr: Messages = {
     },
     privateInternet: {
       pitch: "Votre propre mémoire d’IA, sur un serveur que vous contrôlez.",
+      summary: "Son cœur est le Brain : une mémoire pour vos idées, vos décisions et vos informations. Les assistants d’IA s’y connectent via MCP, un standard ouvert : ce que vous dites à un outil, le suivant peut le retrouver. La recherche porte sur le sens, pas seulement sur les mots exacts, et chacun ne voit que ses propres souvenirs. Mon rêve à long terme est d’y relier le cerveau humain, dans un seul sens.",
       problem: "Les outils d’IA sont plus utiles quand ils vous connaissent mieux, mais cela signifie souvent confier vos données à quelqu’un d’autre.",
       built: "Une plateforme auto-hébergeable où chaque utilisateur dispose d’une mémoire privée à laquelle des assistants d’IA peuvent se connecter, avec des fonctions en plus comme un fil de contenus et des analyses de santé et de finances. Construite avec Python, PostgreSQL, Vue et AWS.",
       missed: "Elle est en ligne, mais elle n’a pas décollé.",
@@ -448,6 +454,7 @@ const ar: Messages = {
     labels: {problem: "المشكلة", built: "ما بنيته", missed: "ما لم ينجح", input: "أين أودّ سماع رأيكم"},
     letItGo: {
       pitch: "تخلّص من الأجهزة والأثاث القديم دون مواعيد ضائعة.",
+      summary: "تلتقط صورة للغرض الذي تريد التخلص منه وتُدخل رمزك البريدي. يتحقق التطبيق من المسافة إلى Kuchen، ثم يتعرف نموذج ذكاء اصطناعي على الغرض ويقيّم حالته ويخبرك إن كان استلامه ممكناً. يمكنك إرسال الطلب مباشرة، والقرار الأخير لإنسان. الفكرة هي إصلاح ما يمكن إنقاذه وتمريره إلى شخص في المنطقة بدلاً من رميه.",
       problem: "التبرع بالأغراض عبر الإنترنت كثيراً ما يكون غير موثوق: أشخاص لا يحضرون أو يرسلون رسائل مربكة، فتنتهي أغراض صالحة في النفايات.",
       built: "تطبيق للهاتف تلتقط فيه صورة، فيقدّر الذكاء الاصطناعي إن كان بالإمكان استلام الغرض بحسب نوعه والمسافة. الفكرة هي إصلاحه وتمريره إلى أشخاص في المنطقة. بُني باستخدام Flutter وAWS Lambda وAmazon Bedrock.",
       missed: "التطبيق متاح في متجر Apple، لكنه لم يجد مستخدميه. كما أن سيارة واحدة ومرآباً صغيراً يحدّان مما يمكن جمعه.",
@@ -456,6 +463,7 @@ const ar: Messages = {
     },
     privateInternet: {
       pitch: "ذاكرة ذكاء اصطناعي خاصة بك، على خادم تتحكم فيه.",
+      summary: "قلبه هو «الدماغ»: ذاكرة واحدة لأفكارك وقراراتك ومعلوماتك. تتصل به المساعدات الذكية عبر MCP، وهو معيار مفتوح، فما تخبر به أداةً تستطيع التالية استعادته. يبحث بالمعنى لا بالكلمات الحرفية فقط، ولا يرى كل مستخدم إلا ذكرياته. وحلمي على المدى البعيد أن أصل الدماغ البشري به، باتجاه واحد فقط.",
       problem: "تصبح أدوات الذكاء الاصطناعي أكثر فائدة كلما عرفت عنك أكثر، لكن ذلك يعني عادةً تسليم بياناتك لغيرك.",
       built: "منصة يمكنك استضافتها بنفسك، يحصل فيها كل مستخدم على ذاكرة خاصة تتصل بها المساعدات الذكية، وفوقها ميزات مثل موجز للمحتوى وتحليلات للصحة والمال. بُنيت باستخدام Python وPostgreSQL وVue وAWS.",
       missed: "المنصة متاحة على الإنترنت، لكنها لم تلقَ إقبالاً.",

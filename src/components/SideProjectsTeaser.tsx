@@ -2,6 +2,7 @@ import {Link} from "react-router-dom";
 import {ArrowRight} from "lucide-react";
 import {useI18n} from "@/i18n";
 import {sideProjects} from "@/sideProjects";
+import ProjectArt from "@/components/ProjectArt";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
 import {Button} from "@/components/ui/neu/button";
 
@@ -14,9 +15,11 @@ const SideProjectsTeaser = () => {
         <p className="leading-relaxed">{t.side.teaser}</p>
         <ul className="grid w-full gap-4 sm:grid-cols-2">
           {sideProjects.map(({key, name}) => (
-            <li key={key} className="neu-pressed px-4 py-3 text-sm [--neu-depth:0.3]">
-              <h3 className="font-semibold"><bdi>{name}</bdi></h3>
-              <p className="mt-1 text-(--neu-text-muted)">{t.side[key].pitch}</p>
+            <li key={key} className="neu-pressed flex flex-col gap-2 p-4 text-sm [--neu-depth:0.3]">
+              <ProjectArt project={key}/>
+              <h3 className="mt-1 text-base font-semibold"><bdi>{name}</bdi></h3>
+              <p className="text-(--neu-text-muted)">{t.side[key].pitch}</p>
+              <p className="leading-relaxed">{t.side[key].summary}</p>
             </li>
           ))}
         </ul>
