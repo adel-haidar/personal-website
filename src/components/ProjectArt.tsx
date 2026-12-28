@@ -1,6 +1,6 @@
 import type {sideProjects} from "@/sideProjects";
 
-const frame = "neu-pressed flex aspect-video w-full items-center justify-center overflow-hidden px-2 py-6 [--neu-depth:0.3]";
+const frame = "flex aspect-video w-full items-center justify-center overflow-hidden px-2 py-6";
 
 // Decorative: the project's name always stands next to it.
 const ProjectArt = ({project}: {project: (typeof sideProjects)[number]["key"]}) => (
