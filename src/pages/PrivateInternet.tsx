@@ -7,7 +7,7 @@ const PrivateInternet = () => {
   const {t} = useI18n();
   const d = t.detail;
   return (
-    <ProjectPage name="Private Internet" intro={d.pi_intro}>
+    <ProjectPage project="privateInternet" name="Private Internet" intro={d.pi_intro}>
       <section>
         <h2 className="mb-5 text-2xl font-bold">{d.pi_hubTitle}</h2>
         <div className="mx-auto flex max-w-md flex-col">

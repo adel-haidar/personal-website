@@ -17,9 +17,9 @@ const ArticleLayout = ({image, alt, title, lang, back, children}: Props) => {
       <Link to={back}><ArrowLeft className="rtl:rotate-180"/> {t.allArticles}</Link>
     </Button>
     <Card className="overflow-hidden pt-0">
-      <img data-cover src={image} alt={alt} className="aspect-video w-full object-cover"/>
-      <CardContent className="prose sm:px-10" lang={lang} dir="ltr">
-        <h1 className="mt-2 mb-6 !text-2xl sm:!text-4xl">{title}</h1>
+      <img data-cover src={image} alt={alt} className="blend aspect-video w-full object-cover"/>
+      <CardContent className="prose relative -mt-12 sm:-mt-24 sm:px-10" lang={lang} dir="ltr">
+        <h1 className="mt-2 mb-6 !text-2xl sm:!text-4xl"><span data-title className="inline-block">{title}</span></h1>
         {children}
       </CardContent>
     </Card>

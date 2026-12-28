@@ -45,6 +45,7 @@ const PageTransition = () => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       // Article covers keep their growing picture.
       if (link.closest(".page") && link.querySelector("img") && !to.startsWith("/presentations")) return;
+      if (link.hasAttribute("data-grow")) return;
       // On touch, the first tap on a closed cover only opens it.
       const cover = link.closest(".cover-strip li");
       if (cover && !cover.hasAttribute("data-open") && (event as PointerEvent).pointerType === "touch") return;

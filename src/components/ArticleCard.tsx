@@ -15,7 +15,7 @@ const ArticleCard = ({article}: {article: Article}) => {
       <span className="drift-frame block aspect-video w-full"><img data-drift src={article.image} alt=""/></span>
       <CardHeader>
         <Badge variant="secondary" lang={article.lang}>{article.tag}</Badge>
-        <CardTitle dir="auto" lang={article.lang} className="mt-1 text-lg leading-snug underline-offset-4 group-hover:underline"><h2>{article.title}</h2></CardTitle>
+        <CardTitle dir="auto" lang={article.lang} className="mt-1 text-lg leading-snug underline-offset-4 group-hover:underline"><h2 data-title className="w-fit">{article.title}</h2></CardTitle>
         <CardDescription dir="auto" lang={article.descriptionKey ? undefined : article.lang}>{article.descriptionKey ? t[article.descriptionKey] : article.description}</CardDescription>
       </CardHeader>
     </Card>

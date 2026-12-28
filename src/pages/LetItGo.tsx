@@ -22,7 +22,7 @@ const LetItGo = () => {
     ]},
   ];
   return (
-    <ProjectPage name="Let-it-Go" intro={d.lg_intro}>
+    <ProjectPage project="letItGo" name="Let-it-Go" intro={d.lg_intro}>
       <section>
         <h2 className="mb-5 text-2xl font-bold">{d.lg_archTitle}</h2>
         <div className="mx-auto max-w-sm"><Node step={{icon: Smartphone, title: d.lg_phone, text: d.lg_phoneD}}/></div>

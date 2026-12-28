@@ -629,6 +629,11 @@ html, body { overflow-x: clip; }
 
 /* The clicked picture grows into the article's. Named only while it moves, so the theme wipe stays whole. */
 .growing [data-cover] { view-transition-name: cover; }
+.growing .page [data-title] { view-transition-name: title; }
+::view-transition-group(title) { animation-duration: 500ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(title), ::view-transition-new(title) { height: 100%; width: 100%; object-fit: contain; object-position: left; }
+/* Seamless blend: the top picture fades into what follows. */
+.blend { -webkit-mask-image: linear-gradient(#000 50%, transparent); mask-image: linear-gradient(#000 50%, transparent); }
 ::view-transition-group(cover) { animation-duration: 500ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 
 /* Small answers to what you do. */

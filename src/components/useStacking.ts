@@ -1,5 +1,5 @@
 import {useEffect, useRef, type FocusEvent} from "react";
-import {scrollToSheet} from "@/motion";
+import {motionOk, scrollToSheet} from "@/motion";
 
 // Each section sticks under the header and the next one slides over it. A section taller than the window
 // sticks only once its end is in view, so nothing is hidden before it could be read.
@@ -17,12 +17,25 @@ export const useStacking = () => {
       last.style.minHeight = matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `${innerHeight - top - below}px`;
       sheets.forEach((sheet) => { sheet.style.top = `${Math.min(top, innerHeight - sheet.offsetHeight)}px`; });
     };
-    const resize = new ResizeObserver(place);
+    // Push-back: a sheet shrinks and darkens by how far the next one has risen over the window.
+    const push = () => {
+      const top = header?.offsetHeight ?? 0;
+      sheets.slice(0, -1).forEach((sheet, i) => {
+        const risen = (innerHeight - sheets[i + 1].getBoundingClientRect().top) / (innerHeight - top);
+        const p = motionOk() ? Math.max(0, Math.min(1, risen)) : 0;
+        sheet.style.transformOrigin = `50% ${top - parseFloat(sheet.style.top || "0")}px`;
+        sheet.style.transform = p ? `scale(${1 - p * 0.09})` : "";
+        sheet.style.filter = p ? `brightness(${1 - p * 0.35})` : "";
+      });
+    };
+    addEventListener("scroll", push, {passive: true});
+    const resize = new ResizeObserver(() => { place(); push(); });
     [header, ...sheets].forEach((element) => element && resize.observe(element));
     addEventListener("resize", place);
     return () => {
       resize.disconnect();
       removeEventListener("resize", place);
+      removeEventListener("scroll", push);
     };
   }, []);
 

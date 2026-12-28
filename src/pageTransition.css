@@ -10,8 +10,9 @@ html.nav-slide.nav-back::view-transition-old(root) { animation-name: over-out; z
 html.nav-slide.nav-back::view-transition-new(root) { animation-name: under-in; box-shadow: none; }
 @keyframes over-in { from { transform: translateX(100%); } }
 @keyframes over-out { to { transform: translateX(100%); } }
-@keyframes under-out { to { transform: translateX(-100%); filter: brightness(0.4); } }
-@keyframes under-in { from { transform: translateX(-100%); filter: brightness(0.4); } }
+/* Push-back: the page you leave steps back into the dark while the next one slides over it. */
+@keyframes under-out { to { transform: translateX(-12%) scale(0.86); filter: brightness(0.35); border-radius: 28px; } }
+@keyframes under-in { from { transform: translateX(-12%) scale(0.86); filter: brightness(0.35); border-radius: 28px; } }
 
 /* Skipped pages riffle like a book: forward, each page lifts off and turns over the spine; back, pages fall back onto it. */
 /* The viewing distance grows with the window, or a wide page balloons towards the reader as it turns. */

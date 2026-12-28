@@ -58,7 +58,7 @@ const CoverStrip = ({title, articles, grow = false}: {title: string; articles: A
               <span className="caption">
                 <span>
                   <Badge variant="secondary" lang={article.lang}>{article.tag}</Badge>
-                  <span className="mt-1 block text-lg font-semibold leading-snug" dir="auto" lang={article.lang}>{article.title}</span>
+                  <span data-title className="mt-1 block w-fit text-lg font-semibold leading-snug" dir="auto" lang={article.lang}>{article.title}</span>
                   <span className="mt-1 block text-sm text-(--neu-text-muted)" dir="auto" lang={article.descriptionKey ? undefined : article.lang}>
                     {article.descriptionKey ? t[article.descriptionKey] : article.description}
                   </span>
