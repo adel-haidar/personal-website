@@ -9,6 +9,11 @@ body::before {
     radial-gradient(40vmax 40vmax at 30% 92%, oklch(0.75 0.14 330 / 0.4), transparent 70%);
 }
 .dark body::before { opacity: 0.4; }
+.soviet body::before {
+  background:
+    radial-gradient(40vmax 40vmax at 92% 8%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(40vmax 40vmax at 8% 92%, color-mix(in oklab, var(--brass) 35%, transparent), transparent 70%);
+}
 /* The full-page neumorphic ground would hide that colour. */
 .neu-ground.min-h-screen { background: transparent; }
 
@@ -23,8 +28,8 @@ body::before {
   box-shadow: inset 1px 1px 1px oklch(1 0 0 / 0.22), inset -1px -1px 2px oklch(1 0 0 / 0.08), 0 8px 24px oklch(0 0 0 / 0.4);
 }
 /* The accent buttons become tinted glass and keep their white label readable. */
-.accent.accent { background: oklch(0.48 0.15 262 / 0.9); -webkit-backdrop-filter: blur(12px) saturate(180%); backdrop-filter: blur(12px) saturate(180%);
-  box-shadow: inset 1px 1px 1px oklch(1 0 0 / 0.55), 0 8px 24px oklch(0.3 0.12 262 / 0.3); }
+.accent.accent { background: color-mix(in oklab, var(--accent) 90%, transparent); -webkit-backdrop-filter: blur(12px) saturate(180%); backdrop-filter: blur(12px) saturate(180%);
+  box-shadow: inset 1px 1px 1px oklch(1 0 0 / 0.55), 0 8px 24px color-mix(in oklab, var(--accent) 30%, transparent); }
 
 @media (prefers-reduced-transparency: reduce) {
   :is(.header-slot > a, .header-tools button, footer button, .docked-menu, .portrait-tag, .orbit-item > *, .lang-item, [role="tooltip"]) {
