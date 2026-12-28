@@ -63,8 +63,7 @@ body {
 /* Tailwind 4 leaves buttons with the arrow cursor. */
 button:not(:disabled) { cursor: pointer; }
 
-/* The signature logo is white artwork, so it is inked dark on the light surface. */
-.name-art { clip-path: inset(0 0 21% 0); margin-bottom: -6%; }
+.name-art { aspect-ratio: 638.25 / 278.25; clip-path: inset(0 0 21% 0); margin-bottom: -6%; }
 .job-title {
   display: block; position: relative; text-align: right; padding-right: 10%; white-space: nowrap;
   font-family: Georgia, "Times New Roman", serif; font-size: clamp(0.8rem, 2.4vw, 1.1rem);
@@ -72,11 +71,12 @@ button:not(:disabled) { cursor: pointer; }
 }
 /* The title sits centred under the Arabic name rather than offset for the Latin artwork. */
 [dir="rtl"] h1 .job-title { text-align: center; padding-right: 0; font-size: 1.35rem; }
-.signature { filter: brightness(0); opacity: 0.82; }
-.dark .signature { filter: none; opacity: 0.95; }
-/* The Arabic calligraphy is black ink (the Latin artwork is white), so dark mode inverts it. */
-.dark .name-arabic { filter: invert(1); }
-.name-arabic { margin-bottom: 0.75rem; }
+/* The name is inked in the blue of the background glow, fading into the page's own ink. */
+.signature { display: block; width: 100%; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat;
+  background: linear-gradient(120deg, oklch(0.42 0.16 262), oklch(0.3 0.04 260) 60%); print-color-adjust: exact; }
+.dark .signature { background: linear-gradient(120deg, oklch(0.82 0.09 262), oklch(0.93 0.02 250) 60%); }
+@media (forced-colors: active) { .signature { forced-color-adjust: none; background: CanvasText; } }
+.name-arabic { aspect-ratio: 1100 / 356; margin-bottom: 0.75rem; }
 
 /* The current page stands raised out of the nav's well. */
 .nav-pill { position: absolute; inset: 0; border-radius: 9999px;

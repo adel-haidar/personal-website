@@ -54,6 +54,9 @@ const languages = [
   {name: "french", level: "french"},
 ] as const;
 
+// Inline, so the address resolves against the page and not the stylesheet.
+const mask = (art: string) => ({maskImage: `url(${art})`, WebkitMaskImage: `url(${art})`});
+
 const Home = () => {
   const {t, rtl} = useI18n();
   const years = yearsOfExperience();
@@ -65,9 +68,9 @@ const Home = () => {
         <h1 dir="ltr" className="w-full max-w-lg">
           {/* The artwork's own subtitle is clipped off so the title can follow the CV. */}
           {/* The brush artwork is Latin, so Arabic has its own calligraphy. */}
-          {rtl
-            ? <img src="/assets/name-arabic.png" alt={t.name} className="signature name-arabic mx-auto w-full"/>
-            : <img src="/assets/name-and-title.svg" alt={t.name} className="signature name-art w-full"/>}
+          {/* Used as a mask, so the ink takes its colour from the theme and not from the file. */}
+          <span role="img" aria-label={t.name} className={`signature ${rtl ? "name-arabic" : "name-art"}`}
+                style={mask(rtl ? "/assets/name-arabic.png" : "/assets/name-and-title.svg")}/>
           <span className="job-title" dir="auto"><Decode text={t.jobTitle}/></span>
         </h1>
         <p className="mt-6 text-sm text-(--neu-text-muted)">{t.hint}</p>
