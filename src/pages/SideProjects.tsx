@@ -3,6 +3,7 @@ import {Link} from "react-router-dom";
 import {useI18n} from "@/i18n";
 import {sideProjects} from "@/sideProjects";
 import IdeaForm from "@/components/IdeaForm";
+import ProjectArt from "@/components/ProjectArt";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/neu/card";
 import {Button} from "@/components/ui/neu/button";
 
@@ -19,11 +20,13 @@ const SideProjects = () => {
       <div className="grid gap-10 lg:grid-cols-2">
         {sideProjects.map(({key, slug, name, url, ...links}) => (
           <Card key={key}>
+            <div className="px-6"><ProjectArt project={key}/></div>
             <CardHeader>
               <CardTitle className="text-xl"><h2><bdi>{name}</bdi></h2></CardTitle>
               <p className="text-sm text-(--neu-text-muted)">{t.side[key].pitch}</p>
             </CardHeader>
             <CardContent className="flex flex-1 flex-col items-start gap-4">
+              <p className="leading-relaxed">{t.side[key].summary}</p>
               <dl className="flex flex-col gap-4 text-sm leading-relaxed">
                 {parts.map((part) => (
                   <div key={part}>
