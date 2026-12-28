@@ -134,6 +134,8 @@ export const SectionNav = ({current}: {current: string}) => {
           <li key={id}>
             <Link to={{pathname, hash: id}} replace aria-current={current === id ? "location" : undefined}
                   onClick={(event) => {
+                    // A modified click opens a new tab, as links do.
+                    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
                     event.preventDefault();
                     const sheet = document.getElementById(id);
                     if (sheet) scrollToSheet(sheet);

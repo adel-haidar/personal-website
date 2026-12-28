@@ -10,17 +10,6 @@ html.nav-slide.nav-back::view-transition-old(root) { animation-name: over-out; z
 html.nav-slide.nav-back::view-transition-new(root) { animation-name: under-in; box-shadow: none; }
 @keyframes over-in { from { transform: translateX(100%); } }
 @keyframes over-out { to { transform: translateX(100%); } }
-@keyframes under-out { to { transform: translateX(-100%); filter: brightness(0.4); } }
-@keyframes under-in { from { transform: translateX(-100%); filter: brightness(0.4); } }
-
-/* Skipped pages riffle like a book: forward, each page lifts off and turns over the spine; back, pages fall back onto it. */
-html.nav-book { --spine: left; --flip: -105deg; }
-html.nav-book[dir="rtl"] { --spine: right; --flip: 105deg; }
-html.nav-slide.nav-book::view-transition { background: var(--neu-surface); }
-html.nav-slide.nav-book::view-transition-old(root) { animation: under-dim var(--dur) var(--ease) both; box-shadow: none; }
-html.nav-slide.nav-book::view-transition-new(root) { animation: none; box-shadow: none; }
-html.nav-slide.nav-book:not(.nav-back)::view-transition-old(root) { z-index: 1; animation-name: leaf-out; transform-origin: var(--spine); box-shadow: 0 0 60px oklch(0 0 0 / 0.45); }
-html.nav-slide.nav-book.nav-back::view-transition-new(root) { z-index: 1; animation: leaf-in var(--dur) var(--ease) both; transform-origin: var(--spine); box-shadow: 0 0 60px oklch(0 0 0 / 0.45); }
-@keyframes leaf-out { from { transform: perspective(1800px) rotateY(0deg); } 80% { opacity: 1; } to { transform: perspective(1800px) rotateY(var(--flip)); filter: brightness(0.6); opacity: 0; } }
-@keyframes leaf-in { from { transform: perspective(1800px) rotateY(var(--flip)); filter: brightness(0.6); opacity: 0; } 20% { opacity: 1; } to { transform: perspective(1800px) rotateY(0deg); } }
-@keyframes under-dim { to { filter: brightness(0.7); } }
+/* Push-back: the page you leave steps back into the dark while the next one slides over it. */
+@keyframes under-out { to { transform: translateX(-12%) scale(0.86); filter: brightness(0.35); border-radius: 28px; } }
+@keyframes under-in { from { transform: translateX(-12%) scale(0.86); filter: brightness(0.35); border-radius: 28px; } }

@@ -1,5 +1,6 @@
 import {ExternalLink} from "lucide-react";
-import {Link} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
+import {growCover} from "@/motion";
 import {useI18n} from "@/i18n";
 import {sideProjects} from "@/sideProjects";
 import IdeaForm from "@/components/IdeaForm";
@@ -11,6 +12,7 @@ const parts = ["problem", "built", "missed", "input"] as const;
 
 const SideProjects = () => {
   const {t} = useI18n();
+  const navigate = useNavigate();
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-10">
       <header>
@@ -19,10 +21,10 @@ const SideProjects = () => {
       </header>
       <div className="grid gap-10 lg:grid-cols-2">
         {sideProjects.map(({key, slug, name, url, ...links}) => (
-          <Card key={key}>
+          <Card key={key} data-shared="">
             <div className="px-6"><ProjectArt project={key}/></div>
             <CardHeader>
-              <CardTitle className="text-xl"><h2><bdi>{name}</bdi></h2></CardTitle>
+              <CardTitle className="text-xl"><h2 data-title="" className="w-fit"><bdi>{name}</bdi></h2></CardTitle>
               <p className="text-sm text-(--neu-text-muted)">{t.side[key].pitch}</p>
             </CardHeader>
             <CardContent className="flex flex-1 flex-col items-start gap-4">
@@ -36,7 +38,7 @@ const SideProjects = () => {
                 ))}
               </dl>
               <div className="mt-auto flex flex-wrap gap-3">
-                <Button asChild><Link to={`/side-projects/${slug}`}>{t.detail.more}</Link></Button>
+                <Button asChild><Link to={`/side-projects/${slug}`} data-grow="" onClick={(event) => growCover(event, () => navigate(`/side-projects/${slug}`))}>{t.detail.more}</Link></Button>
                 {"website" in links && (
                   <Button asChild>
                     <a href={links.website} target="_blank" rel="noreferrer">{t.side.privateInternet.link}<ExternalLink/></a>

@@ -9,8 +9,6 @@ import SiteHeader from "@/components/SiteHeader";
 import PageTransition from "@/components/PageTransition";
 import Home from "@/pages/Home";
 import Articles from "@/pages/Articles";
-import LocalizationModuleFederation
-  from "@/LocalizationModuleFederation/LocalizationModuleFederation";
 import TheVerbPrendre from "@/TheVerbPrendre/TheVerbPrendre";
 import AllezSie from "@/AllezSie/AllezSie";
 import EudiBanking from "@/EudiBanking/EudiBanking";
@@ -21,8 +19,11 @@ import {privacy} from "@/privacy";
 import LetItGo from "@/pages/LetItGo";
 import PrivateInternet from "@/pages/PrivateInternet";
 
-// The talks are only downloaded when one is opened.
+import LoadBoundary from "@/components/LoadBoundary";
+
+// The talks, and the article with its code highlighter, are only downloaded when opened.
 const Presentation = lazy(() => import("@/pages/Presentation"));
+const LocalizationModuleFederation = lazy(() => import("@/LocalizationModuleFederation/LocalizationModuleFederation"));
 
 const Shell = () => {
   const {t, locale} = useI18n();
@@ -59,6 +60,7 @@ const Shell = () => {
       <PageTransition/>
       <SiteHeader/>
       <main key={pathname} className="page flex-1 px-4 py-10 sm:px-6">
+        <LoadBoundary text={t.loadFailed} reload={t.reload}><Suspense>
         <Routes>
           <Route path="/" element={<Home/>}/>
           <Route path="/tech-articles" element={<Articles title={t.techArticles} articles={techArticles}/>}/>
@@ -66,7 +68,7 @@ const Shell = () => {
                  element={<Articles title={t.languageArticles} articles={languageArticles}/>}/>
           <Route path="/presentations" element={<Articles title={t.presentations} articles={talks}/>}/>
           {talkSlugs.map((slug) => (
-            <Route key={slug} path={`/presentations/${slug}`} element={<Suspense><Presentation slug={slug}/></Suspense>}/>
+            <Route key={slug} path={`/presentations/${slug}`} element={<Presentation slug={slug}/>}/>
           ))}
           <Route path="/localization-module-federation" element={<LocalizationModuleFederation/>}/>
           <Route path="/le-verbe-prendre" element={<TheVerbPrendre/>}/>
@@ -78,6 +80,7 @@ const Shell = () => {
           <Route path="/eudi-banking" element={<EudiBanking/>}/>
           <Route path="*" element={<NotFound/>}/>
         </Routes>
+        </Suspense></LoadBoundary>
       </main>
       <footer className="pb-8 text-center text-sm text-(--neu-text-muted)">
         <button type="button" onClick={copyEmail} className="neu neu-convex mb-4 rounded-full px-4 py-2 [--neu-depth:0.4]">

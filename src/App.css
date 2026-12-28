@@ -612,7 +612,7 @@ html, body { overflow-x: clip; }
   .drift-frame img, .cover-strip img { height: 100%; }
 }
 /* Drawn covers: keep the whole title, which starts at the left. */
-.cover-strip img[src$=".svg"] { height: 100%; object-position: left; }
+.drift-frame img[src$=".svg"], .cover-strip img[src$=".svg"] { height: 100%; object-position: left; }
 
 .cover-strip { display: flex; flex-direction: column; gap: 0.75rem; height: 40rem; }
 .cover-strip li { flex: 1; min-width: 0; min-height: 0; transition: flex-grow 500ms cubic-bezier(0.22, 1, 0.36, 1); }
@@ -629,6 +629,15 @@ html, body { overflow-x: clip; }
 
 /* The clicked picture grows into the article's. Named only while it moves, so the theme wipe stays whole. */
 .growing [data-cover] { view-transition-name: cover; }
+.growing .page [data-title] { view-transition-name: title; }
+::view-transition-group(title) { animation-duration: 500ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(title), ::view-transition-new(title) { height: 100%; width: 100%; object-fit: contain; object-position: left; }
+/* Seamless blend: the top picture fades into what follows. */
+.blend, .cover-strip li[data-open] .frame { -webkit-mask-image: linear-gradient(#000 50%, transparent); mask-image: linear-gradient(#000 50%, transparent); }
+/* Drawn covers carry their title low down, so they fade later. */
+.drift-frame.blend:has(img[src$=".svg"]) { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+/* On an open cover the text starts where its picture fades out. */
+.cover-strip li[data-open] .caption { position: relative; margin-top: -3rem; }
 ::view-transition-group(cover) { animation-duration: 500ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 
 /* Small answers to what you do. */

@@ -1,7 +1,7 @@
 import ArticleLayout from "@/components/ArticleLayout";
 
 const TheVerbPrendre = () => (
-  <ArticleLayout image="/assets/le-verbe-prendre.png" alt="Le verbe prendre" title="Le Verbe Prendre, Une Calamité Conjuguée" lang="fr" back="/language-learning">
+  <ArticleLayout image="/assets/le-verbe-prendre.jpg" alt="Le verbe prendre" title="Le Verbe Prendre, Une Calamité Conjuguée" lang="fr" back="/language-learning">
 <span className="dropcap">L'</span>
           <p>
             humanité a souffert beaucoup, on a enduré Genghis Khan et ses guerres dévastatrices,

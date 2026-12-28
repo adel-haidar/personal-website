@@ -82,7 +82,7 @@ const Home = () => {
 
     <div id="about" data-section className="sheet flex flex-col gap-10">
     <Card>
-      <CardHeader><CardTitle className="text-xl">{t.aboutTitle}</CardTitle></CardHeader>
+      <CardHeader><CardTitle className="text-xl"><h2>{t.aboutTitle}</h2></CardTitle></CardHeader>
       <CardContent className="flex max-w-4xl flex-col gap-4 leading-relaxed">
         {/* From 11 on, Arabic counts years in the singular. */}
         <p>{t.about.replace("{years} سنوات", years > 10 ? `${years} سنة` : `${years} سنوات`).replace("{years}", String(years))}</p>
@@ -99,7 +99,7 @@ const Home = () => {
 
     <div id="skills" data-section className="sheet">
     <Card>
-      <CardHeader><CardTitle className="text-xl">{t.skillsTitle}</CardTitle></CardHeader>
+      <CardHeader><CardTitle className="text-xl"><h2>{t.skillsTitle}</h2></CardTitle></CardHeader>
       <CardContent>
         <dl className="flex flex-col gap-4">
           {skills.map((skill) => (
@@ -129,7 +129,7 @@ const Home = () => {
 
     <div id="certifications" data-section className="sheet grid gap-10 md:grid-cols-[1.5fr_1fr]">
       <Card>
-        <CardHeader><CardTitle className="text-xl">{t.certificationsTitle}</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-xl"><h2>{t.certificationsTitle}</h2></CardTitle></CardHeader>
         <CardContent>
           <ul className="flex flex-col gap-4">
             {certifications.map(({name, date, Icon}) => (
@@ -145,7 +145,7 @@ const Home = () => {
         </CardContent>
       </Card>
       <Card>
-        <CardHeader><CardTitle className="text-xl">{t.languagesTitle}</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-xl"><h2>{t.languagesTitle}</h2></CardTitle></CardHeader>
         <CardContent>
           <ul className="flex flex-col gap-4">
             {languages.map(({name, level}) => (

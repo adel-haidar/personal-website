@@ -11,15 +11,20 @@ export const coverArrived = () => {
   arrived = undefined;
 };
 
-// The clicked picture grows into the article's header picture. Other browsers just change page.
+// The clicked picture and title travel to the top of the next page. Other browsers just change page.
 export const growCover = (event: MouseEvent<HTMLAnchorElement>, go: () => void) => {
-  const image = event.currentTarget.querySelector("img");
+  // A link that is only a button names the card it belongs to with data-shared.
+  const card = event.currentTarget.closest("[data-shared]") ?? event.currentTarget;
+  const image = card.querySelector("img");
+  const title = card.querySelector<HTMLElement>("[data-title]");
   const newTab = event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
   if (event.defaultPrevented || newTab || !image || !document.startViewTransition || !motionOk()) return;
   event.preventDefault();
   image.style.viewTransitionName = "cover";
+  if (title) title.style.viewTransitionName = "title";
   const transition = document.startViewTransition(() => {
     image.style.viewTransitionName = "";
+    if (title) title.style.viewTransitionName = "";
     document.documentElement.classList.add("growing");
     return new Promise<void>((resolve) => {
       arrived = resolve;

@@ -22,7 +22,7 @@ const LetItGo = () => {
     ]},
   ];
   return (
-    <ProjectPage name="Let-it-Go" intro={d.lg_intro}>
+    <ProjectPage project="letItGo" name="Let-it-Go" intro={d.lg_intro}>
       <section>
         <h2 className="mb-5 text-2xl font-bold">{d.lg_archTitle}</h2>
         <div className="mx-auto max-w-sm"><Node step={{icon: Smartphone, title: d.lg_phone, text: d.lg_phoneD}}/></div>
@@ -37,7 +37,7 @@ const LetItGo = () => {
         </div>
       </section>
       <Card>
-        <CardHeader><CardTitle className="text-xl">{d.lg_whyTitle}</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-xl"><h2>{d.lg_whyTitle}</h2></CardTitle></CardHeader>
         <CardContent>
           <ul className="list-disc space-y-2 ps-5 text-sm leading-relaxed">
             {[d.lg_why1, d.lg_why2, d.lg_why3].map((why) => <li key={why}>{why}</li>)}
