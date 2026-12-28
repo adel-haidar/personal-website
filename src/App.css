@@ -27,7 +27,6 @@ html { font-size: clamp(100%, 50% + 0.5vw, 150%); }
 
 :root {
   color-scheme: light;
-  --accent: oklch(0.48 0.15 262);
   --neu-surface: oklch(0.92 0.005 250);
     --neu-distance: 12px;
     --neu-blur: 24px;
@@ -54,19 +53,12 @@ html { font-size: clamp(100%, 50% + 0.5vw, 150%); }
   --neu-surface: oklch(0.25 0.02 250);
 }
 
-/* Soviet mode: poster paper, warm ink, one red, a little brass. Flat and quiet, not brutalist. */
-.soviet {
-  --neu-surface: oklch(0.925 0.028 85);
-  --accent: oklch(0.49 0.18 28);
-  --brass: oklch(0.72 0.12 82);
-}
-
 body {
   background: var(--neu-surface);
 }
 
 /* One accent colour, only for the main actions, so they stand out from the grey surface. */
-.accent.accent { background: var(--accent); color: white; }
+.accent.accent { background: oklch(0.48 0.15 262); color: white; }
 
 /* Tailwind 4 leaves buttons with the arrow cursor. */
 button:not(:disabled) { cursor: pointer; }
@@ -93,12 +85,6 @@ button:not(:disabled) { cursor: pointer; }
 .dark .nav-pill {
   box-shadow: 3px 3px 7px oklch(0 0 0 / 0.45), -2px -2px 6px oklch(1 0 0 / 0.08);
 }
-
-/* In Soviet mode the current page is the red one. */
-.soviet .nav-pill { background: var(--accent); }
-.soviet .nav-link[aria-current="page"] { color: oklch(0.97 0.02 85); }
-.soviet .header-row { border-bottom: 1px solid var(--brass); padding-bottom: 0.75rem; }
-.soviet ::selection { background: var(--accent); color: white; }
 
 /* Article cards lift toward you under the cursor. */
 .page a > [data-slot="card"] { transition: --neu-depth 250ms ease, translate 250ms ease; }
@@ -569,7 +555,7 @@ button:not(:disabled) { cursor: pointer; }
   .header-slot > a, .header-slot img, .header-tools button[data-slot="button"] { width: 2rem; height: 2rem; }
   .header-slot > a { font-size: 1rem; }
 }
-.progress { position: absolute; top: 100%; inset-inline: 0; height: 3px; background: var(--accent);
+.progress { position: absolute; top: 100%; inset-inline: 0; height: 3px; background: oklch(0.55 0.17 262);
   transform-origin: left; scale: 0 1; }
 [dir="rtl"] .progress { transform-origin: right; }
 /* Below the header and out of its flow. */
@@ -578,7 +564,7 @@ button:not(:disabled) { cursor: pointer; }
 .section-nav ul { display: flex; gap: 0.25rem; max-width: 100%; overflow-x: auto; scrollbar-width: none; pointer-events: auto;
   padding: 0.25rem; border-radius: 9999px; background: var(--neu-surface); box-shadow: 0 4px 14px oklch(0 0 0 / 0.18); }
 .section-nav a { display: block; white-space: nowrap; padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.8125rem; }
-.section-nav a[aria-current] { background: var(--accent); color: white; font-weight: 600; }
+.section-nav a[aria-current] { background: oklch(0.48 0.15 262); color: white; font-weight: 600; }
 @keyframes section-nav { from { opacity: 0; translate: 0 -8px; } }
 [data-section] { scroll-margin-top: 8rem; }
 .docked-menu { position: absolute; top: calc(100% + 0.5rem); inset-inline-start: 0; z-index: 40; width: max-content; padding: 0.4rem; border-radius: 1rem; }

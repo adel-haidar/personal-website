@@ -1,21 +1,12 @@
 import {useEffect, useRef, useState, type MouseEvent} from "react";
 import {flushSync} from "react-dom";
 import {Link, NavLink, useLocation} from "react-router-dom";
-import {Moon, Star, Sun} from "lucide-react";
+import {Moon, Sun} from "lucide-react";
 import {MotionConfig, motion} from "motion/react";
 import {useI18n} from "@/i18n";
 import {DockedPhoto, SectionNav, useScroll} from "@/components/ScrollAids";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import {Button} from "@/components/ui/neu/button";
-
-// The button steps through these in order; its icon and label name the next one.
-const themes = ["light", "dark", "soviet"] as const;
-type Theme = typeof themes[number];
-
-const applyTheme = (theme: Theme) => {
-  document.documentElement.classList.toggle("dark", theme === "dark");
-  document.documentElement.classList.toggle("soviet", theme === "soviet");
-};
 
 const SiteHeader = () => {
   const {t} = useI18n();
@@ -26,32 +17,26 @@ const SiteHeader = () => {
     {to: "/presentations", label: t.nav.talks},
     {to: "/side-projects", label: t.nav.ideas},
   ];
-  const [theme, setTheme] = useState<Theme>(() =>
-    themes.find(name => document.documentElement.classList.contains(name)) ?? "light");
-  const next = themes[(themes.indexOf(theme) + 1) % themes.length];
-  const {icon: NextIcon, label} = {
-    light: {icon: Sun, label: t.switchToLight},
-    dark: {icon: Moon, label: t.switchToDark},
-    soviet: {icon: Star, label: t.switchToSoviet},
-  }[next];
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
 
   useEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
 
   const {pathname} = useLocation();
   const line = useRef<HTMLDivElement>(null);
   const {scrolled, docked, section} = useScroll(line);
 
   const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+    const next = !dark;
     try {
-      localStorage.setItem("theme", next);
+      localStorage.setItem("theme", next ? "dark" : "light");
     } catch {
       // Storage can be blocked; the choice then lasts for this visit only.
     }
     const apply = () => {
-      flushSync(() => setTheme(next));
-      applyTheme(next);
+      flushSync(() => setDark(next));
+      document.documentElement.classList.toggle("dark", next);
     };
     if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       apply();
@@ -101,8 +86,8 @@ const SiteHeader = () => {
       <div className="header-tools flex shrink-0 items-center gap-1 sm:gap-3">
       <LanguageSwitcher/>
       <Button size="icon-lg" className="relative z-[1] rounded-full [--neu-depth:0.5]" onClick={toggleTheme}
-              aria-label={label} title={label}>
-        <span key={next} className="theme-icon"><NextIcon/></span>
+              aria-label={dark ? t.switchToLight : t.switchToDark}>
+        <span key={String(dark)} className="theme-icon">{dark ? <Sun/> : <Moon/>}</span>
       </Button>
       </div>
       </div>
