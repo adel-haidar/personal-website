@@ -38,6 +38,8 @@ The site follows [Semantic Versioning](https://semver.org/). The version lives i
 
 Each command bumps the version, commits, and creates a `vX.Y.Z` git tag. Update `CHANGELOG.md` first, then push with `git push --follow-tags`.
 
+Pushing a `v*` tag runs the **Deploy to production** workflow, which builds the site and uploads it to Hostinger. It can also be started by hand from the Actions tab. It uses the `production` environment with the secrets `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `SSH_HOST`, `SSH_PORT` and `SSH_USER`.
+
 ## Notes
 
 The project uses path aliases configured in `tsconfig.json`. If TypeScript reports errors about referenced projects, ensure that the `composite` option is enabled in `tsconfig.app.json` and `tsconfig.node.json` (already included).
