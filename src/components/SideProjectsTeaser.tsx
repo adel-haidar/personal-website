@@ -13,7 +13,7 @@ const SideProjectsTeaser = () => {
       <CardHeader><CardTitle className="text-xl"><h2>{t.side.title}</h2></CardTitle></CardHeader>
       <CardContent className="flex flex-col items-start gap-4">
         <p className="leading-relaxed">{t.side.teaser}</p>
-        <ul className="grid w-full gap-4 sm:grid-cols-2">
+        <ul className="grid w-full gap-4 md:grid-cols-3">
           {sideProjects.map(({key, name}) => (
             <li key={key} className="neu-pressed flex flex-col gap-2 p-4 text-sm [--neu-depth:0.3]">
               <ProjectArt project={key}/>

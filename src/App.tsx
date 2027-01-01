@@ -19,6 +19,8 @@ import {privacy} from "@/privacy";
 import LetItGo from "@/pages/LetItGo";
 import PrivateInternet from "@/pages/PrivateInternet";
 
+import SpaceSignals from "@/pages/SpaceSignals";
+
 import LoadBoundary from "@/components/LoadBoundary";
 
 // The talks, and the article with its code highlighter, are only downloaded when opened.
@@ -46,6 +48,7 @@ const Shell = () => {
       "/side-projects": t.side.title,
       "/side-projects/let-it-go": "Let-it-Go",
       "/side-projects/private-internet": "Private Internet",
+      "/side-projects/space-signals": "Space Signals",
       "/datenschutz": privacy[locale].link,
     };
     // The router also accepts capitals and a trailing slash, so the lookup must too.
@@ -76,6 +79,7 @@ const Shell = () => {
           <Route path="/side-projects" element={<SideProjects/>}/>
           <Route path="/side-projects/let-it-go" element={<LetItGo/>}/>
           <Route path="/side-projects/private-internet" element={<PrivateInternet/>}/>
+          <Route path="/side-projects/space-signals" element={<SpaceSignals/>}/>
           <Route path="/datenschutz" element={<Privacy/>}/>
           <Route path="/eudi-banking" element={<EudiBanking/>}/>
           <Route path="*" element={<NotFound/>}/>
