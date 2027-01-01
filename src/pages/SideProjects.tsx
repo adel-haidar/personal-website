@@ -19,8 +19,8 @@ const SideProjects = () => {
         <h1 className="text-3xl font-bold">{t.side.title}</h1>
         <p className="mt-3 max-w-3xl leading-relaxed">{t.side.intro}</p>
       </header>
-      <div className="grid gap-10 lg:grid-cols-2">
-        {sideProjects.map(({key, slug, name, url, ...links}) => (
+      <div className="grid gap-10 lg:grid-cols-3">
+        {sideProjects.map(({key, slug, name, ...links}) => (
           <Card key={key} data-shared="">
             <div className="px-6"><ProjectArt project={key}/></div>
             <CardHeader>
@@ -44,9 +44,11 @@ const SideProjects = () => {
                     <a href={links.website} target="_blank" rel="noreferrer">{t.side.privateInternet.link}<ExternalLink/></a>
                   </Button>
                 )}
-                <Button asChild>
-                  <a href={url} target="_blank" rel="noreferrer">{t.side[key].link}<ExternalLink/></a>
-                </Button>
+                {key !== "space" && "url" in links && (
+                  <Button asChild>
+                    <a href={links.url} target="_blank" rel="noreferrer">{t.side[key].link}<ExternalLink/></a>
+                  </Button>
+                )}
               </div>
             </CardContent>
           </Card>
